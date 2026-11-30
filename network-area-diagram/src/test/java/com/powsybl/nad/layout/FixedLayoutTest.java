@@ -7,6 +7,7 @@
  */
 package com.powsybl.nad.layout;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.diagram.test.Networks;
 import com.powsybl.ieeecdf.converter.IeeeCdfNetworkFactory;
 import com.powsybl.iidm.network.Network;
@@ -31,6 +32,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -233,5 +235,14 @@ class FixedLayoutTest {
         Point expectedPoint = point.shift(shiftX, shiftY);
         assertEquals(expectedPoint.x(), shiftedPoint.x());
         assertEquals(expectedPoint.y(), shiftedPoint.y());
+    }
+
+    @Test
+    void testMovableNodesPositions() {
+        Layout layout = new BasicFixedLayout();
+        PowsyblException exception = assertThrows(PowsyblException.class, () -> layout.setMovableNodesInitialPositions(Map.of()));
+        assertEquals("BasicFixedLayout does not support movable nodes; use setFixedNodesPositions instead.", exception.getMessage());
+        exception = assertThrows(PowsyblException.class, () -> layout.getMovableNodesInitialPositions());
+        assertEquals("BasicFixedLayout does not support movable nodes; use getFixedNodesPositions instead.", exception.getMessage());
     }
 }
