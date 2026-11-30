@@ -242,7 +242,7 @@ class FixedLayoutTest {
         Layout layout = new BasicFixedLayout();
         PowsyblException exception = assertThrows(PowsyblException.class, () -> layout.setMovableNodesInitialPositions(Map.of()));
         assertEquals("BasicFixedLayout does not support movable nodes; use setFixedNodesPositions instead.", exception.getMessage());
-        exception = assertThrows(PowsyblException.class, () -> layout.getMovableNodesInitialPositions());
+        exception = assertThrows(PowsyblException.class, layout::getMovableNodesInitialPositions);
         assertEquals("BasicFixedLayout does not support movable nodes; use getFixedNodesPositions instead.", exception.getMessage());
     }
 }
