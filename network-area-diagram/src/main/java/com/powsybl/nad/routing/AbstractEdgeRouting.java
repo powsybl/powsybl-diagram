@@ -215,7 +215,7 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
     }
 
     private DoubleStream getAngles(Edge edge, Graph graph, Node vlNode) {
-        if (!graph.isNotALoop(edge) && edge instanceof BranchEdge branchEdge) {
+        if (edge instanceof BranchEdge branchEdge && !graph.isNotALoop(edge)) {
             return DoubleStream.of(branchEdge.getEdgeStartAngle(BranchEdge.Side.ONE), branchEdge.getEdgeStartAngle(BranchEdge.Side.TWO));
         }
         return DoubleStream.of(getAngle(edge, graph, vlNode));
