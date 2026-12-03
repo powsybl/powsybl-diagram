@@ -90,6 +90,7 @@ class LayoutWithInitialPositionsTest extends AbstractTest {
 
         checkAllInitialPositionsFixed(network, initialPositions);
         checkOnlySomeInitialPositionsFixed(network, initialPositions);
+        checkNodeBothMovableAndFixed(network, initialPositions);
     }
 
     private void checkAllInitialPositionsFixed(Network network, Map<String, Point> initialPositions) {
@@ -132,6 +133,14 @@ class LayoutWithInitialPositionsTest extends AbstractTest {
                 assertTrue(expected.x() != actual.x() || expected.y() != actual.y());
             }
         }
+    }
+
+    private void checkNodeBothMovableAndFixed(Network network, Map<String, Point> initialPositions) {
+        Map<String, Point> movableNodes = new HashMap<>(initialPositions);
+        String firstKey = initialPositions.keySet().iterator().next();
+        Map<String, Point> fixedNodes = Map.of(firstKey, movableNodes.get(firstKey));
+        PowsyblException exception = assertThrows(PowsyblException.class, () -> layoutResult(network, movableNodes, fixedNodes));
+        assertEquals("Nodes cannot be both movable and fixed: [B 230]", exception.getMessage());
     }
 
     private Map<String, Point> layoutResult(Network network, Predicate<VoltageLevel> voltageLevelFilter) {

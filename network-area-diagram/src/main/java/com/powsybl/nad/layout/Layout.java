@@ -29,11 +29,16 @@ public interface Layout {
      *
      * @param graph the graph; must not be {@code null}
      * @param layoutParameters the configuration parameters for the layout; must not be {@code null}
+     * @throws com.powsybl.commons.PowsyblException if a node is specified in both movable nodes initial positions and fixed nodes positions
      */
     void run(Graph graph, LayoutParameters layoutParameters);
 
     /**
      * Sets the initial position of nodes that the layout algorithm is allowed to move.
+     * <p>
+     * Nodes must not also be present in {@link #getFixedNodesPositions() fixed nodes positions};
+     * otherwise, {@link #run(Graph, LayoutParameters)} will throw a {@link com.powsybl.commons.PowsyblException}.
+     * </p>
      *
      * @param movableNodesInitialPositions a map associating equipment id of nodes to their initial position; must not be {@code null}
      * @throws com.powsybl.commons.PowsyblException if the layout implementation does not support movable nodes
@@ -42,6 +47,10 @@ public interface Layout {
 
     /**
      * Sets the position of nodes that the layout algorithm is not allowed to move.
+     * <p>
+     * Nodes must not also be present in {@link #getMovableNodesInitialPositions() movable nodes initial positions};
+     * otherwise, {@link #run(Graph, LayoutParameters)} will throw a {@link com.powsybl.commons.PowsyblException}.
+     * </p>
      *
      * @param fixedNodesPositions a map associating equipment id of nodes to their position; must not be {@code null}
      */

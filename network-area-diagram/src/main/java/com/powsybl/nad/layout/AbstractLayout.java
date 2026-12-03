@@ -6,6 +6,7 @@
  */
 package com.powsybl.nad.layout;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.nad.model.*;
 import org.jgrapht.alg.util.Pair;
 
@@ -26,6 +27,8 @@ public abstract class AbstractLayout implements Layout {
     public void run(Graph graph, LayoutParameters layoutParameters) {
         Objects.requireNonNull(graph);
         Objects.requireNonNull(layoutParameters);
+
+        checkNodesPositions();
 
         nodesLayout(graph, layoutParameters);
         busNodesLayout(graph);
@@ -61,6 +64,14 @@ public abstract class AbstractLayout implements Layout {
         Objects.requireNonNull(topLeft);
         Objects.requireNonNull(edgeConnection);
         textNodesWithFixedPosition.put(voltageLevelId, new TextPosition(topLeft, edgeConnection));
+    }
+
+    protected void checkNodesPositions() {
+        Set<String> overlap = new HashSet<>(movableNodesInitialPositions.keySet());
+        overlap.retainAll(fixedNodesPositions.keySet());
+        if (!overlap.isEmpty()) {
+            throw new PowsyblException("Nodes cannot be both movable and fixed: " + overlap);
+        }
     }
 
     protected abstract void nodesLayout(Graph graph, LayoutParameters layoutParameters);
