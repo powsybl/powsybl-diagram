@@ -6,6 +6,7 @@
  */
 package com.powsybl.nad.layout;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.nad.model.*;
 import org.jgrapht.alg.util.Pair;
 
@@ -18,14 +19,16 @@ import java.util.stream.Stream;
  */
 public abstract class AbstractLayout implements Layout {
 
-    private Map<String, Point> initialNodePositions = Collections.emptyMap();
-    private Set<String> nodesWithFixedPosition = Collections.emptySet();
+    private Map<String, Point> movableNodesInitialPositions = Collections.emptyMap();
+    private Map<String, Point> fixedNodesPositions = Collections.emptyMap();
     private final Map<String, TextPosition> textNodesWithFixedPosition = new HashMap<>();
 
     @Override
     public void run(Graph graph, LayoutParameters layoutParameters) {
         Objects.requireNonNull(graph);
         Objects.requireNonNull(layoutParameters);
+
+        checkMovableAndFixedNodesOverlap();
 
         nodesLayout(graph, layoutParameters);
         busNodesLayout(graph);
@@ -35,24 +38,24 @@ public abstract class AbstractLayout implements Layout {
     }
 
     @Override
-    public Map<String, Point> getInitialNodePositions() {
-        return initialNodePositions;
+    public Map<String, Point> getMovableNodesInitialPositions() {
+        return movableNodesInitialPositions;
     }
 
     @Override
-    public void setInitialNodePositions(Map<String, Point> initialNodePositions) {
+    public void setMovableNodesInitialPositions(Map<String, Point> initialNodePositions) {
         Objects.requireNonNull(initialNodePositions);
-        this.initialNodePositions = initialNodePositions;
+        this.movableNodesInitialPositions = initialNodePositions;
     }
 
     @Override
-    public void setNodesWithFixedPosition(Set<String> nodesWithFixedPosition) {
-        this.nodesWithFixedPosition = nodesWithFixedPosition;
+    public void setFixedNodesPositions(Map<String, Point> nodesWithFixedPosition) {
+        this.fixedNodesPositions = nodesWithFixedPosition;
     }
 
     @Override
-    public Set<String> getNodesWithFixedPosition() {
-        return nodesWithFixedPosition;
+    public Map<String, Point> getFixedNodesPositions() {
+        return fixedNodesPositions;
     }
 
     @Override
@@ -63,9 +66,12 @@ public abstract class AbstractLayout implements Layout {
         textNodesWithFixedPosition.put(voltageLevelId, new TextPosition(topLeft, edgeConnection));
     }
 
-    public void setFixedNodePositions(Map<String, Point> fixedNodePositions) {
-        setInitialNodePositions(fixedNodePositions);
-        setNodesWithFixedPosition(fixedNodePositions.keySet());
+    protected void checkMovableAndFixedNodesOverlap() {
+        Set<String> overlap = new HashSet<>(movableNodesInitialPositions.keySet());
+        overlap.retainAll(fixedNodesPositions.keySet());
+        if (!overlap.isEmpty()) {
+            throw new PowsyblException("Nodes cannot be both movable and fixed: " + overlap);
+        }
     }
 
     protected abstract void nodesLayout(Graph graph, LayoutParameters layoutParameters);
