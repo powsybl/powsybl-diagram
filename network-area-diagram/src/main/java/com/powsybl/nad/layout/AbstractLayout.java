@@ -28,7 +28,7 @@ public abstract class AbstractLayout implements Layout {
         Objects.requireNonNull(graph);
         Objects.requireNonNull(layoutParameters);
 
-        checkNodesPositions();
+        checkMovableAndFixedNodesOverlap();
 
         nodesLayout(graph, layoutParameters);
         busNodesLayout(graph);
@@ -66,7 +66,7 @@ public abstract class AbstractLayout implements Layout {
         textNodesWithFixedPosition.put(voltageLevelId, new TextPosition(topLeft, edgeConnection));
     }
 
-    protected void checkNodesPositions() {
+    protected void checkMovableAndFixedNodesOverlap() {
         Set<String> overlap = new HashSet<>(movableNodesInitialPositions.keySet());
         overlap.retainAll(fixedNodesPositions.keySet());
         if (!overlap.isEmpty()) {

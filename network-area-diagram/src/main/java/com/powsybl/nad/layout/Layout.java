@@ -29,7 +29,8 @@ public interface Layout {
      *
      * @param graph the graph; must not be {@code null}
      * @param layoutParameters the configuration parameters for the layout; must not be {@code null}
-     * @throws com.powsybl.commons.PowsyblException if a node is specified in both movable nodes initial positions and fixed nodes positions
+     * @throws com.powsybl.commons.PowsyblException if a node is specified as both movable and fixed
+     * (belonging to both {@link #getMovableNodesInitialPositions() movable nodes initial positions} and {@link #getFixedNodesPositions() fixed nodes positions})
      */
     void run(Graph graph, LayoutParameters layoutParameters);
 
