@@ -93,7 +93,7 @@ class FourSubstationsNetworkTest extends AbstractTest {
             .setId("BATTERY")
             .setNode(6)
             .setTargetP(50.)
-            .setTargetQ(2.)
+            .setLocalTargetQ(2.)
             .setMinP(-5)
             .setMaxP(60)
             .add();
