@@ -36,9 +36,13 @@ SingleLineDiagram.draw(network, voltageLevelOrSubstationId, pathToSvgFile, sldPa
 
 ## SVG identifier provider
 
+An `IdProvider` generates identifiers for SVG elements so that they can be
+distinguished and referenced.
 By default, `SldParameters` uses `LegacyIdProvider`, which preserves the historical
-identifier format. The provider is created from the `prefixId` configured in
-`SvgParameters`.
+identifier format. For compatibility with existing configurations, `prefixId`
+remains in `SvgParameters`: it is passed to the identifier provider factory and
+is also used by the default legend writer. Use a different prefix for each
+diagram displayed on the same page to reduce identifier collisions between diagrams.
 
 To use another strategy, configure an `IdProviderFactory`:
 
@@ -48,6 +52,8 @@ SldParameters sldParameters = new SldParameters()
         .setIdProviderFactory(IntIdProvider::new);
 ```
 
-The factory creates a new provider for each diagram. Provider implementations
-must keep their identifier keys typed by semantic use (equipment, equipment
-subtype, or wire) instead of concatenating their arguments into a single key.
+The standard drawing methods call the factory for each diagram. `IntIdProvider`
+assigns successive numbers to identifiers, while `LegacyIdProvider` retains the
+historical format, which does not guarantee uniqueness for all inputs. Custom
+providers should generate distinct identifiers for distinct SVG elements; callers
+must not assume that repeated calls with the same arguments return the same identifier.
