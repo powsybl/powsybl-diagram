@@ -50,6 +50,7 @@ public abstract class AbstractLayout implements Layout {
 
     @Override
     public void setFixedNodesPositions(Map<String, Point> nodesWithFixedPosition) {
+        Objects.requireNonNull(nodesWithFixedPosition);
         this.fixedNodesPositions = nodesWithFixedPosition;
     }
 
