@@ -9,6 +9,7 @@ package com.powsybl.nad.svg;
 
 import com.powsybl.diagram.test.Networks;
 import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import com.powsybl.nad.AbstractTest;
 import com.powsybl.nad.build.iidm.VoltageLevelFilter;
 import com.powsybl.nad.layout.BasicForceLayout;
@@ -56,6 +57,15 @@ class EdgesToInvisibleNodesTest extends AbstractTest {
     void testEdgesToInvisibleNodesDisplayed() {
         assertSvgEquals("/edges_to_invisible_nodes_displayed.svg", network,
                 VoltageLevelFilter.createVoltageLevelsFilter(network, List.of("vl1")),
+                new BasicForceLayout());
+    }
+
+    @Test
+    void testEdgesToInvisibleNodesHiddenEurostagTutorial() {
+        network = EurostagTutorialExample1Factory.create();
+        getLayoutParameters().setEdgesToInvisibleNodesDisplayed(false);
+        assertSvgEquals("/eurostag-tutorial-example1_hidden.svg", network,
+                VoltageLevelFilter.createVoltageLevelsFilter(network, List.of("VLHV1", "VLHV2", "VLGEN")),
                 new BasicForceLayout());
     }
 }
