@@ -19,6 +19,9 @@ import com.powsybl.nad.svg.iidm.TopologicalStyleProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * @author Massimo Ferraro {@literal <massimo.ferraro at soft.it>}
+ */
 class InjectionsTest extends AbstractTest {
 
     @BeforeEach
