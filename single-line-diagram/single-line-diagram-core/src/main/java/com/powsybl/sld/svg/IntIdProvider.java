@@ -21,6 +21,10 @@ public class IntIdProvider implements IdProvider {
         this.count = 0;
     }
 
+    boolean hasPrefixId() {
+        return !prefixId.isEmpty();
+    }
+
     @Override
     public String createSvgId(String equipmentId) {
         return nextId();

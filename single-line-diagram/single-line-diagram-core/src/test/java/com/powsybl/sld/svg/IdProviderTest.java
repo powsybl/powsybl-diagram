@@ -41,6 +41,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author Nicolas Rol {@literal <nicolas.rol at rte-france.com>}
@@ -81,6 +82,25 @@ class IdProviderTest extends AbstractTestCaseIidm {
 
         assertEquals(toString("/TestLegacyIdProvider.json"), toMetadata(g, "/TestLegacyIdProvider.json",
             componentLibrary, layoutParameters, svgParameters, labelProvider, styleProvider, svgLegendWriter));
+    }
+
+    @Test
+    void testGraphRenderingAppliesSvgPrefixWithLegacyBuilder() {
+        svgParameters.setPrefixId("prefix");
+        VoltageLevelGraph explicitlyPrefixedGraph = new NetworkGraphBuilder(network, layoutParameters,
+                new IntIdProvider(svgParameters.getPrefixId())).buildVoltageLevelGraph("VL1");
+        new SmartVoltageLevelLayoutFactory(network).create(explicitlyPrefixedGraph).run(layoutParameters);
+        String explicitlyPrefixedSvg = toSVG(explicitlyPrefixedGraph, "/explicitlyPrefixed.svg", componentLibrary,
+                layoutParameters, svgParameters, labelProvider, styleProvider, svgLegendWriter);
+        assertTrue(explicitlyPrefixedSvg.contains("id=\"prefix0\""));
+
+        VoltageLevelGraph legacyGraph = new NetworkGraphBuilder(network, layoutParameters).buildVoltageLevelGraph("VL1");
+        assertEquals(IntIdProvider.class, legacyGraph.getIdProvider().getClass());
+        new SmartVoltageLevelLayoutFactory(network).create(legacyGraph).run(layoutParameters);
+        String legacySvg = toSVG(legacyGraph, "/legacyPrefix.svg", componentLibrary,
+                layoutParameters, svgParameters, labelProvider, styleProvider, svgLegendWriter);
+        assertTrue(legacySvg.contains("id=\"prefix0\""),
+                "Rendering a graph built with the existing constructor should apply SvgParameters.prefixId");
     }
 
     @Test

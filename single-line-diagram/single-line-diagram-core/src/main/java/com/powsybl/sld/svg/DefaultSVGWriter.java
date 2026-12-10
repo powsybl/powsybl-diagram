@@ -26,6 +26,7 @@ import com.powsybl.sld.model.nodes.feeders.FeederWithSides;
 import com.powsybl.sld.svg.GraphMetadata.FeederInfoMetadata;
 import com.powsybl.sld.svg.styles.StyleClassConstants;
 import com.powsybl.sld.svg.styles.StyleProvider;
+import com.powsybl.sld.util.IdUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.math3.util.Precision;
 import org.slf4j.Logger;
@@ -121,6 +122,18 @@ public class DefaultSVGWriter implements SVGWriter {
         DomUtil.transformDocument(document, writer);
 
         return metadata;
+    }
+
+    private String getSvgIdWithPrefix(Graph graph, String svgId) {
+        if (svgParameters.getPrefixId().isEmpty()
+                || !(graph.getIdProvider() instanceof IntIdProvider intIdProvider)
+                || intIdProvider.hasPrefixId()) {
+            return svgId;
+        }
+        String prefixId = svgParameters.getPrefixId();
+        return svgId.startsWith("id")
+                ? IdUtil.escapeId(prefixId + IdUtil.unescapeId(svgId))
+                : IdUtil.escapeClassName(prefixId + IdUtil.unescape(svgId));
     }
 
     private void setDocumentSize(Graph graph, Document document) {
@@ -227,7 +240,7 @@ public class DefaultSVGWriter implements SVGWriter {
                                     StyleProvider styleProvider,
                                     SVGLegendWriter legendWriter) {
         Element g = root.getOwnerDocument().createElement(GROUP);
-        g.setAttribute("id", graph.getSvgId());
+        g.setAttribute("id", getSvgIdWithPrefix(graph, graph.getSvgId()));
         g.setAttribute(CLASS, StyleClassConstants.VOLTAGE_LEVEL_CLASS);
 
         if (!graph.isForVoltageLevelDiagram()) {
@@ -264,7 +277,7 @@ public class DefaultSVGWriter implements SVGWriter {
 
         // To avoid overlapping lines over the switches, first, we draw all nodes except the switch nodes and bus connections,
         // then we draw all the edges, and finally we draw the switch nodes and bus connections
-        String cellId = cell.getSvgId();
+        String cellId = getSvgIdWithPrefix(graph, cell.getSvgId());
         Element g = root.getOwnerDocument().createElement(GROUP);
         g.setAttribute("id", cellId);
         writeStyleClasses(g, styleProvider.getCellStyles(cell));
@@ -311,7 +324,7 @@ public class DefaultSVGWriter implements SVGWriter {
 
         Element gridRoot = document.createElement(GROUP);
 
-        String gridId = graph.getGridSvgId();
+        String gridId = getSvgIdWithPrefix(graph, graph.getGridSvgId());
         gridRoot.setAttribute("id", gridId);
         gridRoot.setAttribute(CLASS, StyleClassConstants.GRID_STYLE_CLASS);
 
@@ -393,7 +406,7 @@ public class DefaultSVGWriter implements SVGWriter {
 
         for (BusNode busNode : graph.getNodeBuses()) {
 
-            String nodeId = busNode.getSvgId();
+            String nodeId = getSvgIdWithPrefix(graph, busNode.getSvgId());
 
             Element g = root.getOwnerDocument().createElement(GROUP);
             g.setAttribute("id", nodeId);
@@ -437,7 +450,7 @@ public class DefaultSVGWriter implements SVGWriter {
                              Collection<? extends Node> nodes) {
 
         for (Node node : nodes) {
-            String nodeSvgId = node.getSvgId();
+            String nodeSvgId = getSvgIdWithPrefix(graph, node.getSvgId());
             Element g = root.getOwnerDocument().createElement(GROUP);
             g.setAttribute("id", nodeSvgId);
             writeStyleClasses(g, styleProvider.getNodeStyles(graph.getVoltageLevelGraph(node), node, componentLibrary, svgParameters.isShowInternalNodes()));
@@ -499,6 +512,7 @@ public class DefaultSVGWriter implements SVGWriter {
                         ? node.getSvgId()
                         : graph.getIdProvider().createSvgId(node.getId(), labelPosition.positionName());
             }
+            svgId = getSvgIdWithPrefix(graph, svgId);
             label.setAttribute("id", svgId);
             if (labelPosition.isCentered()) {
                 label.setAttribute(TEXT_ANCHOR, MIDDLE);
@@ -527,7 +541,7 @@ public class DefaultSVGWriter implements SVGWriter {
     protected void drawGraphLabel(Element root, VoltageLevelGraph graph, GraphMetadata metadata) {
         // drawing the label of the voltageLevel
         String unescapedId = "LABEL_VL_" + graph.getVoltageLevelInfos().id();
-        String idLabelVoltageLevel = graph.getLabelSvgId();
+        String idLabelVoltageLevel = getSvgIdWithPrefix(graph, graph.getLabelSvgId());
         Element gLabel = root.getOwnerDocument().createElement(GROUP);
         gLabel.setAttribute("id", idLabelVoltageLevel);
 
@@ -904,6 +918,7 @@ public class DefaultSVGWriter implements SVGWriter {
         if (svgId == null) {
             svgId = graph.getIdProvider().createSvgId(equipmentNode.getId(), feederInfo.getComponentType());
         }
+        svgId = getSvgIdWithPrefix(graph, svgId);
         g.setAttribute("id", svgId);
         String componentType = feederInfo.getComponentType();
 
@@ -961,6 +976,7 @@ public class DefaultSVGWriter implements SVGWriter {
         if (svgId == null) {
             svgId = graph.getIdProvider().createSvgId(busNode.getId(), busInfo.getComponentType());
         }
+        svgId = getSvgIdWithPrefix(graph, svgId);
         g.setAttribute("id", svgId);
 
         // Metadata
@@ -990,7 +1006,7 @@ public class DefaultSVGWriter implements SVGWriter {
     protected void drawEdges(Element root, VoltageLevelGraph graph, GraphMetadata metadata,
                              LabelProvider initProvider, StyleProvider styleProvider, Collection<Edge> edges) {
         for (Edge edge : edges) {
-            String wireId = edge.getSvgId();
+            String wireId = getSvgIdWithPrefix(graph, edge.getSvgId());
 
             List<Point> pol = new ArrayList<>();
             if (!edge.isZeroLength()) {
@@ -1005,8 +1021,8 @@ public class DefaultSVGWriter implements SVGWriter {
             }
 
             metadata.addWireMetadata(new GraphMetadata.WireMetadata(wireId,
-                    edge.getNode1().getSvgId(),
-                    edge.getNode2().getSvgId(),
+                    getSvgIdWithPrefix(graph, edge.getNode1().getSvgId()),
+                    getSvgIdWithPrefix(graph, edge.getNode2().getSvgId()),
                     svgParameters.isDrawStraightWires(),
                     false));
 
@@ -1135,7 +1151,7 @@ public class DefaultSVGWriter implements SVGWriter {
 
     private void drawSnakeLines(Graph graph, BranchEdge edge, Element root, GraphMetadata metadata, StyleProvider styleProvider) {
         Element g = root.getOwnerDocument().createElement(GROUP);
-        String snakeLineId = edge.getSvgId();
+        String snakeLineId = getSvgIdWithPrefix(graph, edge.getSvgId());
         g.setAttribute("id", snakeLineId);
         writeStyleClasses(g, styleProvider.getEdgeStyles(graph, edge));
 
@@ -1157,8 +1173,8 @@ public class DefaultSVGWriter implements SVGWriter {
         g.appendChild(polyline);
 
         metadata.addWireMetadata(new GraphMetadata.WireMetadata(snakeLineId,
-                edge.getNode1().getSvgId(),
-                edge.getNode2().getSvgId(),
+                getSvgIdWithPrefix(graph, edge.getNode1().getSvgId()),
+                getSvgIdWithPrefix(graph, edge.getNode2().getSvgId()),
                 svgParameters.isDrawStraightWires(),
                 true));
     }
