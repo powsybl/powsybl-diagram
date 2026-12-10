@@ -6,10 +6,13 @@
  */
 package com.powsybl.nad.layout;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.nad.model.Edge;
 import com.powsybl.nad.model.Graph;
 import com.powsybl.nad.model.Node;
 import com.powsybl.nad.model.Point;
+
+import java.util.Map;
 
 /**
  * @author Luma Zamarreño {@literal <zamarrenolm at aia.es>}
@@ -17,11 +20,21 @@ import com.powsybl.nad.model.Point;
 public class BasicFixedLayout extends AbstractLayout {
 
     @Override
+    public Map<String, Point> getMovableNodesInitialPositions() {
+        throw new PowsyblException("BasicFixedLayout does not support movable nodes; use getFixedNodesPositions instead.");
+    }
+
+    @Override
+    public void setMovableNodesInitialPositions(Map<String, Point> initialNodePositions) {
+        throw new PowsyblException("BasicFixedLayout does not support movable nodes; use setFixedNodesPositions instead.");
+    }
+
+    @Override
     protected void nodesLayout(Graph graph, LayoutParameters layoutParameters) {
         org.jgrapht.Graph<Node, Edge> jgraphtGraph = graph.getJgraphtGraph(layoutParameters.isTextNodesForceLayout());
 
         jgraphtGraph.vertexSet().forEach(node -> {
-            Point p = getInitialNodePositions().get(node.getEquipmentId());
+            Point p = getFixedNodesPositions().get(node.getEquipmentId());
             if (p != null) {
                 node.setPosition(p.x(), p.y());
             }
