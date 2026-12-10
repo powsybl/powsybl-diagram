@@ -11,8 +11,8 @@ Most examples use the same node/breaker voltage level, with two busbar rows, an 
 a stacked load feeder, a generator and a fictitious breaker.
 The snake-line and voltage-level padding examples share a second network with two substations:
 substation `A` contains two voltage levels (`A400` and `A225`) linked by two transformers `T1` and `T2`,
-and substation `B` contains `B225`, linked to `A225` by line `L`.
-The transformer connections are snake lines **inside** substation `A`; line `L` is a snake line **between** substations.
+and substation `B` contains `B225`, linked to `A225` by lines `L1` (routed below the voltage levels) and `L2` (routed above).
+The transformer connections are snake lines **inside** substation `A`; lines `L1` and `L2` are snake lines **between** substations.
 `busbarsAlignment` uses a small substation with a one-busbar and a three-busbar voltage level,
 and `displayTeePointsInVoltageLevels` uses a tee-point network.
 Except where noted, each comparison changes only the named parameter from its default.
@@ -78,7 +78,8 @@ It only has a visible effect when several connections need separate lanes.
 Default: `20`. Set with `setHorizontalSnakeLinePadding(double)`.
 In the example, `T1` and `T2` leave `A400` from the top and enter `A225` from the bottom, so they cross the gap
 between the two voltage levels in two vertical lanes (where the transformer symbols are drawn).
-Increasing the padding moves these lanes apart and widens the gap. Line `L`, between substations, is not affected.
+Increasing the padding moves these lanes apart and widens the gap.
+Lines `L1` and `L2`, between substations, are routed by the zone layout and do not use this padding.
 
 | Default: `20` | `60` |
 |:---:|:---:|
@@ -90,7 +91,8 @@ Increasing the padding moves these lanes apart and widens the gap. Line `L`, bet
 above or below the voltage levels of a substation **inside a substation**. It only has a visible effect when several connections need separate lanes.
 Default: `25`. Set with `setVerticalSnakeLinePadding(double)`.
 In the example, `T1` and `T2` run in two horizontal lanes above `A400` and two below `A225`;
-increasing the padding moves these lanes apart. Line `L`, between substations, is not affected.
+increasing the padding moves these lanes apart.
+Lines `L1` and `L2`, between substations, are routed by the zone layout and do not use this padding.
 
 | Default: `25` | `60` |
 |:---:|:---:|
@@ -237,7 +239,7 @@ including the space between substations in a matrix layout and the routing area 
 Unlike `horizontalSnakeLinePadding` and `verticalSnakeLinePadding`, it does not space the snake lines inside a substation. This is only useful for snakelines **between substations**.
 Default: `90`. Set with `setZoneLayoutSnakeLinePadding(int)`.
 The examples draw the snake-line network (substations `A` and `B`) in a one-row `MatrixZoneLayoutFactory` layout:
-increasing the margin widens the gap crossed by line `L` between `A225` and `B225`, and the margin around the substations,
+increasing the margin widens the gap crossed by lines `L1` and `L2` between `A225` and `B225`, and the margin around the substations,
 while the transformer lanes inside substation `A` keep the same spacing.
 
 | Default: `90` | `180` |
