@@ -116,6 +116,7 @@
 .nad-load {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
 .nad-battery {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
 .nad-generator {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linecap: round; fill: none}
+.nad-generator-type {stroke: var(--nad-vl-color, lightgrey); stroke-width: 1; stroke-linecap: round; fill: white}
 .nad-capacitor {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
 .nad-inductor {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none}
 .nad-svc {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linejoin:round; fill: none}
@@ -280,19 +281,19 @@
         <g class="nad-vl0to30">
             <g class="nad-bus-1">
                 <g id="43">
-                    <polyline class="nad-edge-path" points="-146.08,-165.35 -155.00,-252.39"/>
+                    <polyline class="nad-edge-path" points="-127.47,-164.22 -108.09,-249.54"/>
                     <g>
-                        <circle cx="-157.55" cy="-277.26" r="25.00"/>
-                        <g transform="translate(-182.55,-302.26)" class="nad-load">
+                        <circle cx="-102.55" cy="-273.92" r="25.00"/>
+                        <g transform="translate(-127.55,-298.92)" class="nad-load">
                             <path d="M7.3223,7.3223 42.6777,42.6777 M42.6777,7.3223 7.3223,42.6777"></path>
                         </g>
                     </g>
                 </g>
                 <g id="44">
-                    <polyline class="nad-edge-path" points="-166.16,-56.83 -205.64,21.25"/>
+                    <polyline class="nad-edge-path" points="-159.27,-53.90 -188.28,28.65"/>
                     <g>
-                        <circle cx="-216.92" cy="43.56" r="25.00"/>
-                        <g transform="translate(-241.92,18.56)" class="nad-capacitor">
+                        <circle cx="-196.57" cy="52.24" r="25.00"/>
+                        <g transform="translate(-221.57,27.24)" class="nad-capacitor">
                             <path d="M25,12 v10 M10,22 h30 M10,28 h30 M25,28 v10"></path>
                         </g>
                     </g>
@@ -302,10 +303,10 @@
         <g class="nad-vl0to30">
             <g class="nad-bus-0">
                 <g id="50">
-                    <polyline class="nad-edge-path" points="226.25,-43.32 329.21,-99.95"/>
+                    <polyline class="nad-edge-path" points="223.28,-47.67 313.55,-122.89"/>
                     <g>
-                        <circle cx="351.11" cy="-112.00" r="25.00"/>
-                        <g transform="translate(326.11,-137.00)" class="nad-generator">
+                        <circle cx="332.75" cy="-138.90" r="25.00"/>
+                        <g transform="translate(307.75,-163.90)" class="nad-generator">
                             <path d="M10,25 A 15 50 0 0 1 25,25 A 15 50 0 0 0 40,25"></path>
                         </g>
                     </g>

@@ -18,6 +18,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
 
 /**
@@ -117,7 +118,7 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
 
     private List<Double> computeInjectionAngles(Graph graph, VoltageLevelNode vlNode, SvgParameters svgParameters) {
         List<Double> anglesOtherEdges = graph.getEdgeStream(vlNode)
-                .mapToDouble(e -> getAngle(e, graph, vlNode))
+                .flatMapToDouble(e -> getAngles(e, graph, vlNode))
                 .sorted().boxed().collect(Collectors.toList());
         int nbInjections = vlNode.getBusNodeStream().mapToInt(BusNode::getInjectionCount).sum();
         return findAvailableAngles(anglesOtherEdges, nbInjections, svgParameters.getInjectionAperture());
@@ -211,6 +212,13 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
             return threeWtEdge.getEdgeAngle();
         }
         throw new PowsyblException("Unexpected edge type: " + edge.getClass().getName());
+    }
+
+    private DoubleStream getAngles(Edge edge, Graph graph, Node vlNode) {
+        if (edge instanceof BranchEdge branchEdge && !graph.isNotALoop(edge)) {
+            return DoubleStream.of(branchEdge.getEdgeStartAngle(BranchEdge.Side.ONE), branchEdge.getEdgeStartAngle(BranchEdge.Side.TWO));
+        }
+        return DoubleStream.of(getAngle(edge, graph, vlNode));
     }
 
     protected void computeThreeWtEdgeCoordinates(Graph graph, ThreeWtNode threeWtNode, SvgParameters svgParameters) {
