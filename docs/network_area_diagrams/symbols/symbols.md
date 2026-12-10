@@ -1,6 +1,6 @@
 # Symbols
 
-## injections
+## Injections
 
 The injection icons are listed in the table below.
 
