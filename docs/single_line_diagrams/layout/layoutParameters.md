@@ -4,17 +4,8 @@ Layout parameters are parameters that are common to all layouts.
 
 The parameters below belong to `com.powsybl.sld.layout.LayoutParameters`, available through
 `SldParameters.getLayoutParameters()`. Their effect depends on the layout and on the equipment present in the network.
-Distances are in SVG coordinate units, not electrical units. Numeric distances, padding values and component lists
-do not have a finite set of possible values.
+Distances are in SVG coordinate units.
 
-Most examples use the same node/breaker voltage level, with two busbar rows, an internal coupling,
-a stacked load feeder, a generator and a fictitious breaker.
-The snake-line and voltage-level padding examples share a second network with two substations:
-substation `A` contains two voltage levels (`A400` and `A225`) linked by two transformers `T1` and `T2`,
-and substation `B` contains `B225`, linked to `A225` by lines `L1` (routed below the voltage levels) and `L2` (routed above).
-The transformer connections are snake lines **inside** substation `A`; lines `L1` and `L2` are snake lines **between** substations.
-`busbarsAlignment` uses a small substation with a one-busbar and a three-busbar voltage level,
-and `displayTeePointsInVoltageLevels` uses a tee-point network.
 Except where noted, each comparison changes only the named parameter from its default.
 
 ## Spacing and cell dimensions
