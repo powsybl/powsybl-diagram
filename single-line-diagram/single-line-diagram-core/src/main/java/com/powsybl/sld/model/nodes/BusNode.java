@@ -31,7 +31,7 @@ public class BusNode extends EquipmentNode {
     private Position position = new Position(-1, -1);
 
     public BusNode(String id, String name, boolean fictitious) {
-        this(id, name, fictitious, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, name, fictitious, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public BusNode(String id, String name, boolean fictitious, IdProvider idProvider) {

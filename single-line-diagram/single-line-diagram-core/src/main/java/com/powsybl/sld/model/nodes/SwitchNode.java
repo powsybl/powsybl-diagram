@@ -36,7 +36,7 @@ public class SwitchNode extends EquipmentNode {
     private final SwitchKind kind;
 
     public SwitchNode(String id, String name, String componentType, boolean fictitious, SwitchKind kind, boolean open) {
-        this(id, name, componentType, fictitious, kind, open, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, name, componentType, fictitious, kind, open, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public SwitchNode(String id, String name, String componentType, boolean fictitious, SwitchKind kind, boolean open,

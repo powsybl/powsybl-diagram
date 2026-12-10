@@ -27,7 +27,7 @@ public class FeederNode extends EquipmentNode {
     public FeederNode(String id, String name, String equipmentId, String componentTypeName, boolean fictitious,
                          Feeder feeder, Orientation orientation) {
         this(id, name, equipmentId, componentTypeName, fictitious, feeder, orientation,
-                new com.powsybl.sld.svg.LegacyIdProvider(""));
+                new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public FeederNode(String id, String name, String equipmentId, String componentTypeName, boolean fictitious,

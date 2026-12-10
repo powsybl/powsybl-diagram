@@ -34,7 +34,7 @@ public class SldParameters {
     private VoltageLevelLayoutFactoryCreator voltageLevelLayoutFactoryCreator = VoltageLevelLayoutFactoryCreator.newSmartVoltageLevelLayoutFactoryCreator();
     private SubstationLayoutFactory substationLayoutFactory = new HorizontalSubstationLayoutFactory();
     private ZoneLayoutFactory zoneLayoutFactory = new HorizontalZoneLayoutFactory();
-    private IdProviderFactory idProviderFactory = LegacyIdProvider::new;
+    private IdProviderFactory idProviderFactory = IntIdProvider::new;
 
     private ZoneLayoutPathFinderFactory zoneLayoutPathFinderFactory = DijkstraPathFinder::new;
 

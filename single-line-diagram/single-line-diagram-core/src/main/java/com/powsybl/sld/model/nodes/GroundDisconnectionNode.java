@@ -16,7 +16,7 @@ public class GroundDisconnectionNode extends EquipmentNode {
     private final boolean isDisconnectorOpen;
 
     public GroundDisconnectionNode(String id, String name, boolean isDisconnectorOpen, String componentTypeName) {
-        this(id, name, isDisconnectorOpen, componentTypeName, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, name, isDisconnectorOpen, componentTypeName, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public GroundDisconnectionNode(String id, String name, boolean isDisconnectorOpen, String componentTypeName,

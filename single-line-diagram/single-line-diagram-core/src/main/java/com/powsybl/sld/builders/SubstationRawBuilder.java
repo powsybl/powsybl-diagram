@@ -13,7 +13,7 @@ import com.powsybl.sld.model.graphs.SubstationGraph;
 import com.powsybl.sld.model.nodes.FeederNode;
 import com.powsybl.sld.model.nodes.NodeSide;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +41,7 @@ public class SubstationRawBuilder extends AbstractRawBuilder {
     ZoneRawBuilder zBuilder;
 
     public SubstationRawBuilder(String id, ZoneRawBuilder parentBuilder) {
-        this(id, parentBuilder, parentBuilder == null ? new LegacyIdProvider("") : parentBuilder.getGraph().getIdProvider());
+        this(id, parentBuilder, parentBuilder == null ? new IntIdProvider("") : parentBuilder.getGraph().getIdProvider());
     }
 
     public SubstationRawBuilder(String id, ZoneRawBuilder parentBuilder, IdProvider idProvider) {

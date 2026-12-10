@@ -21,7 +21,7 @@ public class EquipmentNode extends AbstractNode {
     private final String equipmentId;
 
     public EquipmentNode(NodeType type, String id, String name, String equipmentId, String componentTypeName, boolean fictitious) {
-        this(type, id, name, equipmentId, componentTypeName, fictitious, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(type, id, name, equipmentId, componentTypeName, fictitious, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public EquipmentNode(NodeType type, String id, String name, String equipmentId, String componentTypeName,

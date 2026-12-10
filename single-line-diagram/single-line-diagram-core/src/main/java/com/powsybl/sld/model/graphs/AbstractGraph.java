@@ -15,7 +15,7 @@ import com.powsybl.sld.model.coordinate.Point;
 import com.powsybl.sld.model.nodes.BranchEdge;
 import com.powsybl.sld.model.nodes.Node;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -43,7 +43,7 @@ public abstract class AbstractGraph implements Graph {
     protected final IdProvider idProvider;
 
     AbstractGraph(Graph parentGraph) {
-        this(parentGraph, parentGraph == null ? new LegacyIdProvider("") : parentGraph.getIdProvider());
+        this(parentGraph, parentGraph == null ? new IntIdProvider("") : parentGraph.getIdProvider());
     }
 
     AbstractGraph(Graph parentGraph, IdProvider idProvider) {

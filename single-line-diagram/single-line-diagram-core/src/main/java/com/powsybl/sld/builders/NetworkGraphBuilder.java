@@ -18,7 +18,7 @@ import com.powsybl.sld.model.graphs.*;
 import com.powsybl.sld.model.nodes.*;
 import com.powsybl.sld.postprocessor.GraphBuildPostProcessor;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -56,7 +56,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
     private final IdProvider idProvider;
 
     public NetworkGraphBuilder(Network network, LayoutParameters layoutParameters) {
-        this(network, layoutParameters, new LegacyIdProvider(""));
+        this(network, layoutParameters, new IntIdProvider(""));
     }
 
     public NetworkGraphBuilder(Network network, LayoutParameters layoutParameters, IdProvider idProvider) {

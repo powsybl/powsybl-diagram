@@ -157,7 +157,7 @@ class TestSingleLineDiagramClass extends AbstractTestCaseIidm {
 
     @Test
     void testMultiSubstations() throws IOException {
-        String expected = toString("/TestCase13ZoneGraphVV.svg");
+        String expected = toString("/TestSldClassMultiSubstations.svg");
         network = Networks.createNetworkWithManySubstations();
         List<String> substationIdList = Arrays.asList("A", "B", "C", "D", "E");
         Path svgPath = tmpDir.resolve("result.svg");

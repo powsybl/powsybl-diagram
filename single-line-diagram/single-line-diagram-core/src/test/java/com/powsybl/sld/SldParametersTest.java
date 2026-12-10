@@ -50,6 +50,6 @@ class SldParametersTest {
         assertSame(sldParameters0.getSubstationLayoutFactory(), substationLayoutFactory);
         assertSame(sldParameters0.getZoneLayoutFactory(), zoneLayoutFactory);
         assertSame(sldParameters0.getZoneLayoutPathFinderFactory(), zoneLayoutPathFinderFactory);
-        assertInstanceOf(LegacyIdProvider.class, sldParameters0.createIdProvider());
+        assertInstanceOf(IntIdProvider.class, sldParameters0.createIdProvider());
     }
 }

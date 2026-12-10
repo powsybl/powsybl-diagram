@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class Internal2WTNode extends EquipmentNode {
     public Internal2WTNode(String id, String nameOrId, String equipmentId, String componentType) {
-        this(id, nameOrId, equipmentId, componentType, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, nameOrId, equipmentId, componentType, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public Internal2WTNode(String id, String nameOrId, String equipmentId, String componentType, IdProvider idProvider) {

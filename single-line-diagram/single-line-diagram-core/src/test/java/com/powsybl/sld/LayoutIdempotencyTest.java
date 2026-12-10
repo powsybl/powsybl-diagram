@@ -21,6 +21,7 @@ import com.powsybl.sld.model.graphs.Graph;
 import com.powsybl.sld.model.graphs.SubstationGraph;
 import com.powsybl.sld.model.graphs.VoltageLevelGraph;
 import com.powsybl.sld.model.graphs.ZoneGraph;
+import com.powsybl.sld.svg.LegacyIdProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,7 +39,7 @@ class LayoutIdempotencyTest extends AbstractTestCaseIidm {
     @BeforeEach
     public void setUp() {
         network = Network.create("testCase1", "test");
-        graphBuilder = new NetworkGraphBuilder(network);
+        graphBuilder = new NetworkGraphBuilder(network, layoutParameters, new LegacyIdProvider(""));
         substation = Networks.createSubstation(network, "s", "s", Country.FR);
         vl = Networks.createVoltageLevel(substation, "vl", "vl", TopologyKind.NODE_BREAKER, 380);
         Networks.createBusBarSection(vl, "bbs", 0, 1, 1);
@@ -68,7 +69,8 @@ class LayoutIdempotencyTest extends AbstractTestCaseIidm {
 
     @Test
     void zoneLayoutRunTwiceShouldProduceSameGraph() {
-        ZoneGraph graph = new NetworkGraphBuilder(network).buildZoneGraph(List.of(substation.getId()));
+        ZoneGraph graph = new NetworkGraphBuilder(network, layoutParameters, new LegacyIdProvider(""))
+                .buildZoneGraph(List.of(substation.getId()));
         Layout layout = new HorizontalZoneLayoutFactory().create(graph, DijkstraPathFinder::new, new HorizontalSubstationLayoutFactory(), new PositionVoltageLevelLayoutFactory());
         assertLayoutIdempotent(layout, graph);
     }

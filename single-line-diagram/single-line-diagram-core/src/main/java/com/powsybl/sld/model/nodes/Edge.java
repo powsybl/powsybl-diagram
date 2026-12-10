@@ -10,7 +10,7 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.powsybl.commons.PowsyblException;
 import com.powsybl.sld.model.coordinate.Point;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -28,7 +28,7 @@ public class Edge {
     private final List<Node> nodes;
 
     public Edge(Node node1, Node node2) {
-        this(node1, node2, new LegacyIdProvider(""));
+        this(node1, node2, new IntIdProvider(""));
     }
 
     public Edge(Node node1, Node node2, IdProvider idProvider) {

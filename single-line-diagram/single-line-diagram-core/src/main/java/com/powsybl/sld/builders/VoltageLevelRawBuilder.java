@@ -17,7 +17,7 @@ import com.powsybl.sld.model.nodes.Node;
 import com.powsybl.sld.model.nodes.NodeSide;
 import com.powsybl.sld.model.nodes.SwitchNode;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.util.function.Function;
 
@@ -36,7 +36,7 @@ public class VoltageLevelRawBuilder {
 
     public VoltageLevelRawBuilder(VoltageLevelInfos voltageLevelInfos, SubstationRawBuilder parentBuilder, Function<String, VoltageLevelInfos> getVoltageLevelInfosFromId) {
         this(voltageLevelInfos, parentBuilder, getVoltageLevelInfosFromId,
-                parentBuilder == null ? new LegacyIdProvider("") : parentBuilder.getGraph().getIdProvider());
+                parentBuilder == null ? new IntIdProvider("") : parentBuilder.getGraph().getIdProvider());
     }
 
     public VoltageLevelRawBuilder(VoltageLevelInfos voltageLevelInfos, SubstationRawBuilder parentBuilder,

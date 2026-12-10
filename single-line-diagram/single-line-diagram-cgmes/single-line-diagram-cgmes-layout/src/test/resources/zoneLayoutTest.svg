@@ -154,146 +154,146 @@
 ]]></style>
     <rect class="sld-frame" height="100%" width="100%"/>
     <g>
-        <g class="sld-voltage-level" id="idVoltageLevel11">
-            <g id="idLABEL_95_VL_95_VoltageLevel11">
+        <g class="sld-voltage-level" id="0">
+            <g id="2">
                 <text class="sld-graph-label" x="40.0" y="56.0">VoltageLevel11</text>
             </g>
-            <g class="sld-busbar-section sld-vl300to500 sld-bus-0" id="idBus11" transform="translate(100.0,80.0)">
+            <g class="sld-busbar-section sld-vl300to500 sld-bus-0" id="3" transform="translate(100.0,80.0)">
                 <line x1="0" x2="0" y1="0" y2="60.0"/>
-                <text class="sld-label" id="idBus11_95_NW_95_LABEL" x="-5.0" y="-5.0">Bus11</text>
+                <text class="sld-label" id="4" x="-5.0" y="-5.0">Bus11</text>
             </g>
-            <g class="sld-wire sld-vl300to500 sld-bus-0" id="_95_VoltageLevel11_95_Bus11_95_Load">
+            <g class="sld-wire sld-vl300to500 sld-bus-0" id="34">
                 <polyline points="100.0,110.0,44.5,110.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idLoad_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,59.5,115.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="29" transform="matrix(0.0,-1.0,1.0,0.0,59.5,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idLoad_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,79.5,115.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="30" transform="matrix(0.0,-1.0,1.0,0.0,79.5,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-wire sld-vl300to500 sld-bus-0" id="_95_VoltageLevel11_95_Bus11_95_Transformer_95_ONE">
+            <g class="sld-wire sld-vl300to500 sld-bus-0" id="53">
                 <polyline points="100.0,110.0,160.0,110.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idTransformer_95_ONE_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,135.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="49" transform="matrix(0.0,-1.0,1.0,0.0,135.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idTransformer_95_ONE_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,115.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="48" transform="matrix(0.0,-1.0,1.0,0.0,115.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-load sld-vl300to500 sld-bus-0" id="idLoad" transform="translate(32.0,105.5)">
+            <g class="sld-load sld-vl300to500 sld-bus-0" id="16" transform="translate(32.0,105.5)">
                 <rect height="9" transform="rotate(90.0,8.0,4.5)" width="16"/>
                 <line transform="rotate(90.0,8.0,4.5)" x1="0" x2="16" y1="0" y2="9"/>
                 <line transform="rotate(90.0,8.0,4.5)" x1="16" x2="0" y1="0" y2="9"/>
-                <text class="sld-label" id="idLoad_95_LABEL" x="-5.0" y="-5.0">Load</text>
+                <text class="sld-label" id="21" x="-5.0" y="-5.0">Load</text>
             </g>
-            <g class="sld-vl300to500 sld-bus-0" id="idTransformer_95_ONE" transform="translate(160.0,110.0)">
-                <text class="sld-label" id="idTransformer_95_ONE_95_LABEL" x="-5.0" y="-5.0">Transformer</text>
+            <g class="sld-vl300to500 sld-bus-0" id="35" transform="translate(160.0,110.0)">
+                <text class="sld-label" id="40" x="-5.0" y="-5.0">Transformer</text>
             </g>
         </g>
-        <g class="sld-voltage-level" id="idVoltageLevel12">
-            <g id="idLABEL_95_VL_95_VoltageLevel12">
+        <g class="sld-voltage-level" id="54">
+            <g id="56">
                 <text class="sld-graph-label" x="40.0" y="56.0">VoltageLevel12</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="idBus12" transform="translate(220.0,80.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="57" transform="translate(220.0,80.0)">
                 <line x1="0" x2="0" y1="0" y2="60.0"/>
-                <text class="sld-label" id="idBus12_95_NW_95_LABEL" x="-5.0" y="-5.0">Bus12</text>
+                <text class="sld-label" id="58" x="-5.0" y="-5.0">Bus12</text>
             </g>
-            <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_VoltageLevel12_95_Bus12_95_Transformer_95_TWO">
+            <g class="sld-wire sld-vl180to300 sld-bus-0" id="88">
                 <polyline points="220.0,110.0,160.0,110.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idTransformer_95_TWO_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,175.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="83" transform="matrix(0.0,-1.0,1.0,0.0,175.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idTransformer_95_TWO_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,195.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="84" transform="matrix(0.0,-1.0,1.0,0.0,195.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_VoltageLevel12_95_Bus12_95_Line_95_ONE">
+            <g class="sld-wire sld-vl180to300 sld-bus-0" id="107">
                 <polyline points="220.0,110.0,280.0,110.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idLine_95_ONE_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,255.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="103" transform="matrix(0.0,-1.0,1.0,0.0,255.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idLine_95_ONE_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,235.0,115.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="102" transform="matrix(0.0,-1.0,1.0,0.0,235.0,115.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-vl180to300 sld-bus-0" id="idTransformer_95_TWO" transform="translate(160.0,110.0)">
-                <text class="sld-label" id="idTransformer_95_TWO_95_LABEL" x="-5.0" y="-5.0">Transformer</text>
+            <g class="sld-vl180to300 sld-bus-0" id="70" transform="translate(160.0,110.0)">
+                <text class="sld-label" id="75" x="-5.0" y="-5.0">Transformer</text>
             </g>
-            <g id="idLine_95_ONE" transform="translate(280.0,110.0)">
-                <text class="sld-label" id="idLine_95_ONE_95_LABEL" x="-5.0" y="-5.0">Line</text>
+            <g id="89" transform="translate(280.0,110.0)">
+                <text class="sld-label" id="94" x="-5.0" y="-5.0">Line</text>
             </g>
         </g>
-        <g class="sld-wire sld-vl300to500 sld-bus-0" id="idEDGE_95_Transformer_95_ONE">
+        <g class="sld-wire sld-vl300to500 sld-bus-0" id="120">
             <polyline points=""/>
         </g>
-        <g class="sld-wire sld-vl180to300 sld-bus-0" id="idEDGE_95_Transformer_95_TWO">
+        <g class="sld-wire sld-vl180to300 sld-bus-0" id="121">
             <polyline points=""/>
         </g>
-        <g class="sld-two-wt sld-fictitious" id="idTransformer" transform="translate(155.0,102.5)">
+        <g class="sld-two-wt sld-fictitious" id="108" transform="translate(155.0,102.5)">
             <circle class="sld-vl300to500 sld-bus-0 sld-winding" cx="5" cy="10" r="5" transform="rotate(90.0,5.0,7.5)"/>
             <circle class="sld-vl180to300 sld-bus-0 sld-winding" cx="5" cy="5" r="5" transform="rotate(90.0,5.0,7.5)"/>
         </g>
-        <g class="sld-voltage-level" id="idVoltageLevel21">
-            <g id="idLABEL_95_VL_95_VoltageLevel21">
+        <g class="sld-voltage-level" id="122">
+            <g id="124">
                 <text class="sld-graph-label" x="40.0" y="56.0">VoltageLevel21</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-1" id="idBus21" transform="translate(400.0,200.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-1" id="125" transform="translate(400.0,200.0)">
                 <line x1="0" x2="0" y1="0" y2="60.0"/>
-                <text class="sld-label" id="idBus21_95_NW_95_LABEL" x="-5.0" y="-5.0">Bus21</text>
+                <text class="sld-label" id="126" x="-5.0" y="-5.0">Bus21</text>
             </g>
-            <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_VoltageLevel21_95_Bus21_95_Generator">
+            <g class="sld-wire sld-vl180to300 sld-bus-1" id="156">
                 <polyline points="400.0,230.0,454.0,230.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idGenerator_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,429.0,235.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="151" transform="matrix(0.0,-1.0,1.0,0.0,429.0,235.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idGenerator_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,409.0,235.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="152" transform="matrix(0.0,-1.0,1.0,0.0,409.0,235.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_VoltageLevel21_95_Bus21_95_Line_95_TWO">
+            <g class="sld-wire sld-vl180to300 sld-bus-1" id="175">
                 <polyline points="400.0,230.0,340.0,230.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idLine_95_TWO_95_ARROW_95_REACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,355.0,235.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="171" transform="matrix(0.0,-1.0,1.0,0.0,355.0,235.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idLine_95_TWO_95_ARROW_95_ACTIVE" transform="matrix(0.0,-1.0,1.0,0.0,375.0,235.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="170" transform="matrix(0.0,-1.0,1.0,0.0,375.0,235.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-generator sld-vl180to300 sld-bus-1" id="idGenerator" transform="translate(454.0,224.0)">
+            <g class="sld-generator sld-vl180to300 sld-bus-1" id="138" transform="translate(454.0,224.0)">
                 <circle cx="6" cy="6" r="6"/>
                 <path d="M6,6 A 6 40 0 0 0 2,6"/>
                 <path d="M6,6 A 6 40 0 0 0 10,6"/>
-                <text class="sld-label" id="idGenerator_95_LABEL" x="-5.0" y="-5.0">Generator</text>
+                <text class="sld-label" id="143" x="-5.0" y="-5.0">Generator</text>
             </g>
-            <g id="idLine_95_TWO" transform="translate(340.0,230.0)">
-                <text class="sld-label" id="idLine_95_TWO_95_LABEL" x="-5.0" y="-5.0">Line</text>
+            <g id="157" transform="translate(340.0,230.0)">
+                <text class="sld-label" id="162" x="-5.0" y="-5.0">Line</text>
             </g>
         </g>
-        <g class="sld-wire sld-vl180to300 sld-bus-1" id="idLine">
+        <g class="sld-wire sld-vl180to300 sld-bus-1" id="176">
             <polyline points="280.0,110.0,310.0,110.0,310.0,230.0,340.0,230.0"/>
         </g>
     </g>

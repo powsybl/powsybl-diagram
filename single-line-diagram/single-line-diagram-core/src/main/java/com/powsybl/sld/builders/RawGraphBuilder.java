@@ -12,7 +12,7 @@ import com.powsybl.sld.model.graphs.VoltageLevelGraph;
 import com.powsybl.sld.model.graphs.VoltageLevelInfos;
 import com.powsybl.sld.model.graphs.ZoneGraph;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.util.Comparator;
 import java.util.List;
@@ -33,7 +33,7 @@ public class RawGraphBuilder implements GraphBuilder {
     private ZoneRawBuilder zBuilder;
 
     public RawGraphBuilder() {
-        this(new LegacyIdProvider(""));
+        this(new IntIdProvider(""));
     }
 
     public RawGraphBuilder(IdProvider idProvider) {

@@ -10,7 +10,7 @@ import com.fasterxml.jackson.core.JsonGenerator;
 import com.powsybl.sld.model.blocks.Block;
 import com.powsybl.sld.model.nodes.Node;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -34,7 +34,7 @@ public abstract class AbstractCell implements Cell {
     private final String svgId;
 
     AbstractCell(int cellNumber, CellType type, Collection<Node> nodes) {
-        this(cellNumber, type, nodes, new LegacyIdProvider(""));
+        this(cellNumber, type, nodes, new IntIdProvider(""));
     }
 
     AbstractCell(int cellNumber, CellType type, Collection<Node> nodes, IdProvider idProvider) {

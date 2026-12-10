@@ -21,7 +21,7 @@ public class Middle2WTNode extends AbstractMiddleTwtNode {
 
     public Middle2WTNode(String id, String name, VoltageLevelInfos voltageLevelInfosLeg1, VoltageLevelInfos voltageLevelInfosLeg2, String componentType) {
         this(id, name, voltageLevelInfosLeg1, voltageLevelInfosLeg2, componentType,
-                new com.powsybl.sld.svg.LegacyIdProvider(""));
+                new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public Middle2WTNode(String id, String name, VoltageLevelInfos voltageLevelInfosLeg1, VoltageLevelInfos voltageLevelInfosLeg2,

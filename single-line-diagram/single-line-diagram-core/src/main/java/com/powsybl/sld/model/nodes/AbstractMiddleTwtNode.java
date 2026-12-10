@@ -19,7 +19,7 @@ public abstract class AbstractMiddleTwtNode extends EquipmentNode implements Mid
     protected final VoltageLevelInfos[] voltageLevelInfosLeg;
 
     protected AbstractMiddleTwtNode(String id, String name, VoltageLevelInfos[] voltageLevelInfosLeg, String componentType) {
-        this(id, name, voltageLevelInfosLeg, componentType, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, name, voltageLevelInfosLeg, componentType, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     protected AbstractMiddleTwtNode(String id, String name, VoltageLevelInfos[] voltageLevelInfosLeg, String componentType,

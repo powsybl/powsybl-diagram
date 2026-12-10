@@ -12,7 +12,7 @@ import com.powsybl.sld.model.coordinate.Orientation;
 import com.powsybl.sld.model.coordinate.Point;
 import com.powsybl.sld.model.graphs.VoltageLevelGraph;
 import com.powsybl.sld.svg.IdProvider;
-import com.powsybl.sld.svg.LegacyIdProvider;
+import com.powsybl.sld.svg.IntIdProvider;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -72,7 +72,7 @@ public abstract class AbstractNode implements Node {
      * Constructor
      */
     protected AbstractNode(NodeType type, String id, String componentType, boolean fictitious) {
-        this(type, id, componentType, fictitious, new LegacyIdProvider(""));
+        this(type, id, componentType, fictitious, new IntIdProvider(""));
     }
 
     protected AbstractNode(NodeType type, String id, String componentType, boolean fictitious, IdProvider idProvider) {

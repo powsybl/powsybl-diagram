@@ -38,22 +38,22 @@ SingleLineDiagram.draw(network, voltageLevelOrSubstationId, pathToSvgFile, sldPa
 
 An `IdProvider` generates identifiers for SVG elements so that they can be
 distinguished and referenced.
-By default, `SldParameters` uses `LegacyIdProvider`, which preserves the historical
-identifier format. For compatibility with existing configurations, `prefixId`
-remains in `SvgParameters`: it is passed to the identifier provider factory and
-is also used by the default legend writer. Use a different prefix for each
-diagram displayed on the same page to reduce identifier collisions between diagrams.
+By default, `SldParameters` and graph-building APIs use `IntIdProvider`, which
+assigns successive numbers to identifiers. For compatibility with existing
+configurations, `prefixId` remains in `SvgParameters`: it is passed to the
+identifier provider factory and is also used by the default legend writer. Use
+a different prefix for each diagram displayed on the same page to reduce
+identifier collisions between diagrams.
 
 To use another strategy, configure an `IdProviderFactory`:
 
 ```java
 SldParameters sldParameters = new SldParameters()
         .setSvgParameters(new SvgParameters().setPrefixId("diagram-"))
-        .setIdProviderFactory(IntIdProvider::new);
+        .setIdProviderFactory(LegacyIdProvider::new);
 ```
 
-The standard drawing methods call the factory for each diagram. `IntIdProvider`
-assigns successive numbers to identifiers, while `LegacyIdProvider` retains the
-historical format, which does not guarantee uniqueness for all inputs. Custom
-providers should generate distinct identifiers for distinct SVG elements; callers
-must not assume that repeated calls with the same arguments return the same identifier.
+The standard drawing methods call the factory for each diagram. `LegacyIdProvider`
+retains the historical format, which does not guarantee uniqueness for all inputs.
+Custom providers should generate distinct identifiers for distinct SVG elements;
+callers must not assume that repeated calls with the same arguments return the same identifier.

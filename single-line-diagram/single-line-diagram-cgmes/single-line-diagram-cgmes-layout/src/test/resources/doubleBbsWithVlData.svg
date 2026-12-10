@@ -154,52 +154,52 @@
 ]]></style>
     <rect class="sld-frame" height="100%" width="100%"/>
     <g>
-        <g class="sld-voltage-level" id="idVoltageLevel1">
-            <g class="sld-busbar-section sld-vl300to500 sld-disconnected sld-bus-disconnected" id="idBusbarSection1" transform="translate(40.0,80.0)">
+        <g class="sld-voltage-level" id="0">
+            <g class="sld-busbar-section sld-vl300to500 sld-disconnected sld-bus-disconnected" id="3" transform="translate(40.0,80.0)">
                 <line x1="0" x2="320.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idBusbarSection1_95_NW_95_LABEL" x="-5.0" y="-5.0">BusbarSection1</text>
+                <text class="sld-label" id="4" x="-5.0" y="-5.0">BusbarSection1</text>
             </g>
-            <g class="sld-busbar-section sld-vl300to500 sld-bus-0" id="idBusbarSection2" transform="translate(40.0,140.0)">
+            <g class="sld-busbar-section sld-vl300to500 sld-bus-0" id="16" transform="translate(40.0,140.0)">
                 <line x1="0" x2="320.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idBusbarSection2_95_NW_95_LABEL" x="-5.0" y="-5.0">BusbarSection2</text>
+                <text class="sld-label" id="17" x="-5.0" y="-5.0">BusbarSection2</text>
             </g>
-            <g class="sld-wire sld-vl300to500 sld-bus-0" id="_95_VoltageLevel1_95_Disconnector1_95_INTERNAL_95_VoltageLevel1_95_2">
+            <g class="sld-wire sld-vl300to500 sld-bus-0" id="72">
                 <polyline points="150.0,80.0,150.0,150.0,160.0,150.0"/>
             </g>
-            <g class="sld-wire sld-vl300to500 sld-bus-0" id="_95_VoltageLevel1_95_Disconnector2_95_INTERNAL_95_VoltageLevel1_95_2">
+            <g class="sld-wire sld-vl300to500 sld-bus-0" id="86">
                 <polyline points="150.0,140.0,150.0,150.0,160.0,150.0"/>
             </g>
-            <g class="sld-wire sld-vl300to500 sld-bus-0" id="_95_VoltageLevel1_95_Generator1_95_Breaker1">
+            <g class="sld-wire sld-vl300to500 sld-bus-0" id="99">
                 <polyline points="160.0,254.0,160.0,170.0"/>
             </g>
-            <g class="sld-feeder-info sld-in sld-active-power" id="idGenerator1_95_ARROW_95_ACTIVE" transform="translate(155.0,229.0)">
+            <g class="sld-feeder-info sld-in sld-active-power" id="42" transform="translate(155.0,229.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-feeder-info sld-in sld-reactive-power" id="idGenerator1_95_ARROW_95_REACTIVE" transform="translate(155.0,209.0)">
+            <g class="sld-feeder-info sld-in sld-reactive-power" id="43" transform="translate(155.0,209.0)">
                 <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                 <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                 <text class="sld-label" x="15.0" y="5.0">—</text>
             </g>
-            <g class="sld-generator sld-vl300to500 sld-bus-0" id="idGenerator1" transform="translate(154.0,254.0)">
+            <g class="sld-generator sld-vl300to500 sld-bus-0" id="29" transform="translate(154.0,254.0)">
                 <circle cx="6" cy="6" r="6"/>
                 <path d="M6,6 A 6 40 0 0 0 2,6"/>
                 <path d="M6,6 A 6 40 0 0 0 10,6"/>
-                <text class="sld-label" id="idGenerator1_95_LABEL" x="-5.0" y="-5.0">Generator1</text>
+                <text class="sld-label" id="34" x="-5.0" y="-5.0">Generator1</text>
             </g>
-            <g class="sld-disconnector sld-open sld-vl300to500 sld-disconnected" id="idDisconnector1" transform="translate(146.0,76.0)">
+            <g class="sld-disconnector sld-open sld-vl300to500 sld-disconnected" id="47" transform="translate(146.0,76.0)">
                 <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                 <path class="sld-sw-open" d="M8,0 0,8"/>
             </g>
-            <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500 sld-bus-0" id="idINTERNAL_95_VoltageLevel1_95_2" transform="translate(156.0,146.0)">
+            <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500 sld-bus-0" id="59" transform="translate(156.0,146.0)">
                 <circle cx="4" cy="4" r="4"/>
             </g>
-            <g class="sld-disconnector sld-closed sld-vl300to500 sld-bus-0" id="idDisconnector2" transform="translate(146.0,136.0)">
+            <g class="sld-disconnector sld-closed sld-vl300to500 sld-bus-0" id="73" transform="translate(146.0,136.0)">
                 <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                 <path class="sld-sw-open" d="M8,0 0,8"/>
             </g>
-            <g class="sld-breaker sld-closed sld-vl300to500 sld-bus-0" id="idBreaker1" transform="translate(150.0,150.0)">
+            <g class="sld-breaker sld-closed sld-vl300to500 sld-bus-0" id="87" transform="translate(150.0,150.0)">
                 <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                 <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
             </g>

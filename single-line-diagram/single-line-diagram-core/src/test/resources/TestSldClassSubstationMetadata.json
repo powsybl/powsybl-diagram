@@ -151,21 +151,87 @@
     "styleClass" : "sld-breaker"
   } ],
   "nodes" : [ {
-    "id" : "idINTERNAL_95_vl1_95_l",
+    "id" : "294",
     "vid" : "vl1",
     "componentType" : "NODE",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   }, {
-    "id" : "idINTERNAL_95_vl1_95_trf_95_ONE",
-    "vid" : "vl1",
+    "id" : "250",
+    "vid" : "vl2",
+    "componentType" : "BREAKER",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "b4",
+    "labels" : [ ]
+  }, {
+    "id" : "210",
+    "vid" : "vl2",
+    "componentType" : "BREAKER",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "b3",
+    "labels" : [ ]
+  }, {
+    "unescapedId" : "LABEL_VL_vl2",
+    "id" : "134",
+    "vid" : "vl2",
+    "open" : false,
+    "vlabel" : true,
+    "labels" : [ ]
+  }, {
+    "id" : "354",
+    "vid" : "vl2",
     "componentType" : "NODE",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   }, {
-    "id" : "idtrf_95_ONE",
+    "id" : "135",
+    "vid" : "vl2",
+    "componentType" : "BUSBAR_SECTION",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "bbs2",
+    "labels" : [ {
+      "id" : "136",
+      "positionName" : "NW_LABEL"
+    } ]
+  }, {
+    "id" : "118",
+    "vid" : "vl1",
+    "componentType" : "BREAKER",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "b2",
+    "labels" : [ ]
+  }, {
+    "id" : "92",
+    "vid" : "vl1",
+    "componentType" : "DISCONNECTOR",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "d2",
+    "labels" : [ ]
+  }, {
+    "id" : "52",
+    "vid" : "vl1",
+    "componentType" : "DISCONNECTOR",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "d1",
+    "labels" : [ ]
+  }, {
+    "id" : "78",
+    "vid" : "vl1",
+    "componentType" : "BREAKER",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "b1",
+    "labels" : [ ]
+  }, {
+    "id" : "34",
     "vid" : "vl1",
     "nextVId" : "vl1",
     "componentType" : "TWO_WINDINGS_TRANSFORMER_LEG",
@@ -174,65 +240,30 @@
     "vlabel" : false,
     "equipmentId" : "trf",
     "labels" : [ {
-      "id" : "idtrf_95_ONE_95_S_95_LABEL",
+      "id" : "38",
       "positionName" : "S_LABEL"
     } ]
   }, {
-    "id" : "idINTERNAL_95_vl1_95_d2_45_b2",
+    "id" : "16",
+    "vid" : "vl1",
+    "componentType" : "LOAD",
+    "open" : false,
+    "direction" : "TOP",
+    "vlabel" : false,
+    "equipmentId" : "l",
+    "labels" : [ {
+      "id" : "19",
+      "positionName" : "N_LABEL"
+    } ]
+  }, {
+    "id" : "280",
     "vid" : "vl1",
     "componentType" : "NODE",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   }, {
-    "id" : "idINTERNAL_95_vl2_95_d4_45_b4",
-    "vid" : "vl2",
-    "componentType" : "NODE",
-    "open" : false,
-    "vlabel" : false,
-    "labels" : [ ]
-  }, {
-    "id" : "idd2",
-    "vid" : "vl1",
-    "componentType" : "DISCONNECTOR",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "d2",
-    "labels" : [ ]
-  }, {
-    "id" : "idd1",
-    "vid" : "vl1",
-    "componentType" : "DISCONNECTOR",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "d1",
-    "labels" : [ ]
-  }, {
-    "id" : "idb2",
-    "vid" : "vl1",
-    "componentType" : "BREAKER",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "b2",
-    "labels" : [ ]
-  }, {
-    "id" : "idd4",
-    "vid" : "vl2",
-    "componentType" : "DISCONNECTOR",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "d4",
-    "labels" : [ ]
-  }, {
-    "id" : "idb1",
-    "vid" : "vl1",
-    "componentType" : "BREAKER",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "b1",
-    "labels" : [ ]
-  }, {
-    "id" : "idd3",
+    "id" : "184",
     "vid" : "vl2",
     "componentType" : "DISCONNECTOR",
     "open" : false,
@@ -240,7 +271,21 @@
     "equipmentId" : "d3",
     "labels" : [ ]
   }, {
-    "id" : "idtrf",
+    "id" : "382",
+    "vid" : "vl2",
+    "componentType" : "NODE",
+    "open" : false,
+    "vlabel" : false,
+    "labels" : [ ]
+  }, {
+    "id" : "340",
+    "vid" : "vl2",
+    "componentType" : "NODE",
+    "open" : false,
+    "vlabel" : false,
+    "labels" : [ ]
+  }, {
+    "id" : "264",
     "vid" : "",
     "componentType" : "TWO_WINDINGS_TRANSFORMER",
     "open" : false,
@@ -248,92 +293,7 @@
     "equipmentId" : "trf",
     "labels" : [ ]
   }, {
-    "id" : "idINTERNAL_95_vl2_95_g",
-    "vid" : "vl2",
-    "componentType" : "NODE",
-    "open" : false,
-    "vlabel" : false,
-    "labels" : [ ]
-  }, {
-    "id" : "idb4",
-    "vid" : "vl2",
-    "componentType" : "BREAKER",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "b4",
-    "labels" : [ ]
-  }, {
-    "id" : "idb3",
-    "vid" : "vl2",
-    "componentType" : "BREAKER",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "b3",
-    "labels" : [ ]
-  }, {
-    "id" : "idINTERNAL_95_vl1_95_d1_45_b1",
-    "vid" : "vl1",
-    "componentType" : "NODE",
-    "open" : false,
-    "vlabel" : false,
-    "labels" : [ ]
-  }, {
-    "unescapedId" : "LABEL_VL_vl1",
-    "id" : "idLABEL_95_VL_95_vl1",
-    "vid" : "vl1",
-    "open" : false,
-    "vlabel" : true,
-    "labels" : [ ]
-  }, {
-    "id" : "idbbs1",
-    "vid" : "vl1",
-    "componentType" : "BUSBAR_SECTION",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "bbs1",
-    "labels" : [ {
-      "id" : "idbbs1_95_NW_95_LABEL",
-      "positionName" : "NW_LABEL"
-    } ]
-  }, {
-    "unescapedId" : "LABEL_VL_vl2",
-    "id" : "idLABEL_95_VL_95_vl2",
-    "vid" : "vl2",
-    "open" : false,
-    "vlabel" : true,
-    "labels" : [ ]
-  }, {
-    "id" : "idbbs2",
-    "vid" : "vl2",
-    "componentType" : "BUSBAR_SECTION",
-    "open" : false,
-    "vlabel" : false,
-    "equipmentId" : "bbs2",
-    "labels" : [ {
-      "id" : "idbbs2_95_NW_95_LABEL",
-      "positionName" : "NW_LABEL"
-    } ]
-  }, {
-    "id" : "idINTERNAL_95_vl2_95_d3_45_b3",
-    "vid" : "vl2",
-    "componentType" : "NODE",
-    "open" : false,
-    "vlabel" : false,
-    "labels" : [ ]
-  }, {
-    "id" : "idg",
-    "vid" : "vl2",
-    "componentType" : "GENERATOR",
-    "open" : false,
-    "direction" : "BOTTOM",
-    "vlabel" : false,
-    "equipmentId" : "g",
-    "labels" : [ {
-      "id" : "idg_95_S_95_LABEL",
-      "positionName" : "S_LABEL"
-    } ]
-  }, {
-    "id" : "idtrf_95_TWO",
+    "id" : "166",
     "vid" : "vl2",
     "nextVId" : "vl2",
     "componentType" : "TWO_WINDINGS_TRANSFORMER_LEG",
@@ -342,199 +302,239 @@
     "vlabel" : false,
     "equipmentId" : "trf",
     "labels" : [ {
-      "id" : "idtrf_95_TWO_95_N_95_LABEL",
+      "id" : "169",
       "positionName" : "N_LABEL"
     } ]
   }, {
-    "id" : "idl",
+    "unescapedId" : "LABEL_VL_vl1",
+    "id" : "2",
     "vid" : "vl1",
-    "componentType" : "LOAD",
     "open" : false,
-    "direction" : "TOP",
+    "vlabel" : true,
+    "labels" : [ ]
+  }, {
+    "id" : "3",
+    "vid" : "vl1",
+    "componentType" : "BUSBAR_SECTION",
+    "open" : false,
     "vlabel" : false,
-    "equipmentId" : "l",
+    "equipmentId" : "bbs1",
     "labels" : [ {
-      "id" : "idl_95_N_95_LABEL",
-      "positionName" : "N_LABEL"
+      "id" : "4",
+      "positionName" : "NW_LABEL"
     } ]
   }, {
-    "id" : "idINTERNAL_95_vl2_95_trf_95_TWO",
+    "id" : "322",
+    "vid" : "vl1",
+    "componentType" : "NODE",
+    "open" : false,
+    "vlabel" : false,
+    "labels" : [ ]
+  }, {
+    "id" : "224",
     "vid" : "vl2",
+    "componentType" : "DISCONNECTOR",
+    "open" : false,
+    "vlabel" : false,
+    "equipmentId" : "d4",
+    "labels" : [ ]
+  }, {
+    "id" : "368",
+    "vid" : "vl2",
+    "componentType" : "NODE",
+    "open" : false,
+    "vlabel" : false,
+    "labels" : [ ]
+  }, {
+    "id" : "148",
+    "vid" : "vl2",
+    "componentType" : "GENERATOR",
+    "open" : false,
+    "direction" : "BOTTOM",
+    "vlabel" : false,
+    "equipmentId" : "g",
+    "labels" : [ {
+      "id" : "152",
+      "positionName" : "S_LABEL"
+    } ]
+  }, {
+    "id" : "308",
+    "vid" : "vl1",
     "componentType" : "NODE",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   } ],
   "wires" : [ {
-    "id" : "_95_vl1_95_bbs1_95_d2",
-    "nodeId1" : "idbbs1",
-    "nodeId2" : "idd2",
+    "id" : "292",
+    "nodeId1" : "52",
+    "nodeId2" : "280",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "idEDGE_95_trf_95_TWO",
-    "nodeId1" : "idtrf_95_TWO",
-    "nodeId2" : "idtrf",
+    "id" : "380",
+    "nodeId1" : "210",
+    "nodeId2" : "368",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "293",
+    "nodeId1" : "280",
+    "nodeId2" : "78",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "381",
+    "nodeId1" : "368",
+    "nodeId2" : "148",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "394",
+    "nodeId1" : "250",
+    "nodeId2" : "382",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "395",
+    "nodeId1" : "382",
+    "nodeId2" : "166",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "352",
+    "nodeId1" : "184",
+    "nodeId2" : "340",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "320",
+    "nodeId1" : "78",
+    "nodeId2" : "308",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "353",
+    "nodeId1" : "340",
+    "nodeId2" : "210",
+    "straight" : false,
+    "snakeLine" : false
+  }, {
+    "id" : "276",
+    "nodeId1" : "34",
+    "nodeId2" : "264",
     "straight" : false,
     "snakeLine" : true
   }, {
-    "id" : "_95_vl1_95_bbs1_95_d1",
-    "nodeId1" : "idbbs1",
-    "nodeId2" : "idd1",
+    "id" : "321",
+    "nodeId1" : "308",
+    "nodeId2" : "16",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl2_95_bbs2_95_d4",
-    "nodeId1" : "idbbs2",
-    "nodeId2" : "idd4",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl1_95_INTERNAL_95_vl1_95_d1_45_b1_95_b1",
-    "nodeId1" : "idINTERNAL_95_vl1_95_d1_45_b1",
-    "nodeId2" : "idb1",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl2_95_bbs2_95_d3",
-    "nodeId1" : "idbbs2",
-    "nodeId2" : "idd3",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl2_95_INTERNAL_95_vl2_95_g_95_g",
-    "nodeId1" : "idINTERNAL_95_vl2_95_g",
-    "nodeId2" : "idg",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl2_95_INTERNAL_95_vl2_95_trf_95_TWO_95_trf_95_TWO",
-    "nodeId1" : "idINTERNAL_95_vl2_95_trf_95_TWO",
-    "nodeId2" : "idtrf_95_TWO",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl2_95_d4_95_INTERNAL_95_vl2_95_d4_45_b4",
-    "nodeId1" : "idd4",
-    "nodeId2" : "idINTERNAL_95_vl2_95_d4_45_b4",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "idEDGE_95_trf_95_ONE",
-    "nodeId1" : "idtrf_95_ONE",
-    "nodeId2" : "idtrf",
+    "id" : "277",
+    "nodeId1" : "166",
+    "nodeId2" : "264",
     "straight" : false,
     "snakeLine" : true
   }, {
-    "id" : "_95_vl1_95_INTERNAL_95_vl1_95_trf_95_ONE_95_trf_95_ONE",
-    "nodeId1" : "idINTERNAL_95_vl1_95_trf_95_ONE",
-    "nodeId2" : "idtrf_95_ONE",
+    "id" : "366",
+    "nodeId1" : "224",
+    "nodeId2" : "354",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl1_95_d1_95_INTERNAL_95_vl1_95_d1_45_b1",
-    "nodeId1" : "idd1",
-    "nodeId2" : "idINTERNAL_95_vl1_95_d1_45_b1",
+    "id" : "334",
+    "nodeId1" : "118",
+    "nodeId2" : "322",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl2_95_d3_95_INTERNAL_95_vl2_95_d3_45_b3",
-    "nodeId1" : "idd3",
-    "nodeId2" : "idINTERNAL_95_vl2_95_d3_45_b3",
+    "id" : "367",
+    "nodeId1" : "354",
+    "nodeId2" : "250",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl1_95_INTERNAL_95_vl1_95_l_95_l",
-    "nodeId1" : "idINTERNAL_95_vl1_95_l",
-    "nodeId2" : "idl",
+    "id" : "335",
+    "nodeId1" : "322",
+    "nodeId2" : "34",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl1_95_INTERNAL_95_vl1_95_d2_45_b2_95_b2",
-    "nodeId1" : "idINTERNAL_95_vl1_95_d2_45_b2",
-    "nodeId2" : "idb2",
+    "id" : "116",
+    "nodeId1" : "3",
+    "nodeId2" : "92",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl2_95_b3_95_INTERNAL_95_vl2_95_g",
-    "nodeId1" : "idb3",
-    "nodeId2" : "idINTERNAL_95_vl2_95_g",
+    "id" : "248",
+    "nodeId1" : "135",
+    "nodeId2" : "224",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl2_95_INTERNAL_95_vl2_95_d4_45_b4_95_b4",
-    "nodeId1" : "idINTERNAL_95_vl2_95_d4_45_b4",
-    "nodeId2" : "idb4",
+    "id" : "306",
+    "nodeId1" : "92",
+    "nodeId2" : "294",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl1_95_b2_95_INTERNAL_95_vl1_95_trf_95_ONE",
-    "nodeId1" : "idb2",
-    "nodeId2" : "idINTERNAL_95_vl1_95_trf_95_ONE",
+    "id" : "307",
+    "nodeId1" : "294",
+    "nodeId2" : "118",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl2_95_INTERNAL_95_vl2_95_d3_45_b3_95_b3",
-    "nodeId1" : "idINTERNAL_95_vl2_95_d3_45_b3",
-    "nodeId2" : "idb3",
+    "id" : "208",
+    "nodeId1" : "135",
+    "nodeId2" : "184",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_vl1_95_b1_95_INTERNAL_95_vl1_95_l",
-    "nodeId1" : "idb1",
-    "nodeId2" : "idINTERNAL_95_vl1_95_l",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl1_95_d2_95_INTERNAL_95_vl1_95_d2_45_b2",
-    "nodeId1" : "idd2",
-    "nodeId2" : "idINTERNAL_95_vl1_95_d2_45_b2",
-    "straight" : false,
-    "snakeLine" : false
-  }, {
-    "id" : "_95_vl2_95_b4_95_INTERNAL_95_vl2_95_trf_95_TWO",
-    "nodeId1" : "idb4",
-    "nodeId2" : "idINTERNAL_95_vl2_95_trf_95_TWO",
+    "id" : "76",
+    "nodeId1" : "3",
+    "nodeId2" : "52",
     "straight" : false,
     "snakeLine" : false
   } ],
   "lines" : [ ],
   "feederInfos" : [ {
-    "id" : "idtrf_95_TWO_95_ARROW_95_REACTIVE",
-    "equipmentId" : "trf",
-    "side" : "TWO",
-    "componentType" : "ARROW_REACTIVE"
-  }, {
-    "id" : "idl_95_ARROW_95_REACTIVE",
-    "equipmentId" : "l",
-    "componentType" : "ARROW_REACTIVE"
-  }, {
-    "id" : "idtrf_95_TWO_95_ARROW_95_ACTIVE",
-    "equipmentId" : "trf",
-    "side" : "TWO",
-    "componentType" : "ARROW_ACTIVE"
-  }, {
-    "id" : "idg_95_ARROW_95_REACTIVE",
-    "equipmentId" : "g",
-    "componentType" : "ARROW_REACTIVE"
-  }, {
-    "id" : "idtrf_95_ONE_95_ARROW_95_REACTIVE",
-    "equipmentId" : "trf",
-    "side" : "ONE",
-    "componentType" : "ARROW_REACTIVE"
-  }, {
-    "id" : "idg_95_ARROW_95_ACTIVE",
-    "equipmentId" : "g",
-    "componentType" : "ARROW_ACTIVE"
-  }, {
-    "id" : "idtrf_95_ONE_95_ARROW_95_ACTIVE",
+    "id" : "47",
     "equipmentId" : "trf",
     "side" : "ONE",
     "componentType" : "ARROW_ACTIVE"
   }, {
-    "id" : "idl_95_ARROW_95_ACTIVE",
+    "id" : "179",
+    "equipmentId" : "trf",
+    "side" : "TWO",
+    "componentType" : "ARROW_ACTIVE"
+  }, {
+    "id" : "48",
+    "equipmentId" : "trf",
+    "side" : "ONE",
+    "componentType" : "ARROW_REACTIVE"
+  }, {
+    "id" : "29",
     "equipmentId" : "l",
     "componentType" : "ARROW_ACTIVE"
+  }, {
+    "id" : "180",
+    "equipmentId" : "trf",
+    "side" : "TWO",
+    "componentType" : "ARROW_REACTIVE"
+  }, {
+    "id" : "161",
+    "equipmentId" : "g",
+    "componentType" : "ARROW_ACTIVE"
+  }, {
+    "id" : "30",
+    "equipmentId" : "l",
+    "componentType" : "ARROW_REACTIVE"
+  }, {
+    "id" : "162",
+    "equipmentId" : "g",
+    "componentType" : "ARROW_REACTIVE"
   } ],
   "busInfos" : [ ],
   "layoutParams" : {

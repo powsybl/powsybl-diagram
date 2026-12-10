@@ -26,7 +26,7 @@ public class Middle3WTNode extends AbstractMiddleTwtNode {
     public Middle3WTNode(String id, String name, VoltageLevelInfos voltageLevelInfosLeg1, VoltageLevelInfos voltageLevelInfosLeg2,
                          VoltageLevelInfos voltageLevelInfosLeg3, String componentType, boolean embeddedInVLGraph) {
         this(id, name, voltageLevelInfosLeg1, voltageLevelInfosLeg2, voltageLevelInfosLeg3, componentType, embeddedInVLGraph,
-                new com.powsybl.sld.svg.LegacyIdProvider(""));
+                new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public Middle3WTNode(String id, String name, VoltageLevelInfos voltageLevelInfosLeg1, VoltageLevelInfos voltageLevelInfosLeg2,

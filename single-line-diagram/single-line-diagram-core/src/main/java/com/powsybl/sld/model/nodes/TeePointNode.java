@@ -17,7 +17,7 @@ import static com.powsybl.sld.library.SldComponentTypeName.TEE_POINT;
 public class TeePointNode extends EquipmentNode {
 
     public TeePointNode(String id, String name, String equipmentId) {
-        this(id, name, equipmentId, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, name, equipmentId, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public TeePointNode(String id, String name, String equipmentId, IdProvider idProvider) {

@@ -24,7 +24,7 @@ public class ConnectivityNode extends AbstractNode {
     private boolean isShunt = false;
 
     public ConnectivityNode(String id, String componentType) {
-        this(id, componentType, new com.powsybl.sld.svg.LegacyIdProvider(""));
+        this(id, componentType, new com.powsybl.sld.svg.IntIdProvider(""));
     }
 
     public ConnectivityNode(String id, String componentType, IdProvider idProvider) {
