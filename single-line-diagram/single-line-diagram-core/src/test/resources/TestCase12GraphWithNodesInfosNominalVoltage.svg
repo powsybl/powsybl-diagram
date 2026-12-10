@@ -84,653 +84,653 @@
 ]]></style>
     <rect class="sld-frame" height="100%" width="100%"/>
     <g>
-        <g class="sld-voltage-level" id="idvl1">
-            <g class="sld-busbar-section sld-vl300to500" id="idbbs1" transform="translate(60.0,252.0)">
+        <g class="sld-voltage-level" id="0">
+            <g class="sld-busbar-section sld-vl300to500" id="3" transform="translate(60.0,252.0)">
                 <line x1="0" x2="680.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idbbs1_95_NW_95_LABEL" x="-5.0" y="-5.0">bbs1</text>
+                <text class="sld-label" id="4" x="-5.0" y="-5.0">bbs1</text>
             </g>
-            <g class="sld-busbar-section sld-vl300to500" id="idbbs2" transform="translate(860.0,252.0)">
+            <g class="sld-busbar-section sld-vl300to500" id="16" transform="translate(860.0,252.0)">
                 <line x1="0" x2="440.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idbbs2_95_NW_95_LABEL" x="-5.0" y="-5.0">bbs2</text>
+                <text class="sld-label" id="17" x="-5.0" y="-5.0">bbs2</text>
             </g>
-            <g class="sld-busbar-section sld-vl300to500" id="idbbs3" transform="translate(60.0,277.0)">
+            <g class="sld-busbar-section sld-vl300to500" id="29" transform="translate(60.0,277.0)">
                 <line x1="0" x2="680.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idbbs3_95_NW_95_LABEL" x="-5.0" y="-5.0">bbs3</text>
+                <text class="sld-label" id="30" x="-5.0" y="-5.0">bbs3</text>
             </g>
-            <g class="sld-busbar-section sld-vl300to500" id="idbbs4" transform="translate(860.0,277.0)">
+            <g class="sld-busbar-section sld-vl300to500" id="42" transform="translate(860.0,277.0)">
                 <line x1="0" x2="440.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idbbs4_95_NW_95_LABEL" x="-5.0" y="-5.0">bbs4</text>
+                <text class="sld-label" id="43" x="-5.0" y="-5.0">bbs4</text>
             </g>
-            <g class="sld-intern-cell sld-cell-shape-flat" id="idINTERN_32_0">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_bbs1_95_dsect11">
+            <g class="sld-intern-cell sld-cell-shape-flat" id="1345">
+                <g class="sld-wire sld-vl300to500" id="391">
                     <polyline points="740.0,252.0,760.0,252.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dsect11_45_dtrct11_95_dtrct11">
+                <g class="sld-wire sld-vl300to500" id="1008">
                     <polyline points="760.0,252.0,790.0,252.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrct11_95_INTERNAL_95_vl1_95_dsect12_45_dtrct11">
+                <g class="sld-wire sld-vl300to500" id="1077">
                     <polyline points="810.0,252.0,840.0,252.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dsect12_95_bbs2">
+                <g class="sld-wire sld-vl300to500" id="432">
                     <polyline points="840.0,252.0,860.0,252.0"/>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddsect11" transform="translate(756.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="367" transform="translate(756.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dsect11_45_dtrct11" transform="translate(756.0,248.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="995" transform="translate(756.0,248.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="iddtrct11" transform="translate(790.0,242.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="393" transform="translate(790.0,242.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15" transform="rotate(90.0,10.0,10.0)"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15" transform="rotate(90.0,10.0,10.0)"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dsect12_45_dtrct11" transform="translate(836.0,248.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1065" transform="translate(836.0,248.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddsect12" transform="translate(836.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="419" transform="translate(836.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
             </g>
-            <g class="sld-intern-cell sld-cell-shape-flat" id="idINTERN_32_1">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_bbs3_95_dsect21">
+            <g class="sld-intern-cell sld-cell-shape-flat" id="1346">
+                <g class="sld-wire sld-vl300to500" id="457">
                     <polyline points="740.0,277.0,760.0,277.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dsect21_45_dtrct21_95_dtrct21">
+                <g class="sld-wire sld-vl300to500" id="1134">
                     <polyline points="760.0,277.0,790.0,277.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrct21_95_INTERNAL_95_vl1_95_dsect22_45_dtrct21">
+                <g class="sld-wire sld-vl300to500" id="1189">
                     <polyline points="810.0,277.0,840.0,277.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dsect22_95_bbs4">
+                <g class="sld-wire sld-vl300to500" id="498">
                     <polyline points="840.0,277.0,860.0,277.0"/>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddsect21" transform="translate(756.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="433" transform="translate(756.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dsect21_45_dtrct21" transform="translate(756.0,273.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1121" transform="translate(756.0,273.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="iddtrct21" transform="translate(790.0,267.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="459" transform="translate(790.0,267.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15" transform="rotate(90.0,10.0,10.0)"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15" transform="rotate(90.0,10.0,10.0)"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dsect22_45_dtrct21" transform="translate(836.0,273.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1177" transform="translate(836.0,273.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddsect22" transform="translate(836.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="485" transform="translate(836.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_2">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dload1_95_INTERNAL_95_vl1_95_dload1_45_bload1">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1347">
+                <g class="sld-wire sld-vl300to500" id="1021">
                     <polyline points="80.0,252.0,80.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dload1_45_bload1_95_bload1">
+                <g class="sld-wire sld-vl300to500" id="1022">
                     <polyline points="80.0,222.0,80.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_load1_95_bload1">
+                <g class="sld-wire sld-vl300to500" id="1232">
                     <polyline points="80.0,142.0,80.0,172.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_load1_95_INTERNAL_95_vl1_95_load1">
+                <g class="sld-wire sld-vl300to500" id="1231">
                     <polyline points="80.0,84.5,80.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idload1_95_ARROW_95_ACTIVE" transform="translate(75.0,99.5)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="68" transform="translate(75.0,99.5)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idload1_95_ARROW_95_REACTIVE" transform="translate(75.0,119.5)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="69" transform="translate(75.0,119.5)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddload1" transform="translate(76.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="499" transform="translate(76.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dload1_45_bload1" transform="translate(76.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1009" transform="translate(76.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbload1" transform="translate(70.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="525" transform="translate(70.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_load1" transform="translate(76.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1219" transform="translate(76.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-load sld-top-feeder sld-vl300to500" id="idload1" transform="translate(72.0,75.5)">
+                <g class="sld-load sld-top-feeder sld-vl300to500" id="55" transform="translate(72.0,75.5)">
                     <rect height="9" width="16"/>
                     <line x1="0" x2="16" y1="0" y2="9"/>
                     <line x1="16" x2="0" y1="0" y2="9"/>
-                    <text class="sld-label" id="idload1_95_N_95_LABEL" x="-5.0" y="-6.5">load1</text>
+                    <text class="sld-label" id="58" x="-5.0" y="-6.5">load1</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_3">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf11_95_INTERNAL_95_vl1_95_dtrf11_45_btrf11">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1348">
+                <g class="sld-wire sld-vl300to500" id="1035">
                     <polyline points="160.0,252.0,160.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf11_45_btrf11_95_btrf11">
+                <g class="sld-wire sld-vl300to500" id="1036">
                     <polyline points="160.0,222.0,160.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf11_95_INTERNAL_95_vl1_95_trf1_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1287">
                     <polyline points="160.0,172.0,160.0,142.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_trf1_95_ONE_95_trf1_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1288">
                     <polyline points="160.0,142.0,160.0,88.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf1_95_ONE_95_ARROW_95_ACTIVE" transform="translate(155.0,103.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="140" transform="translate(155.0,103.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf1_95_ONE_95_ARROW_95_REACTIVE" transform="translate(155.0,123.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="141" transform="translate(155.0,123.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf11" transform="translate(156.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="659" transform="translate(156.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf11_45_btrf11" transform="translate(156.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1023" transform="translate(156.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf11" transform="translate(150.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="685" transform="translate(150.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_trf1_95_ONE" transform="translate(156.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1275" transform="translate(156.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-two-wt sld-top-feeder" id="idtrf1_95_ONE" transform="translate(155.0,72.5)">
+                <g class="sld-two-wt sld-top-feeder" id="127" transform="translate(155.0,72.5)">
                     <circle class="sld-vl300to500 sld-winding" cx="5" cy="10" r="5"/>
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="5" r="5"/>
-                    <text class="sld-label" id="idtrf1_95_ONE_95_N_95_LABEL" x="-5.0" y="-3.5">trf1</text>
+                    <text class="sld-label" id="130" x="-5.0" y="-3.5">trf1</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_4">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf15_95_INTERNAL_95_vl1_95_dtrf15_45_btrf15">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1349">
+                <g class="sld-wire sld-vl300to500" id="1049">
                     <polyline points="400.0,252.0,400.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf15_45_btrf15_95_btrf15">
+                <g class="sld-wire sld-vl300to500" id="1050">
                     <polyline points="400.0,222.0,400.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf15_95_INTERNAL_95_vl1_95_trf5_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1343">
                     <polyline points="400.0,172.0,400.0,142.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_trf5_95_ONE_95_trf5_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1344">
                     <polyline points="400.0,142.0,400.0,88.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf5_95_ONE_95_ARROW_95_ACTIVE" transform="translate(395.0,103.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="212" transform="translate(395.0,103.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf5_95_ONE_95_ARROW_95_REACTIVE" transform="translate(395.0,123.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="213" transform="translate(395.0,123.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf15" transform="translate(396.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="819" transform="translate(396.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf15_45_btrf15" transform="translate(396.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1037" transform="translate(396.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf15" transform="translate(390.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="845" transform="translate(390.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_trf5_95_ONE" transform="translate(396.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1331" transform="translate(396.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-two-wt sld-top-feeder" id="idtrf5_95_ONE" transform="translate(395.0,72.5)">
+                <g class="sld-two-wt sld-top-feeder" id="199" transform="translate(395.0,72.5)">
                     <circle class="sld-vl300to500 sld-winding" cx="5" cy="10" r="5"/>
                     <circle class="sld-vl50to70 sld-winding" cx="5" cy="5" r="5"/>
-                    <text class="sld-label" id="idtrf5_95_ONE_95_N_95_LABEL" x="-5.0" y="-3.5">trf5</text>
+                    <text class="sld-label" id="202" x="-5.0" y="-3.5">trf5</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_5">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf16_95_INTERNAL_95_vl1_95_dtrf16_45_btrf16">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1350">
+                <g class="sld-wire sld-vl300to500" id="1063">
                     <polyline points="520.0,252.0,520.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf16_45_btrf16_95_btrf16">
+                <g class="sld-wire sld-vl300to500" id="1064">
                     <polyline points="520.0,222.0,520.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf16_95_trf6">
+                <g class="sld-wire sld-vl300to500" id="898">
                     <polyline points="520.0,172.0,520.0,154.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300" id="_95_vl1_95_trf6_95_TWO_95_trf6">
+                <g class="sld-wire sld-vl180to300" id="265">
                     <polyline points="480.0,80.0,480.0,142.0,513.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf6_95_TWO_95_ARROW_95_ACTIVE" transform="translate(475.0,95.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="230" transform="translate(475.0,95.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf6_95_TWO_95_ARROW_95_REACTIVE" transform="translate(475.0,115.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="231" transform="translate(475.0,115.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-wire sld-vl50to70" id="_95_vl1_95_trf6_95_THREE_95_trf6">
+                <g class="sld-wire sld-vl50to70" id="266">
                     <polyline points="560.0,80.0,560.0,142.0,527.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf6_95_THREE_95_ARROW_95_ACTIVE" transform="translate(555.0,95.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="248" transform="translate(555.0,95.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf6_95_THREE_95_ARROW_95_REACTIVE" transform="translate(555.0,115.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="249" transform="translate(555.0,115.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf16" transform="translate(516.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="859" transform="translate(516.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf16_45_btrf16" transform="translate(516.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1051" transform="translate(516.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf16" transform="translate(510.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="885" transform="translate(510.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-three-wt sld-fictitious" id="idtrf6" transform="translate(512.0,130.0)">
+                <g class="sld-three-wt sld-fictitious" id="253" transform="translate(512.0,130.0)">
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="15" r="5"/>
                     <circle class="sld-vl50to70 sld-winding" cx="11" cy="15" r="5"/>
                     <circle class="sld-vl300to500 sld-winding" cx="8" cy="19" r="5"/>
                 </g>
-                <g class="sld-top-feeder sld-vl300to500" id="idtrf6_95_TWO" transform="translate(480.0,80.0)">
-                    <text class="sld-label" id="idtrf6_95_TWO_95_N_95_LABEL" x="-5.0" y="-11.0">trf61</text>
+                <g class="sld-top-feeder sld-vl300to500" id="217" transform="translate(480.0,80.0)">
+                    <text class="sld-label" id="220" x="-5.0" y="-11.0">trf61</text>
                 </g>
-                <g class="sld-top-feeder sld-vl300to500" id="idtrf6_95_THREE" transform="translate(560.0,80.0)">
-                    <text class="sld-label" id="idtrf6_95_THREE_95_N_95_LABEL" x="-5.0" y="-11.0">trf61</text>
+                <g class="sld-top-feeder sld-vl300to500" id="235" transform="translate(560.0,80.0)">
+                    <text class="sld-label" id="238" x="-5.0" y="-11.0">trf61</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_6">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dload2_95_INTERNAL_95_vl1_95_dload2_45_bload2">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1351">
+                <g class="sld-wire sld-vl300to500" id="1091">
                     <polyline points="880.0,252.0,880.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dload2_45_bload2_95_bload2">
+                <g class="sld-wire sld-vl300to500" id="1092">
                     <polyline points="880.0,222.0,880.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_load2_95_bload2">
+                <g class="sld-wire sld-vl300to500" id="1260">
                     <polyline points="880.0,142.0,880.0,172.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_load2_95_INTERNAL_95_vl1_95_load2">
+                <g class="sld-wire sld-vl300to500" id="1259">
                     <polyline points="880.0,84.5,880.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idload2_95_ARROW_95_ACTIVE" transform="translate(875.0,99.5)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="104" transform="translate(875.0,99.5)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idload2_95_ARROW_95_REACTIVE" transform="translate(875.0,119.5)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="105" transform="translate(875.0,119.5)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddload2" transform="translate(876.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="579" transform="translate(876.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dload2_45_bload2" transform="translate(876.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1079" transform="translate(876.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbload2" transform="translate(870.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="605" transform="translate(870.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_load2" transform="translate(876.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1247" transform="translate(876.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-load sld-top-feeder sld-vl300to500" id="idload2" transform="translate(872.0,75.5)">
+                <g class="sld-load sld-top-feeder sld-vl300to500" id="91" transform="translate(872.0,75.5)">
                     <rect height="9" width="16"/>
                     <line x1="0" x2="16" y1="0" y2="9"/>
                     <line x1="16" x2="0" y1="0" y2="9"/>
-                    <text class="sld-label" id="idload2_95_N_95_LABEL" x="-5.0" y="-6.5">load2</text>
+                    <text class="sld-label" id="94" x="-5.0" y="-6.5">load2</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_7">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf12_95_INTERNAL_95_vl1_95_dtrf12_45_btrf12">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1352">
+                <g class="sld-wire sld-vl300to500" id="1105">
                     <polyline points="1200.0,252.0,1200.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf12_45_btrf12_95_btrf12">
+                <g class="sld-wire sld-vl300to500" id="1106">
                     <polyline points="1200.0,222.0,1200.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf12_95_INTERNAL_95_vl1_95_trf2_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1301">
                     <polyline points="1200.0,172.0,1200.0,142.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_trf2_95_ONE_95_trf2_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1302">
                     <polyline points="1200.0,142.0,1200.0,88.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf2_95_ONE_95_ARROW_95_ACTIVE" transform="translate(1195.0,103.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="158" transform="translate(1195.0,103.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf2_95_ONE_95_ARROW_95_REACTIVE" transform="translate(1195.0,123.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="159" transform="translate(1195.0,123.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf12" transform="translate(1196.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="699" transform="translate(1196.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf12_45_btrf12" transform="translate(1196.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1093" transform="translate(1196.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf12" transform="translate(1190.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="725" transform="translate(1190.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_trf2_95_ONE" transform="translate(1196.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1289" transform="translate(1196.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-two-wt sld-top-feeder" id="idtrf2_95_ONE" transform="translate(1195.0,72.5)">
+                <g class="sld-two-wt sld-top-feeder" id="145" transform="translate(1195.0,72.5)">
                     <circle class="sld-vl300to500 sld-winding" cx="5" cy="10" r="5"/>
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="5" r="5"/>
-                    <text class="sld-label" id="idtrf2_95_ONE_95_N_95_LABEL" x="-5.0" y="-3.5">trf2</text>
+                    <text class="sld-label" id="148" x="-5.0" y="-3.5">trf2</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_8">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf18_95_INTERNAL_95_vl1_95_dtrf18_45_btrf18">
+            <g class="sld-extern-cell sld-cell-direction-top" id="1353">
+                <g class="sld-wire sld-vl300to500" id="1119">
                     <polyline points="1000.0,252.0,1000.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf18_45_btrf18_95_btrf18">
+                <g class="sld-wire sld-vl300to500" id="1120">
                     <polyline points="1000.0,222.0,1000.0,192.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf18_95_trf8">
+                <g class="sld-wire sld-vl300to500" id="978">
                     <polyline points="1000.0,172.0,1000.0,154.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300" id="_95_vl1_95_trf8_95_TWO_95_trf8">
+                <g class="sld-wire sld-vl180to300" id="365">
                     <polyline points="960.0,80.0,960.0,142.0,993.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf8_95_TWO_95_ARROW_95_ACTIVE" transform="translate(955.0,95.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="330" transform="translate(955.0,95.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf8_95_TWO_95_ARROW_95_REACTIVE" transform="translate(955.0,115.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="331" transform="translate(955.0,115.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-wire sld-vl50to70" id="_95_vl1_95_trf8_95_THREE_95_trf8">
+                <g class="sld-wire sld-vl50to70" id="366">
                     <polyline points="1040.0,80.0,1040.0,142.0,1007.0,142.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf8_95_THREE_95_ARROW_95_ACTIVE" transform="translate(1035.0,95.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="348" transform="translate(1035.0,95.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf8_95_THREE_95_ARROW_95_REACTIVE" transform="translate(1035.0,115.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="349" transform="translate(1035.0,115.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf18" transform="translate(996.0,248.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="939" transform="translate(996.0,248.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf18_45_btrf18" transform="translate(996.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1107" transform="translate(996.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf18" transform="translate(990.0,172.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="965" transform="translate(990.0,172.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-three-wt sld-fictitious" id="idtrf8" transform="translate(992.0,130.0)">
+                <g class="sld-three-wt sld-fictitious" id="353" transform="translate(992.0,130.0)">
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="15" r="5"/>
                     <circle class="sld-vl50to70 sld-winding" cx="11" cy="15" r="5"/>
                     <circle class="sld-vl300to500 sld-winding" cx="8" cy="19" r="5"/>
                 </g>
-                <g class="sld-top-feeder sld-vl300to500" id="idtrf8_95_TWO" transform="translate(960.0,80.0)">
-                    <text class="sld-label" id="idtrf8_95_TWO_95_N_95_LABEL" x="-5.0" y="-11.0">trf81</text>
+                <g class="sld-top-feeder sld-vl300to500" id="317" transform="translate(960.0,80.0)">
+                    <text class="sld-label" id="320" x="-5.0" y="-11.0">trf81</text>
                 </g>
-                <g class="sld-top-feeder sld-vl300to500" id="idtrf8_95_THREE" transform="translate(1040.0,80.0)">
-                    <text class="sld-label" id="idtrf8_95_THREE_95_N_95_LABEL" x="-5.0" y="-11.0">trf81</text>
+                <g class="sld-top-feeder sld-vl300to500" id="335" transform="translate(1040.0,80.0)">
+                    <text class="sld-label" id="338" x="-5.0" y="-11.0">trf81</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_9">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dgen1_95_INTERNAL_95_vl1_95_dgen1_45_bgen1">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="1354">
+                <g class="sld-wire sld-vl300to500" id="1147">
                     <polyline points="240.0,277.0,240.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dgen1_45_bgen1_95_bgen1">
+                <g class="sld-wire sld-vl300to500" id="1148">
                     <polyline points="240.0,307.0,240.0,337.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_gen1_95_bgen1">
+                <g class="sld-wire sld-vl300to500" id="1246">
                     <polyline points="240.0,387.0,240.0,357.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_gen1_95_INTERNAL_95_vl1_95_gen1">
+                <g class="sld-wire sld-vl300to500" id="1245">
                     <polyline points="240.0,443.0,240.0,387.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idgen1_95_ARROW_95_REACTIVE" transform="translate(235.0,418.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="87" transform="translate(235.0,418.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idgen1_95_ARROW_95_ACTIVE" transform="translate(235.0,398.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="86" transform="translate(235.0,398.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddgen1" transform="translate(236.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="539" transform="translate(236.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dgen1_45_bgen1" transform="translate(236.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1135" transform="translate(236.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbgen1" transform="translate(230.0,337.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="565" transform="translate(230.0,337.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_gen1" transform="translate(236.0,383.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1233" transform="translate(236.0,383.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-generator sld-bottom-feeder sld-vl300to500" id="idgen1" transform="translate(234.0,443.0)">
+                <g class="sld-generator sld-bottom-feeder sld-vl300to500" id="73" transform="translate(234.0,443.0)">
                     <circle cx="6" cy="6" r="6"/>
                     <path d="M6,6 A 6 40 0 0 0 2,6"/>
                     <path d="M6,6 A 6 40 0 0 0 10,6"/>
-                    <text class="sld-label" id="idgen1_95_S_95_LABEL" x="-5.0" y="17.0">gen1</text>
+                    <text class="sld-label" id="77" x="-5.0" y="17.0">gen1</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_10">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf13_95_INTERNAL_95_vl1_95_dtrf13_45_btrf13">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="1355">
+                <g class="sld-wire sld-vl300to500" id="1161">
                     <polyline points="320.0,277.0,320.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf13_45_btrf13_95_btrf13">
+                <g class="sld-wire sld-vl300to500" id="1162">
                     <polyline points="320.0,307.0,320.0,337.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf13_95_INTERNAL_95_vl1_95_trf3_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1315">
                     <polyline points="320.0,357.0,320.0,387.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_trf3_95_ONE_95_trf3_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1316">
                     <polyline points="320.0,387.0,320.0,441.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf3_95_ONE_95_ARROW_95_REACTIVE" transform="translate(315.0,416.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="177" transform="translate(315.0,416.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf3_95_ONE_95_ARROW_95_ACTIVE" transform="translate(315.0,396.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="176" transform="translate(315.0,396.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf13" transform="translate(316.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="739" transform="translate(316.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf13_45_btrf13" transform="translate(316.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1149" transform="translate(316.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf13" transform="translate(310.0,337.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="765" transform="translate(310.0,337.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_trf3_95_ONE" transform="translate(316.0,383.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1303" transform="translate(316.0,383.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-two-wt sld-bottom-feeder" id="idtrf3_95_ONE" transform="translate(315.0,441.5)">
+                <g class="sld-two-wt sld-bottom-feeder" id="163" transform="translate(315.0,441.5)">
                     <circle class="sld-vl300to500 sld-winding" cx="5" cy="10" r="5" transform="rotate(180.0,5.0,7.5)"/>
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="5" r="5" transform="rotate(180.0,5.0,7.5)"/>
-                    <text class="sld-label" id="idtrf3_95_ONE_95_S_95_LABEL" x="-5.0" y="18.5">trf3</text>
+                    <text class="sld-label" id="167" x="-5.0" y="18.5">trf3</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_11">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf17_95_INTERNAL_95_vl1_95_dtrf17_45_btrf17">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="1356">
+                <g class="sld-wire sld-vl300to500" id="1175">
                     <polyline points="680.0,277.0,680.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf17_45_btrf17_95_btrf17">
+                <g class="sld-wire sld-vl300to500" id="1176">
                     <polyline points="680.0,307.0,680.0,337.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf17_95_trf7">
+                <g class="sld-wire sld-vl300to500" id="938">
                     <polyline points="680.0,357.0,680.0,375.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300" id="_95_vl1_95_trf7_95_TWO_95_trf7">
+                <g class="sld-wire sld-vl180to300" id="315">
                     <polyline points="640.0,449.0,640.0,387.0,673.0,387.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf7_95_TWO_95_ARROW_95_REACTIVE" transform="translate(635.0,424.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="281" transform="translate(635.0,424.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf7_95_TWO_95_ARROW_95_ACTIVE" transform="translate(635.0,404.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="280" transform="translate(635.0,404.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-wire sld-vl50to70" id="_95_vl1_95_trf7_95_THREE_95_trf7">
+                <g class="sld-wire sld-vl50to70" id="316">
                     <polyline points="720.0,449.0,720.0,387.0,687.0,387.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf7_95_THREE_95_ARROW_95_REACTIVE" transform="translate(715.0,424.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="299" transform="translate(715.0,424.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf7_95_THREE_95_ARROW_95_ACTIVE" transform="translate(715.0,404.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="298" transform="translate(715.0,404.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf17" transform="translate(676.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="899" transform="translate(676.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf17_45_btrf17" transform="translate(676.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1163" transform="translate(676.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf17" transform="translate(670.0,337.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="925" transform="translate(670.0,337.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-three-wt sld-fictitious" id="idtrf7" transform="translate(672.0,375.0)">
+                <g class="sld-three-wt sld-fictitious" id="303" transform="translate(672.0,375.0)">
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="15" r="5" transform="scale(1, -1) translate(0, -24.0)"/>
                     <circle class="sld-vl50to70 sld-winding" cx="11" cy="15" r="5" transform="scale(1, -1) translate(0, -24.0)"/>
                     <circle class="sld-vl300to500 sld-winding" cx="8" cy="19" r="5" transform="scale(1, -1) translate(0, -24.0)"/>
                 </g>
-                <g class="sld-bottom-feeder sld-vl300to500" id="idtrf7_95_TWO" transform="translate(640.0,449.0)">
-                    <text class="sld-label" id="idtrf7_95_TWO_95_S_95_LABEL" x="-5.0" y="11.0">trf71</text>
+                <g class="sld-bottom-feeder sld-vl300to500" id="267" transform="translate(640.0,449.0)">
+                    <text class="sld-label" id="271" x="-5.0" y="11.0">trf71</text>
                 </g>
-                <g class="sld-bottom-feeder sld-vl300to500" id="idtrf7_95_THREE" transform="translate(720.0,449.0)">
-                    <text class="sld-label" id="idtrf7_95_THREE_95_S_95_LABEL" x="-5.0" y="11.0">trf71</text>
+                <g class="sld-bottom-feeder sld-vl300to500" id="285" transform="translate(720.0,449.0)">
+                    <text class="sld-label" id="289" x="-5.0" y="11.0">trf71</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_12">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dgen2_95_INTERNAL_95_vl1_95_dgen2_45_bgen2">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="1357">
+                <g class="sld-wire sld-vl300to500" id="1203">
                     <polyline points="1280.0,277.0,1280.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dgen2_45_bgen2_95_bgen2">
+                <g class="sld-wire sld-vl300to500" id="1204">
                     <polyline points="1280.0,307.0,1280.0,337.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_gen2_95_bgen2">
+                <g class="sld-wire sld-vl300to500" id="1274">
                     <polyline points="1280.0,387.0,1280.0,357.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_gen2_95_INTERNAL_95_vl1_95_gen2">
+                <g class="sld-wire sld-vl300to500" id="1273">
                     <polyline points="1280.0,443.0,1280.0,387.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idgen2_95_ARROW_95_REACTIVE" transform="translate(1275.0,418.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="123" transform="translate(1275.0,418.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idgen2_95_ARROW_95_ACTIVE" transform="translate(1275.0,398.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="122" transform="translate(1275.0,398.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddgen2" transform="translate(1276.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="619" transform="translate(1276.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dgen2_45_bgen2" transform="translate(1276.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1191" transform="translate(1276.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbgen2" transform="translate(1270.0,337.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="645" transform="translate(1270.0,337.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_gen2" transform="translate(1276.0,383.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1261" transform="translate(1276.0,383.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-generator sld-bottom-feeder sld-vl300to500" id="idgen2" transform="translate(1274.0,443.0)">
+                <g class="sld-generator sld-bottom-feeder sld-vl300to500" id="109" transform="translate(1274.0,443.0)">
                     <circle cx="6" cy="6" r="6"/>
                     <path d="M6,6 A 6 40 0 0 0 2,6"/>
                     <path d="M6,6 A 6 40 0 0 0 10,6"/>
-                    <text class="sld-label" id="idgen2_95_S_95_LABEL" x="-5.0" y="17.0">gen2</text>
+                    <text class="sld-label" id="113" x="-5.0" y="17.0">gen2</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_13">
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_dtrf14_95_INTERNAL_95_vl1_95_dtrf14_45_btrf14">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="1358">
+                <g class="sld-wire sld-vl300to500" id="1217">
                     <polyline points="1120.0,277.0,1120.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_dtrf14_45_btrf14_95_btrf14">
+                <g class="sld-wire sld-vl300to500" id="1218">
                     <polyline points="1120.0,307.0,1120.0,337.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_btrf14_95_INTERNAL_95_vl1_95_trf4_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1329">
                     <polyline points="1120.0,357.0,1120.0,387.0"/>
                 </g>
-                <g class="sld-wire sld-vl300to500" id="_95_vl1_95_INTERNAL_95_vl1_95_trf4_95_ONE_95_trf4_95_ONE">
+                <g class="sld-wire sld-vl300to500" id="1330">
                     <polyline points="1120.0,387.0,1120.0,441.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idtrf4_95_ONE_95_ARROW_95_REACTIVE" transform="translate(1115.0,416.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="195" transform="translate(1115.0,416.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idtrf4_95_ONE_95_ARROW_95_ACTIVE" transform="translate(1115.0,396.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="194" transform="translate(1115.0,396.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="iddtrf14" transform="translate(1116.0,273.0)">
+                <g class="sld-disconnector sld-closed sld-fictitious sld-vl300to500" id="779" transform="translate(1116.0,273.0)">
                     <path class="sld-sw-closed" d="M0,0 8,8 M8,0 0,8"/>
                     <path class="sld-sw-open" d="M8,0 0,8"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_dtrf14_45_btrf14" transform="translate(1116.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1205" transform="translate(1116.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="idbtrf14" transform="translate(1110.0,337.0)">
+                <g class="sld-breaker sld-closed sld-fictitious sld-vl300to500" id="805" transform="translate(1110.0,337.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="idINTERNAL_95_vl1_95_trf4_95_ONE" transform="translate(1116.0,383.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl300to500" id="1317" transform="translate(1116.0,383.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-two-wt sld-bottom-feeder" id="idtrf4_95_ONE" transform="translate(1115.0,441.5)">
+                <g class="sld-two-wt sld-bottom-feeder" id="181" transform="translate(1115.0,441.5)">
                     <circle class="sld-vl300to500 sld-winding" cx="5" cy="10" r="5" transform="rotate(180.0,5.0,7.5)"/>
                     <circle class="sld-vl180to300 sld-winding" cx="5" cy="5" r="5" transform="rotate(180.0,5.0,7.5)"/>
-                    <text class="sld-label" id="idtrf4_95_ONE_95_S_95_LABEL" x="-5.0" y="18.5">trf4</text>
+                    <text class="sld-label" id="185" x="-5.0" y="18.5">trf4</text>
                 </g>
             </g>
             <g class="sld-legend">

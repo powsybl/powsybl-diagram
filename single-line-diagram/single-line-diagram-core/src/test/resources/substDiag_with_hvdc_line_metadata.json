@@ -95,37 +95,40 @@
     "styleClass" : "sld-bus-connection"
   } ],
   "nodes" : [ {
-    "id" : "idBus1",
+    "id" : "67",
     "vid" : "VoltageLevel1",
-    "componentType" : "BUSBAR_SECTION",
+    "componentType" : "BUS_CONNECTION",
     "open" : false,
     "vlabel" : false,
-    "equipmentId" : "Bus1",
-    "labels" : [ {
-      "id" : "Bus1_NW_LABEL",
-      "positionName" : "NW_LABEL"
-    } ]
+    "labels" : [ ]
   }, {
-    "id" : "idINTERNAL_95_VoltageLevel1_95_LCC_95_1",
+    "unescapedId" : "LABEL_VL_VoltageLevel1",
+    "id" : "2",
+    "vid" : "VoltageLevel1",
+    "open" : false,
+    "vlabel" : true,
+    "labels" : [ ]
+  }, {
+    "id" : "123",
     "vid" : "VoltageLevel1",
     "componentType" : "NODE",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   }, {
-    "id" : "idBus3",
+    "id" : "3",
     "vid" : "VoltageLevel1",
     "componentType" : "BUSBAR_SECTION",
     "open" : false,
     "vlabel" : false,
-    "equipmentId" : "Bus3",
+    "equipmentId" : "Bus1",
     "labels" : [ {
-      "id" : "Bus3_NW_LABEL",
+      "id" : "4",
       "positionName" : "NW_LABEL"
     } ]
   }, {
     "unescapedId" : "LCC_1",
-    "id" : "idLCC_95_1",
+    "id" : "48",
     "vid" : "VoltageLevel1",
     "nextVId" : "VoltageLevel2",
     "componentType" : "LCC_CONVERTER_STATION",
@@ -134,32 +137,22 @@
     "vlabel" : false,
     "equipmentId" : "HvdcLine2",
     "labels" : [ {
-      "id" : "LCC_1_S_LABEL",
+      "id" : "52",
       "positionName" : "S_LABEL"
     } ]
   }, {
-    "unescapedId" : "LABEL_VL_VoltageLevel1",
-    "id" : "idLABEL_95_VL_95_VoltageLevel1",
+    "id" : "16",
     "vid" : "VoltageLevel1",
-    "open" : false,
-    "vlabel" : true,
-    "labels" : [ ]
-  }, {
-    "id" : "idBUSCO_95_Bus3_95_LCC_95_1",
-    "vid" : "VoltageLevel1",
-    "componentType" : "BUS_CONNECTION",
+    "componentType" : "BUSBAR_SECTION",
     "open" : false,
     "vlabel" : false,
-    "labels" : [ ]
+    "equipmentId" : "Bus3",
+    "labels" : [ {
+      "id" : "17",
+      "positionName" : "NW_LABEL"
+    } ]
   }, {
-    "id" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_45_LCC_95_1",
-    "vid" : "VoltageLevel1",
-    "componentType" : "NODE",
-    "open" : false,
-    "vlabel" : false,
-    "labels" : [ ]
-  }, {
-    "id" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_45_VSC_95_1",
+    "id" : "137",
     "vid" : "VoltageLevel1",
     "componentType" : "NODE",
     "open" : false,
@@ -167,7 +160,7 @@
     "labels" : [ ]
   }, {
     "unescapedId" : "VSC_1",
-    "id" : "idVSC_95_1",
+    "id" : "29",
     "vid" : "VoltageLevel1",
     "nextVId" : "VoltageLevel2",
     "componentType" : "VSC_CONVERTER_STATION",
@@ -176,18 +169,25 @@
     "vlabel" : false,
     "equipmentId" : "HvdcLine",
     "labels" : [ {
-      "id" : "VSC_1_N_LABEL",
+      "id" : "32",
       "positionName" : "N_LABEL"
     } ]
   }, {
-    "id" : "idBUSCO_95_Bus1_95_VSC_95_1",
+    "id" : "81",
     "vid" : "VoltageLevel1",
     "componentType" : "BUS_CONNECTION",
     "open" : false,
     "vlabel" : false,
     "labels" : [ ]
   }, {
-    "id" : "idINTERNAL_95_VoltageLevel1_95_VSC_95_1",
+    "id" : "109",
+    "vid" : "VoltageLevel1",
+    "componentType" : "NODE",
+    "open" : false,
+    "vlabel" : false,
+    "labels" : [ ]
+  }, {
+    "id" : "95",
     "vid" : "VoltageLevel1",
     "componentType" : "NODE",
     "open" : false,
@@ -195,72 +195,72 @@
     "labels" : [ ]
   } ],
   "wires" : [ {
-    "id" : "_95_VoltageLevel1_95_INTERNAL_95_VoltageLevel1_95_LCC_95_1_95_LCC_95_1",
-    "nodeId1" : "idINTERNAL_95_VoltageLevel1_95_LCC_95_1",
-    "nodeId2" : "idLCC_95_1",
+    "id" : "121",
+    "nodeId1" : "81",
+    "nodeId2" : "109",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_INTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_45_LCC_95_1_95_INTERNAL_95_VoltageLevel1_95_LCC_95_1",
-    "nodeId1" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_45_LCC_95_1",
-    "nodeId2" : "idINTERNAL_95_VoltageLevel1_95_LCC_95_1",
+    "id" : "79",
+    "nodeId1" : "3",
+    "nodeId2" : "67",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_INTERNAL_95_VoltageLevel1_95_VSC_95_1_95_VSC_95_1",
-    "nodeId1" : "idINTERNAL_95_VoltageLevel1_95_VSC_95_1",
-    "nodeId2" : "idVSC_95_1",
+    "id" : "135",
+    "nodeId1" : "95",
+    "nodeId2" : "123",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_95_INTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_45_VSC_95_1",
-    "nodeId1" : "idBUSCO_95_Bus1_95_VSC_95_1",
-    "nodeId2" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_45_VSC_95_1",
+    "id" : "136",
+    "nodeId1" : "123",
+    "nodeId2" : "29",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_INTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_45_VSC_95_1_95_INTERNAL_95_VoltageLevel1_95_VSC_95_1",
-    "nodeId1" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus1_95_VSC_95_1_45_VSC_95_1",
-    "nodeId2" : "idINTERNAL_95_VoltageLevel1_95_VSC_95_1",
+    "id" : "149",
+    "nodeId1" : "109",
+    "nodeId2" : "137",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_Bus1_95_BUSCO_95_Bus1_95_VSC_95_1",
-    "nodeId1" : "idBus1",
-    "nodeId2" : "idBUSCO_95_Bus1_95_VSC_95_1",
+    "id" : "107",
+    "nodeId1" : "67",
+    "nodeId2" : "95",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_Bus3_95_BUSCO_95_Bus3_95_LCC_95_1",
-    "nodeId1" : "idBus3",
-    "nodeId2" : "idBUSCO_95_Bus3_95_LCC_95_1",
+    "id" : "93",
+    "nodeId1" : "16",
+    "nodeId2" : "81",
     "straight" : false,
     "snakeLine" : false
   }, {
-    "id" : "_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_95_INTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_45_LCC_95_1",
-    "nodeId1" : "idBUSCO_95_Bus3_95_LCC_95_1",
-    "nodeId2" : "idINTERNAL_95_VoltageLevel1_95_BUSCO_95_Bus3_95_LCC_95_1_45_LCC_95_1",
+    "id" : "150",
+    "nodeId1" : "137",
+    "nodeId2" : "48",
     "straight" : false,
     "snakeLine" : false
   } ],
   "lines" : [ ],
   "feederInfos" : [ {
-    "id" : "idLCC_95_1_95_ARROW_95_ACTIVE",
+    "id" : "61",
     "equipmentId" : "HvdcLine2",
     "side" : "ONE",
     "componentType" : "ARROW_ACTIVE"
   }, {
-    "id" : "idLCC_95_1_95_ARROW_95_REACTIVE",
+    "id" : "62",
     "equipmentId" : "HvdcLine2",
     "side" : "ONE",
     "componentType" : "ARROW_REACTIVE"
   }, {
-    "id" : "idVSC_95_1_95_ARROW_95_ACTIVE",
+    "id" : "42",
     "equipmentId" : "HvdcLine",
     "side" : "ONE",
     "componentType" : "ARROW_ACTIVE"
   }, {
-    "id" : "idVSC_95_1_95_ARROW_95_REACTIVE",
+    "id" : "43",
     "equipmentId" : "HvdcLine",
     "side" : "ONE",
     "componentType" : "ARROW_REACTIVE"

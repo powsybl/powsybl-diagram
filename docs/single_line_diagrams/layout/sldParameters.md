@@ -12,6 +12,7 @@ The `SldParameters` class allows users to customize their single-line diagrams.
 - Choose the layout algorithm for voltage levels: see the `VoltageLevelLayoutFactoryCreator` interface.
 - Choose the layout algorithm for substations: see the `SubstationLayoutFactory` interface.
 - Choose the layout algorithm for multi-substation diagrams: see the `ZoneLayoutFactory` interface.
+- Customize SVG identifier generation: see `IdProviderFactory` and `IdProvider`.
 
 
 ## How to use it
@@ -32,3 +33,27 @@ The `sldParameters` object should be then passed as an attribute to one of the `
 ```java
 SingleLineDiagram.draw(network, voltageLevelOrSubstationId, pathToSvgFile, sldParameters);
 ```
+
+## SVG identifier provider
+
+An `IdProvider` generates identifiers for SVG elements so that they can be
+distinguished and referenced.
+By default, `SldParameters` and graph-building APIs use `IntIdProvider`, which
+assigns successive numbers to identifiers. For compatibility with existing
+configurations, `prefixId` remains in `SvgParameters`: it is passed to the
+identifier provider factory and is also used by the default legend writer. Use
+a different prefix for each diagram displayed on the same page to reduce
+identifier collisions between diagrams.
+
+To use another strategy, configure an `IdProviderFactory`:
+
+```java
+SldParameters sldParameters = new SldParameters()
+        .setSvgParameters(new SvgParameters().setPrefixId("diagram-"))
+        .setIdProviderFactory(LegacyIdProvider::new);
+```
+
+The standard drawing methods call the factory for each diagram. `LegacyIdProvider`
+retains the historical format, which does not guarantee uniqueness for all inputs.
+Custom providers should generate distinct identifiers for distinct SVG elements;
+callers must not assume that repeated calls with the same arguments return the same identifier.

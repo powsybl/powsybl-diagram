@@ -148,110 +148,110 @@
 ]]></style>
     <rect class="sld-frame" height="100%" width="100%"/>
     <g>
-        <g class="sld-voltage-level" id="idvlBb">
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="idb1" style="stroke: orange; stroke-width: 4px;" transform="translate(52.5,252.0)">
+        <g class="sld-voltage-level" id="0">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="3" style="stroke: orange; stroke-width: 4px;" transform="translate(52.5,252.0)">
                 <line x1="0" x2="225.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idb1_95_NW_95_LABEL" x="-5.0" y="-5.0">b1</text>
+                <text class="sld-label" id="4" x="-5.0" y="-5.0">b1</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="idb2" style="stroke: orange; stroke-width: 4px;" transform="translate(52.5,277.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="16" style="stroke: orange; stroke-width: 4px;" transform="translate(52.5,277.0)">
                 <line x1="0" x2="225.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idb2_95_NW_95_LABEL" x="-5.0" y="-5.0">b2</text>
+                <text class="sld-label" id="17" x="-5.0" y="-5.0">b2</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-disconnected" id="idb3" transform="translate(52.5,302.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-disconnected" id="29" transform="translate(52.5,302.0)">
                 <line x1="0" x2="225.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idb3_95_NW_95_LABEL" x="-5.0" y="-5.0">b3</text>
+                <text class="sld-label" id="30" x="-5.0" y="-5.0">b3</text>
             </g>
-            <g class="sld-intern-cell sld-cell-shape-vertical" id="idINTERN_32_0">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_BUSCO_95_b1_95_s12_95_INTERNAL_95_vlBb_95_BUSCO_95_b1_95_s12_45_s12" style="stroke: orange; stroke-width: 2px;">
+            <g class="sld-intern-cell sld-cell-shape-vertical" id="243">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="171" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="115.0,252.0,115.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_INTERNAL_95_vlBb_95_BUSCO_95_b1_95_s12_45_s12_95_s12" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="172" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="115.0,212.0,100.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_s12_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_s12_45_s12" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="199" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="80.0,212.0,65.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_s12_45_s12_95_BUSCO_95_b2_95_s12" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="200" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="65.0,212.0,65.0,277.0"/>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_b1_95_s12" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(111.0,248.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="89" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(111.0,248.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_vlBb_95_BUSCO_95_b1_95_s12_45_s12" style="stroke: orange; stroke-width: 2px;" transform="translate(111.0,208.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="159" style="stroke: orange; stroke-width: 2px;" transform="translate(111.0,208.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-closed sld-vl180to300 sld-bus-0" id="ids12" transform="translate(80.0,202.0)">
+                <g class="sld-breaker sld-closed sld-vl180to300 sld-bus-0" id="61" transform="translate(80.0,202.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15" transform="rotate(90.0,10.0,10.0)"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15" transform="rotate(90.0,10.0,10.0)"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_vlBb_95_BUSCO_95_b2_95_s12_45_s12" style="stroke: orange; stroke-width: 2px;" transform="translate(61.0,208.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="187" style="stroke: orange; stroke-width: 2px;" transform="translate(61.0,208.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_b2_95_s12" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(61.0,273.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="117" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(61.0,273.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
             </g>
-            <g class="sld-intern-cell sld-cell-shape-vertical" id="idINTERN_32_1">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_BUSCO_95_b2_95_s23_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_s23_45_s23" style="stroke: orange; stroke-width: 2px;">
+            <g class="sld-intern-cell sld-cell-shape-vertical" id="244">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="213" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="215.0,277.0,215.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_s23_45_s23_95_s23" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="214" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="215.0,212.0,200.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-disconnected" id="_95_vlBb_95_s23_95_INTERNAL_95_vlBb_95_BUSCO_95_b3_95_s23_45_s23">
+                <g class="sld-wire sld-vl180to300 sld-disconnected" id="227">
                     <polyline points="180.0,212.0,165.0,212.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-disconnected" id="_95_vlBb_95_INTERNAL_95_vlBb_95_BUSCO_95_b3_95_s23_45_s23_95_BUSCO_95_b3_95_s23">
+                <g class="sld-wire sld-vl180to300 sld-disconnected" id="228">
                     <polyline points="165.0,212.0,165.0,302.0"/>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_b2_95_s23" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(211.0,273.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="131" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(211.0,273.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_vlBb_95_BUSCO_95_b2_95_s23_45_s23" style="stroke: orange; stroke-width: 2px;" transform="translate(211.0,208.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="201" style="stroke: orange; stroke-width: 2px;" transform="translate(211.0,208.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-breaker sld-open sld-vl180to300 sld-disconnected" id="ids23" transform="translate(180.0,202.0)">
+                <g class="sld-breaker sld-open sld-vl180to300 sld-disconnected" id="75" transform="translate(180.0,202.0)">
                     <path class="sld-sw-closed" d="M1,1 V19 H19 V1z M10,5 V15" transform="rotate(90.0,10.0,10.0)"/>
                     <path class="sld-sw-open" d="M1,1 V19 H19 V1z M5,10 H15" transform="rotate(90.0,10.0,10.0)"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-disconnected" id="idINTERNAL_95_vlBb_95_BUSCO_95_b3_95_s23_45_s23" transform="translate(161.0,208.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-disconnected" id="215" transform="translate(161.0,208.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-disconnected" id="idBUSCO_95_b3_95_s23" transform="translate(161.0,298.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-disconnected" id="145" transform="translate(161.0,298.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_2">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_BUSCO_95_b2_95_line_95_ONE_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_line_95_ONE_45_line_95_ONE" style="stroke: orange; stroke-width: 2px;">
+            <g class="sld-extern-cell sld-cell-direction-top" id="245">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="185" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="265.0,277.0,265.0,222.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_INTERNAL_95_vlBb_95_BUSCO_95_b2_95_line_95_ONE_45_line_95_ONE_95_INTERNAL_95_vlBb_95_line_95_ONE" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="241" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="265.0,222.0,265.0,142.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_vlBb_95_INTERNAL_95_vlBb_95_line_95_ONE_95_line_95_ONE" style="stroke: orange; stroke-width: 2px;">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="242" style="stroke: orange; stroke-width: 2px;">
                     <polyline points="265.0,142.0,265.0,80.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idline_95_ONE_95_ARROW_95_ACTIVE" transform="translate(260.0,95.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="55" transform="translate(260.0,95.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idline_95_ONE_95_ARROW_95_REACTIVE" transform="translate(260.0,115.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="56" transform="translate(260.0,115.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_b2_95_line_95_ONE" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(261.0,273.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="103" style="stroke: orange; fill: orange; stroke-width: 2px;" transform="translate(261.0,273.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_vlBb_95_BUSCO_95_b2_95_line_95_ONE_45_line_95_ONE" style="stroke: orange; stroke-width: 2px;" transform="translate(261.0,218.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="173" style="stroke: orange; stroke-width: 2px;" transform="translate(261.0,218.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_vlBb_95_line_95_ONE" style="stroke: orange; stroke-width: 2px;" transform="translate(261.0,138.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="229" style="stroke: orange; stroke-width: 2px;" transform="translate(261.0,138.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder" id="idline_95_ONE" style="stroke: orange; stroke-width: 2px;" transform="translate(265.0,80.0)">
-                    <text class="sld-label" id="idline_95_ONE_95_N_95_LABEL" x="-5.0" y="-11.0">line</text>
+                <g class="sld-top-feeder" id="42" style="stroke: orange; stroke-width: 2px;" transform="translate(265.0,80.0)">
+                    <text class="sld-label" id="45" x="-5.0" y="-11.0">line</text>
                 </g>
             </g>
         </g>

@@ -27,7 +27,7 @@ class DiagonalLabelsTest extends AbstractTestCaseIidm {
     @BeforeEach
     public void setUp() {
         network = Networks.createNetworkWithSvcVscScDl();
-        graphBuilder = new NetworkGraphBuilder(network);
+        graphBuilder = new NetworkGraphBuilder(network, layoutParameters, new LegacyIdProvider(""));
         vl = network.getVoltageLevel("vl");
     }
 

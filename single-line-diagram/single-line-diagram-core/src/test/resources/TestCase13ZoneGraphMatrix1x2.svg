@@ -154,427 +154,427 @@
 ]]></style>
     <rect class="sld-frame" height="100%" width="100%"/>
     <g>
-        <g class="sld-voltage-level" id="idB_32_230">
-            <g id="idLABEL_95_VL_95_B_32_230">
+        <g class="sld-voltage-level" id="0">
+            <g id="2">
                 <text class="sld-graph-label" x="110.0" y="141.0">B 230</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="idB_32_230_32_Bus" transform="translate(122.5,337.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-0" id="3" transform="translate(122.5,337.0)">
                 <line x1="0" x2="175.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idB_32_230_32_Bus_95_NW_95_LABEL" x="-5.0" y="-5.0">B 230 Bus</text>
+                <text class="sld-label" id="4" x="-5.0" y="-5.0">B 230 Bus</text>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_0">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A_32__45__32_B_95_TWO_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A_32__45__32_B_95_TWO_45_A_32__45__32_B_95_TWO">
+            <g class="sld-extern-cell sld-cell-direction-top" id="470">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="370">
                     <polyline points="135.0,337.0,135.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A_32__45__32_B_95_TWO_45_A_32__45__32_B_95_TWO_95_INTERNAL_95_B_32_230_95_A_32__45__32_B_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="426">
                     <polyline points="135.0,307.0,135.0,227.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_A_32__45__32_B_95_TWO_95_A_32__45__32_B_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="427">
                     <polyline points="135.0,227.0,135.0,165.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idA_32__45__32_B_95_TWO_95_ARROW_95_ACTIVE" transform="translate(130.0,180.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="29" transform="translate(130.0,180.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idA_32__45__32_B_95_TWO_95_ARROW_95_REACTIVE" transform="translate(130.0,200.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="30" transform="translate(130.0,200.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_B_32_230_32_Bus_95_A_32__45__32_B_95_TWO" transform="translate(131.0,333.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="302" transform="translate(131.0,333.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A_32__45__32_B_95_TWO_45_A_32__45__32_B_95_TWO" transform="translate(131.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="358" transform="translate(131.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_A_32__45__32_B_95_TWO" transform="translate(131.0,223.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="414" transform="translate(131.0,223.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder" id="idA_32__45__32_B_95_TWO" transform="translate(135.0,165.0)">
-                    <text class="sld-label" id="idA_32__45__32_B_95_TWO_95_N_95_LABEL" x="-5.0" y="-11.0">A - B</text>
+                <g class="sld-top-feeder" id="16" transform="translate(135.0,165.0)">
+                    <text class="sld-label" id="19" x="-5.0" y="-11.0">A - B</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_1">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_B_32__45__32_C_95_ONE_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_B_32__45__32_C_95_ONE_45_B_32__45__32_C_95_ONE">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="471">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="384">
                     <polyline points="185.0,337.0,185.0,367.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_B_32__45__32_C_95_ONE_45_B_32__45__32_C_95_ONE_95_INTERNAL_95_B_32_230_95_B_32__45__32_C_95_ONE">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="440">
                     <polyline points="185.0,367.0,185.0,447.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_B_32__45__32_C_95_ONE_95_B_32__45__32_C_95_ONE">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="441">
                     <polyline points="185.0,447.0,185.0,509.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idB_32__45__32_C_95_ONE_95_ARROW_95_REACTIVE" transform="translate(180.0,484.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="49" transform="translate(180.0,484.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idB_32__45__32_C_95_ONE_95_ARROW_95_ACTIVE" transform="translate(180.0,464.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="48" transform="translate(180.0,464.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_B_32_230_32_Bus_95_B_32__45__32_C_95_ONE" transform="translate(181.0,333.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="316" transform="translate(181.0,333.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_B_32__45__32_C_95_ONE_45_B_32__45__32_C_95_ONE" transform="translate(181.0,363.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="372" transform="translate(181.0,363.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_B_32__45__32_C_95_ONE" transform="translate(181.0,443.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="428" transform="translate(181.0,443.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bottom-feeder" id="idB_32__45__32_C_95_ONE" transform="translate(185.0,509.0)">
-                    <text class="sld-label" id="idB_32__45__32_C_95_ONE_95_S_95_LABEL" x="-5.0" y="11.0">B - C</text>
+                <g class="sld-bottom-feeder" id="35" transform="translate(185.0,509.0)">
+                    <text class="sld-label" id="39" x="-5.0" y="11.0">B - C</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_2">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_Converter2_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_Converter2_45_Converter2">
+            <g class="sld-extern-cell sld-cell-direction-top" id="472">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="398">
                     <polyline points="235.0,337.0,235.0,307.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_Converter2_45_Converter2_95_INTERNAL_95_B_32_230_95_Converter2">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="454">
                     <polyline points="235.0,307.0,235.0,227.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_Converter2_95_Converter2">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="455">
                     <polyline points="235.0,227.0,235.0,171.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idConverter2_95_ARROW_95_ACTIVE" transform="translate(230.0,186.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="67" transform="translate(230.0,186.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idConverter2_95_ARROW_95_REACTIVE" transform="translate(230.0,206.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="68" transform="translate(230.0,206.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_B_32_230_32_Bus_95_Converter2" transform="translate(231.0,333.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="330" transform="translate(231.0,333.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_Converter2_45_Converter2" transform="translate(231.0,303.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="386" transform="translate(231.0,303.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_Converter2" transform="translate(231.0,223.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="442" transform="translate(231.0,223.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-vsc sld-top-feeder sld-vl180to300 sld-bus-0" id="idConverter2" transform="translate(227.0,161.0)">
+                <g class="sld-vsc sld-top-feeder sld-vl180to300 sld-bus-0" id="54" transform="translate(227.0,161.0)">
                     <text x="-15.5" y="6.6">AC / DC - VSC</text>
-                    <text class="sld-label" id="idConverter2_95_N_95_LABEL" x="-5.0" y="-7.0">Converter2</text>
+                    <text class="sld-label" id="57" x="-5.0" y="-7.0">Converter2</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_3">
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A230_95_B230_95_TWO_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A230_95_B230_95_TWO_45_A230_95_B230_95_TWO">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="473">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="412">
                     <polyline points="285.0,337.0,285.0,367.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A230_95_B230_95_TWO_45_A230_95_B230_95_TWO_95_INTERNAL_95_B_32_230_95_A230_95_B230_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-0" id="468">
                     <polyline points="285.0,367.0,285.0,447.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-0 sld-tie-line" id="_95_B_32_230_95_INTERNAL_95_B_32_230_95_A230_95_B230_95_TWO_95_A230_95_B230_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-0 sld-tie-line" id="469">
                     <polyline points="285.0,447.0,285.0,509.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idA230_95_B230_95_TWO_95_ARROW_95_REACTIVE" transform="translate(280.0,484.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="87" transform="translate(280.0,484.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idA230_95_B230_95_TWO_95_ARROW_95_ACTIVE" transform="translate(280.0,464.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="86" transform="translate(280.0,464.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="idBUSCO_95_B_32_230_32_Bus_95_A230_95_B230_95_TWO" transform="translate(281.0,333.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-0" id="344" transform="translate(281.0,333.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_BUSCO_95_B_32_230_32_Bus_95_A230_95_B230_95_TWO_45_A230_95_B230_95_TWO" transform="translate(281.0,363.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="400" transform="translate(281.0,363.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="idINTERNAL_95_B_32_230_95_A230_95_B230_95_TWO" transform="translate(281.0,443.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-0" id="456" transform="translate(281.0,443.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bottom-feeder sld-vl180to300 sld-bus-0" id="idA230_95_B230_95_TWO" transform="translate(285.0,509.0)">
-                    <text class="sld-label" id="idA230_95_B230_95_TWO_95_S_95_LABEL" x="-5.0" y="11.0">A230_B230</text>
+                <g class="sld-bottom-feeder sld-vl180to300 sld-bus-0" id="73" transform="translate(285.0,509.0)">
+                    <text class="sld-label" id="77" x="-5.0" y="11.0">A230_B230</text>
                 </g>
             </g>
         </g>
-        <g class="sld-voltage-level" id="idC_32_230">
-            <g id="idLABEL_95_VL_95_C_32_230">
+        <g class="sld-voltage-level" id="92">
+            <g id="94">
                 <text class="sld-graph-label" x="440.0" y="156.0">C 230</text>
             </g>
-            <g class="sld-busbar-section sld-vl180to300 sld-bus-1" id="idC_32_230_32_Bus" transform="translate(452.5,352.0)">
+            <g class="sld-busbar-section sld-vl180to300 sld-bus-1" id="95" transform="translate(452.5,352.0)">
                 <line x1="0" x2="75.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idC_32_230_32_Bus_95_NW_95_LABEL" x="-5.0" y="-5.0">C 230 Bus</text>
+                <text class="sld-label" id="96" x="-5.0" y="-5.0">C 230 Bus</text>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_0">
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_C_32_230_32_66_95_ONE_95_INTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_C_32_230_32_66_95_ONE_45_C_32_230_32_66_95_ONE">
+            <g class="sld-extern-cell sld-cell-direction-top" id="558">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="514">
                     <polyline points="465.0,352.0,465.0,322.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_INTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_C_32_230_32_66_95_ONE_45_C_32_230_32_66_95_ONE_95_INTERNAL_95_C_32_230_95_C_32_230_32_66_95_ONE">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="542">
                     <polyline points="465.0,322.0,465.0,242.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_INTERNAL_95_C_32_230_95_C_32_230_32_66_95_ONE_95_C_32_230_32_66_95_ONE">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="543">
                     <polyline points="465.0,242.0,465.0,180.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC_32_230_32_66_95_ONE_95_ARROW_95_ACTIVE" transform="translate(460.0,195.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="121" transform="translate(460.0,195.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC_32_230_32_66_95_ONE_95_ARROW_95_REACTIVE" transform="translate(460.0,215.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="122" transform="translate(460.0,215.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-1" id="idBUSCO_95_C_32_230_32_Bus_95_C_32_230_32_66_95_ONE" transform="translate(461.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-1" id="474" transform="translate(461.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="idINTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_C_32_230_32_66_95_ONE_45_C_32_230_32_66_95_ONE" transform="translate(461.0,318.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="502" transform="translate(461.0,318.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="idINTERNAL_95_C_32_230_95_C_32_230_32_66_95_ONE" transform="translate(461.0,238.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="530" transform="translate(461.0,238.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder sld-vl180to300 sld-bus-1" id="idC_32_230_32_66_95_ONE" transform="translate(465.0,180.0)">
-                    <text class="sld-label" id="idC_32_230_32_66_95_ONE_95_N_95_LABEL" x="-5.0" y="-11.0">C 230 66</text>
+                <g class="sld-top-feeder sld-vl180to300 sld-bus-1" id="108" transform="translate(465.0,180.0)">
+                    <text class="sld-label" id="111" x="-5.0" y="-11.0">C 230 66</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_1">
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_B_32__45__32_C_95_TWO_95_INTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_B_32__45__32_C_95_TWO_45_B_32__45__32_C_95_TWO">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="559">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="528">
                     <polyline points="515.0,352.0,515.0,382.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_INTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_B_32__45__32_C_95_TWO_45_B_32__45__32_C_95_TWO_95_INTERNAL_95_C_32_230_95_B_32__45__32_C_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="556">
                     <polyline points="515.0,382.0,515.0,462.0"/>
                 </g>
-                <g class="sld-wire sld-vl180to300 sld-bus-1" id="_95_C_32_230_95_INTERNAL_95_C_32_230_95_B_32__45__32_C_95_TWO_95_B_32__45__32_C_95_TWO">
+                <g class="sld-wire sld-vl180to300 sld-bus-1" id="557">
                     <polyline points="515.0,462.0,515.0,524.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idB_32__45__32_C_95_TWO_95_ARROW_95_REACTIVE" transform="translate(510.0,499.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="141" transform="translate(510.0,499.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idB_32__45__32_C_95_TWO_95_ARROW_95_ACTIVE" transform="translate(510.0,479.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="140" transform="translate(510.0,479.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-1" id="idBUSCO_95_C_32_230_32_Bus_95_B_32__45__32_C_95_TWO" transform="translate(511.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl180to300 sld-bus-1" id="488" transform="translate(511.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="idINTERNAL_95_C_32_230_95_BUSCO_95_C_32_230_32_Bus_95_B_32__45__32_C_95_TWO_45_B_32__45__32_C_95_TWO" transform="translate(511.0,378.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="516" transform="translate(511.0,378.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="idINTERNAL_95_C_32_230_95_B_32__45__32_C_95_TWO" transform="translate(511.0,458.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl180to300 sld-bus-1" id="544" transform="translate(511.0,458.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bottom-feeder" id="idB_32__45__32_C_95_TWO" transform="translate(515.0,524.0)">
-                    <text class="sld-label" id="idB_32__45__32_C_95_TWO_95_S_95_LABEL" x="-5.0" y="11.0">B - C</text>
+                <g class="sld-bottom-feeder" id="127" transform="translate(515.0,524.0)">
+                    <text class="sld-label" id="131" x="-5.0" y="11.0">B - C</text>
                 </g>
             </g>
         </g>
-        <g class="sld-voltage-level" id="idC_32_66">
-            <g id="idLABEL_95_VL_95_C_32_66">
+        <g class="sld-voltage-level" id="146">
+            <g id="148">
                 <text class="sld-graph-label" x="580.0" y="156.0">C 66</text>
             </g>
-            <g class="sld-busbar-section sld-vl50to70 sld-bus-0" id="idC_32_66_32_Bus" transform="translate(592.5,352.0)">
+            <g class="sld-busbar-section sld-vl50to70 sld-bus-0" id="149" transform="translate(592.5,352.0)">
                 <line x1="0" x2="175.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idC_32_66_32_Bus_95_NW_95_LABEL" x="-5.0" y="-5.0">C 66 Bus</text>
+                <text class="sld-label" id="150" x="-5.0" y="-5.0">C 66 Bus</text>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_0">
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_230_32_66_95_TWO_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_230_32_66_95_TWO_45_C_32_230_32_66_95_TWO">
+            <g class="sld-extern-cell sld-cell-direction-top" id="728">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="628">
                     <polyline points="605.0,352.0,605.0,322.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_230_32_66_95_TWO_45_C_32_230_32_66_95_TWO_95_INTERNAL_95_C_32_66_95_C_32_230_32_66_95_TWO">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="684">
                     <polyline points="605.0,322.0,605.0,242.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_C_32_230_32_66_95_TWO_95_C_32_230_32_66_95_TWO">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="685">
                     <polyline points="605.0,242.0,605.0,180.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC_32_230_32_66_95_TWO_95_ARROW_95_ACTIVE" transform="translate(600.0,195.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="175" transform="translate(600.0,195.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC_32_230_32_66_95_TWO_95_ARROW_95_REACTIVE" transform="translate(600.0,215.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="176" transform="translate(600.0,215.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="idBUSCO_95_C_32_66_32_Bus_95_C_32_230_32_66_95_TWO" transform="translate(601.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="560" transform="translate(601.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_230_32_66_95_TWO_45_C_32_230_32_66_95_TWO" transform="translate(601.0,318.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="616" transform="translate(601.0,318.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_C_32_230_32_66_95_TWO" transform="translate(601.0,238.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="672" transform="translate(601.0,238.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder sld-vl50to70 sld-bus-0" id="idC_32_230_32_66_95_TWO" transform="translate(605.0,180.0)">
-                    <text class="sld-label" id="idC_32_230_32_66_95_TWO_95_N_95_LABEL" x="-5.0" y="-11.0">C 230 66</text>
+                <g class="sld-top-feeder sld-vl50to70 sld-bus-0" id="162" transform="translate(605.0,180.0)">
+                    <text class="sld-label" id="165" x="-5.0" y="-11.0">C 230 66</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_1">
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_66_32_20_95_ONE_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_66_32_20_95_ONE_45_C_32_66_32_20_95_ONE">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="729">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="642">
                     <polyline points="655.0,352.0,655.0,382.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_66_32_20_95_ONE_45_C_32_66_32_20_95_ONE_95_INTERNAL_95_C_32_66_95_C_32_66_32_20_95_ONE">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="698">
                     <polyline points="655.0,382.0,655.0,462.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_C_32_66_32_20_95_ONE_95_C_32_66_32_20_95_ONE">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="699">
                     <polyline points="655.0,462.0,655.0,524.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC_32_66_32_20_95_ONE_95_ARROW_95_REACTIVE" transform="translate(650.0,499.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="195" transform="translate(650.0,499.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC_32_66_32_20_95_ONE_95_ARROW_95_ACTIVE" transform="translate(650.0,479.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="194" transform="translate(650.0,479.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="idBUSCO_95_C_32_66_32_Bus_95_C_32_66_32_20_95_ONE" transform="translate(651.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="574" transform="translate(651.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32_66_32_20_95_ONE_45_C_32_66_32_20_95_ONE" transform="translate(651.0,378.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="630" transform="translate(651.0,378.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_C_32_66_32_20_95_ONE" transform="translate(651.0,458.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="686" transform="translate(651.0,458.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bottom-feeder sld-vl50to70 sld-bus-0" id="idC_32_66_32_20_95_ONE" transform="translate(655.0,524.0)">
-                    <text class="sld-label" id="idC_32_66_32_20_95_ONE_95_S_95_LABEL" x="-5.0" y="11.0">C 66 20</text>
+                <g class="sld-bottom-feeder sld-vl50to70 sld-bus-0" id="181" transform="translate(655.0,524.0)">
+                    <text class="sld-label" id="185" x="-5.0" y="11.0">C 66 20</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_2">
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32__45__32_D_95_ONE_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32__45__32_D_95_ONE_45_C_32__45__32_D_95_ONE">
+            <g class="sld-extern-cell sld-cell-direction-top" id="730">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="656">
                     <polyline points="705.0,352.0,705.0,322.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32__45__32_D_95_ONE_45_C_32__45__32_D_95_ONE_95_INTERNAL_95_C_32_66_95_C_32__45__32_D_95_ONE">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="712">
                     <polyline points="705.0,322.0,705.0,242.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_C_32__45__32_D_95_ONE_95_C_32__45__32_D_95_ONE">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="713">
                     <polyline points="705.0,242.0,705.0,180.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC_32__45__32_D_95_ONE_95_ARROW_95_ACTIVE" transform="translate(700.0,195.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="213" transform="translate(700.0,195.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC_32__45__32_D_95_ONE_95_ARROW_95_REACTIVE" transform="translate(700.0,215.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="214" transform="translate(700.0,215.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="idBUSCO_95_C_32_66_32_Bus_95_C_32__45__32_D_95_ONE" transform="translate(701.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="588" transform="translate(701.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C_32__45__32_D_95_ONE_45_C_32__45__32_D_95_ONE" transform="translate(701.0,318.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="644" transform="translate(701.0,318.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_C_32__45__32_D_95_ONE" transform="translate(701.0,238.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="700" transform="translate(701.0,238.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder" id="idC_32__45__32_D_95_ONE" transform="translate(705.0,180.0)">
-                    <text class="sld-label" id="idC_32__45__32_D_95_ONE_95_N_95_LABEL" x="-5.0" y="-11.0">C - D</text>
+                <g class="sld-top-feeder" id="200" transform="translate(705.0,180.0)">
+                    <text class="sld-label" id="203" x="-5.0" y="-11.0">C - D</text>
                 </g>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-bottom" id="idEXTERN_32_3">
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C66_32__45__32_D_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C66_32__45__32_D_45_C66_32__45__32_D">
+            <g class="sld-extern-cell sld-cell-direction-bottom" id="731">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="670">
                     <polyline points="755.0,352.0,755.0,382.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C66_32__45__32_D_45_C66_32__45__32_D_95_INTERNAL_95_C_32_66_95_C66_32__45__32_D">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="726">
                     <polyline points="755.0,382.0,755.0,462.0"/>
                 </g>
-                <g class="sld-wire sld-vl50to70 sld-bus-0" id="_95_C_32_66_95_INTERNAL_95_C_32_66_95_C66_32__45__32_D_95_C66_32__45__32_D">
+                <g class="sld-wire sld-vl50to70 sld-bus-0" id="727">
                     <polyline points="755.0,462.0,755.0,524.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC66_32__45__32_D_95_ARROW_95_REACTIVE" transform="translate(750.0,499.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="233" transform="translate(750.0,499.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC66_32__45__32_D_95_ARROW_95_ACTIVE" transform="translate(750.0,479.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="232" transform="translate(750.0,479.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10" transform="rotate(180.0,5.0,5.0)"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10" transform="rotate(180.0,5.0,5.0)"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="idBUSCO_95_C_32_66_32_Bus_95_C66_32__45__32_D" transform="translate(751.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl50to70 sld-bus-0" id="602" transform="translate(751.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_BUSCO_95_C_32_66_32_Bus_95_C66_32__45__32_D_45_C66_32__45__32_D" transform="translate(751.0,378.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="658" transform="translate(751.0,378.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="idINTERNAL_95_C_32_66_95_C66_32__45__32_D" transform="translate(751.0,458.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl50to70 sld-bus-0" id="714" transform="translate(751.0,458.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-bottom-feeder sld-vl50to70 sld-bus-0" id="idC66_32__45__32_D" transform="translate(755.0,524.0)">
-                    <text class="sld-label" id="idC66_32__45__32_D_95_S_95_LABEL" x="-5.0" y="11.0">C66 - D</text>
+                <g class="sld-bottom-feeder sld-vl50to70 sld-bus-0" id="219" transform="translate(755.0,524.0)">
+                    <text class="sld-label" id="223" x="-5.0" y="11.0">C66 - D</text>
                 </g>
             </g>
         </g>
-        <g class="sld-voltage-level" id="idC_32_20">
-            <g id="idLABEL_95_VL_95_C_32_20">
+        <g class="sld-voltage-level" id="238">
+            <g id="240">
                 <text class="sld-graph-label" x="820.0" y="156.0">C 20</text>
             </g>
-            <g class="sld-busbar-section sld-vl0to30 sld-bus-0" id="idC_32_20_32_Bus" transform="translate(832.5,352.0)">
+            <g class="sld-busbar-section sld-vl0to30 sld-bus-0" id="241" transform="translate(832.5,352.0)">
                 <line x1="0" x2="25.0" y1="0" y2="0"/>
-                <text class="sld-label" id="idC_32_20_32_Bus_95_NW_95_LABEL" x="-5.0" y="-5.0">C 20 Bus</text>
+                <text class="sld-label" id="242" x="-5.0" y="-5.0">C 20 Bus</text>
             </g>
-            <g class="sld-extern-cell sld-cell-direction-top" id="idEXTERN_32_0">
-                <g class="sld-wire sld-vl0to30 sld-bus-0" id="_95_C_32_20_95_BUSCO_95_C_32_20_32_Bus_95_C_32_66_32_20_95_TWO_95_INTERNAL_95_C_32_20_95_BUSCO_95_C_32_20_32_Bus_95_C_32_66_32_20_95_TWO_45_C_32_66_32_20_95_TWO">
+            <g class="sld-extern-cell sld-cell-direction-top" id="774">
+                <g class="sld-wire sld-vl0to30 sld-bus-0" id="758">
                     <polyline points="845.0,352.0,845.0,322.0"/>
                 </g>
-                <g class="sld-wire sld-vl0to30 sld-bus-0" id="_95_C_32_20_95_INTERNAL_95_C_32_20_95_BUSCO_95_C_32_20_32_Bus_95_C_32_66_32_20_95_TWO_45_C_32_66_32_20_95_TWO_95_INTERNAL_95_C_32_20_95_C_32_66_32_20_95_TWO">
+                <g class="sld-wire sld-vl0to30 sld-bus-0" id="772">
                     <polyline points="845.0,322.0,845.0,242.0"/>
                 </g>
-                <g class="sld-wire sld-vl0to30 sld-bus-0" id="_95_C_32_20_95_INTERNAL_95_C_32_20_95_C_32_66_32_20_95_TWO_95_C_32_66_32_20_95_TWO">
+                <g class="sld-wire sld-vl0to30 sld-bus-0" id="773">
                     <polyline points="845.0,242.0,845.0,180.0"/>
                 </g>
-                <g class="sld-feeder-info sld-in sld-active-power" id="idC_32_66_32_20_95_TWO_95_ARROW_95_ACTIVE" transform="translate(840.0,195.0)">
+                <g class="sld-feeder-info sld-in sld-active-power" id="267" transform="translate(840.0,195.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-feeder-info sld-in sld-reactive-power" id="idC_32_66_32_20_95_TWO_95_ARROW_95_REACTIVE" transform="translate(840.0,215.0)">
+                <g class="sld-feeder-info sld-in sld-reactive-power" id="268" transform="translate(840.0,215.0)">
                     <polygon class="sld-arrow-out" points="5,0 10,10 0,10"/>
                     <polygon class="sld-arrow-in" points="0,0 10,0 5,10"/>
                     <text class="sld-label" x="15.0" y="5.0">—</text>
                 </g>
-                <g class="sld-bus-connection sld-fictitious sld-vl0to30 sld-bus-0" id="idBUSCO_95_C_32_20_32_Bus_95_C_32_66_32_20_95_TWO" transform="translate(841.0,348.0)">
+                <g class="sld-bus-connection sld-fictitious sld-vl0to30 sld-bus-0" id="732" transform="translate(841.0,348.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl0to30 sld-bus-0" id="idINTERNAL_95_C_32_20_95_BUSCO_95_C_32_20_32_Bus_95_C_32_66_32_20_95_TWO_45_C_32_66_32_20_95_TWO" transform="translate(841.0,318.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl0to30 sld-bus-0" id="746" transform="translate(841.0,318.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-node sld-hidden-node sld-fictitious sld-vl0to30 sld-bus-0" id="idINTERNAL_95_C_32_20_95_C_32_66_32_20_95_TWO" transform="translate(841.0,238.0)">
+                <g class="sld-node sld-hidden-node sld-fictitious sld-vl0to30 sld-bus-0" id="760" transform="translate(841.0,238.0)">
                     <circle cx="4" cy="4" r="4"/>
                 </g>
-                <g class="sld-top-feeder sld-vl0to30 sld-bus-0" id="idC_32_66_32_20_95_TWO" transform="translate(845.0,180.0)">
-                    <text class="sld-label" id="idC_32_66_32_20_95_TWO_95_N_95_LABEL" x="-5.0" y="-11.0">C 66 20</text>
+                <g class="sld-top-feeder sld-vl0to30 sld-bus-0" id="254" transform="translate(845.0,180.0)">
+                    <text class="sld-label" id="257" x="-5.0" y="-11.0">C 66 20</text>
                 </g>
             </g>
         </g>
-        <g class="sld-wire sld-vl180to300 sld-bus-1" id="idEDGE_95_C_32_230_32_66_95_ONE">
+        <g class="sld-wire sld-vl180to300 sld-bus-1" id="285">
             <polyline points="465.0,180.0,465.0,120.0,527.0,120.0"/>
         </g>
-        <g class="sld-wire sld-vl50to70 sld-bus-0" id="idEDGE_95_C_32_230_32_66_95_TWO">
+        <g class="sld-wire sld-vl50to70 sld-bus-0" id="286">
             <polyline points="605.0,180.0,605.0,120.0,543.0,120.0"/>
         </g>
-        <g class="sld-wire sld-vl50to70 sld-bus-0" id="idEDGE_95_C_32_66_32_20_95_ONE">
+        <g class="sld-wire sld-vl50to70 sld-bus-0" id="299">
             <polyline points="655.0,524.0,655.0,584.0,800.0,584.0,800.0,345.0"/>
         </g>
-        <g class="sld-wire sld-vl0to30 sld-bus-0" id="idEDGE_95_C_32_66_32_20_95_TWO">
+        <g class="sld-wire sld-vl0to30 sld-bus-0" id="300">
             <polyline points="845.0,180.0,845.0,90.0,800.0,90.0,800.0,329.0"/>
         </g>
-        <g class="sld-two-wt sld-fictitious" id="idC_32_230_32_66" transform="translate(530.0,112.5)">
+        <g class="sld-two-wt sld-fictitious" id="273" transform="translate(530.0,112.5)">
             <circle class="sld-vl180to300 sld-bus-1 sld-winding" cx="5" cy="10" r="5" transform="rotate(90.0,5.0,7.5)"/>
             <circle class="sld-vl50to70 sld-bus-0 sld-winding" cx="5" cy="5" r="5" transform="rotate(90.0,5.0,7.5)"/>
         </g>
-        <g class="sld-two-wt sld-fictitious" id="idC_32_66_32_20" transform="translate(795.0,329.5)">
+        <g class="sld-two-wt sld-fictitious" id="287" transform="translate(795.0,329.5)">
             <circle class="sld-vl50to70 sld-bus-0 sld-winding" cx="5" cy="10" r="5"/>
             <circle class="sld-vl0to30 sld-bus-0 sld-winding" cx="5" cy="5" r="5"/>
         </g>
-        <g class="sld-wire sld-vl180to300 sld-bus-1" id="idB_32__45__32_C">
+        <g class="sld-wire sld-vl180to300 sld-bus-1" id="301">
             <polyline points="185.0,509.0,185.0,509.0,185.0,569.0,420.0,569.0,420.0,584.0,515.0,584.0,515.0,524.0,515.0,524.0"/>
         </g>
     </g>
