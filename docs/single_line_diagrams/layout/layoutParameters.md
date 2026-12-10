@@ -24,17 +24,6 @@ without changing the size of the equipment symbols. Default: `25`. Set with `set
 |:---:|:---:|
 | ![Busbar rows spaced by 25 units](../../_static/img/sld/layout/layoutParameters/verticalSpaceBus-default.svg){class="forced-white-background" width="300px"} | ![Busbar rows spaced by 60 units](../../_static/img/sld/layout/layoutParameters/verticalSpaceBus-changed.svg){class="forced-white-background" width="300px"} |
 
-### horizontalBusPadding
-
-`horizontalBusPadding`: Stored horizontal bus-padding setting. Default: `20`. Set with
-`setHorizontalBusPadding(double)`. **The current layout implementations do not read this parameter**,
-so changing it does not change the diagram. The actual bus-end inset is derived from `cellWidth`
-(see below); this parameter does not control that inset.
-
-| Default: `20` | `60` (no effect) |
-|:---:|:---:|
-| ![Default stored horizontal bus padding](../../_static/img/sld/layout/layoutParameters/horizontalBusPadding-default.svg){class="forced-white-background" width="300px"} | ![Unchanged diagram with horizontal bus padding set to 60](../../_static/img/sld/layout/layoutParameters/horizontalBusPadding-changed.svg){class="forced-white-background" width="300px"} |
-
 ### cellWidth
 
 `cellWidth`: Horizontal spacing unit used to position cells and size busbars. The positioning grid uses
@@ -271,7 +260,19 @@ To set, use the `setThreeWindingsTransformerFeederInfoMode` method.
 
 Note that adding arrows to the internal leg of the three-winding transformer will increase the height of all vertical feeders of that voltage level by the span of the arrows.
 
-## Component-size map
+## Unused parameters
+
+### horizontalBusPadding
+
+`horizontalBusPadding`: Stored horizontal bus-padding setting. Default: `20`. Set with
+`setHorizontalBusPadding(double)`. **The current layout implementations do not read this parameter**,
+so changing it does not change the diagram. The actual bus-end inset is derived from `cellWidth`
+(see below); this parameter does not control that inset.
+
+| Default: `20` | `60` (no effect) |
+|:---:|:---:|
+| ![Default stored horizontal bus padding](../../_static/img/sld/layout/layoutParameters/horizontalBusPadding-default.svg){class="forced-white-background" width="300px"} | ![Unchanged diagram with horizontal bus padding set to 60](../../_static/img/sld/layout/layoutParameters/horizontalBusPadding-changed.svg){class="forced-white-background" width="300px"} |
+
 
 ### componentsSize
 
