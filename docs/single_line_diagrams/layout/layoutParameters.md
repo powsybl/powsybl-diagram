@@ -8,9 +8,13 @@ Distances are in SVG coordinate units, not electrical units. Numeric distances, 
 do not have a finite set of possible values.
 
 Most examples use the same node/breaker voltage level, with two busbar rows, an internal coupling,
-a stacked load feeder, a generator and a fictitious breaker. Substation examples reuse
-`Networks.createTestCase11Network()`, with a longer feeder to illustrate all four busbar alignments.
-A two-substation network and a tee-point network are used where those features are needed.
+a stacked load feeder, a generator and a fictitious breaker.
+The snake-line and voltage-level padding examples share a second network with two substations:
+substation `A` contains two voltage levels (`A400` and `A225`) linked by two transformers `T1` and `T2`,
+and substation `B` contains `B225`, linked to `A225` by line `L`.
+The transformer connections are snake lines **inside** substation `A`; line `L` is a snake line **between** substations.
+`busbarsAlignment` uses a small substation with a one-busbar and a three-busbar voltage level,
+and `displayTeePointsInVoltageLevels` uses a tee-point network.
 Except where noted, each comparison changes only the named parameter from its default.
 
 ## Spacing and cell dimensions
@@ -68,25 +72,29 @@ Default: `30`. Set with `setStackHeight(double)`.
 
 ### horizontalSnakeLinePadding
 
-`horizontalSnakeLinePadding`: Horizontal spacing between parallel vertical sections of routed connections
-("snake lines"), for example between voltage levels in a horizontal substation diagram.
-Some layouts also use it to space routing lanes between voltage levels.
+`horizontalSnakeLinePadding`: Horizontal spacing between parallel **vertical** sections of routed connections
+("snake lines") **inside a substation**, for example between two voltage levels of a horizontal substation diagram.
 It only has a visible effect when several connections need separate lanes.
 Default: `20`. Set with `setHorizontalSnakeLinePadding(double)`.
+In the example, `T1` and `T2` leave `A400` from the top and enter `A225` from the bottom, so they cross the gap
+between the two voltage levels in two vertical lanes (where the transformer symbols are drawn).
+Increasing the padding moves these lanes apart and widens the gap. Line `L`, between substations, is not affected.
 
 | Default: `20` | `60` |
 |:---:|:---:|
-| ![Horizontal snake-line padding of 20 units](../../_static/img/sld/layout/layoutParameters/horizontalSnakeLinePadding-default.svg){class="forced-white-background" width="440px"} | ![Horizontal snake-line padding of 60 units](../../_static/img/sld/layout/layoutParameters/horizontalSnakeLinePadding-changed.svg){class="forced-white-background" width="440px"} |
+| ![Horizontal snake-line padding of 20 units](../../_static/img/sld/layout/layoutParameters/horizontalSnakeLinePadding-default.svg){class="forced-white-background" width="400px"} | ![Horizontal snake-line padding of 60 units](../../_static/img/sld/layout/layoutParameters/horizontalSnakeLinePadding-changed.svg){class="forced-white-background" width="400px"} |
 
 ### verticalSnakeLinePadding
 
-`verticalSnakeLinePadding`: Vertical spacing between parallel horizontal sections of snake lines routed
-above or below voltage levels. It only has a visible effect when several connections need separate lanes.
+`verticalSnakeLinePadding`: Vertical spacing between parallel **horizontal** sections of snake lines routed
+above or below the voltage levels of a substation **inside a substation**. It only has a visible effect when several connections need separate lanes.
 Default: `25`. Set with `setVerticalSnakeLinePadding(double)`.
+In the example, `T1` and `T2` run in two horizontal lanes above `A400` and two below `A225`;
+increasing the padding moves these lanes apart. Line `L`, between substations, is not affected.
 
 | Default: `25` | `60` |
 |:---:|:---:|
-| ![Vertical snake-line padding of 25 units](../../_static/img/sld/layout/layoutParameters/verticalSnakeLinePadding-default.svg){class="forced-white-background" width="440px"} | ![Vertical snake-line padding of 60 units](../../_static/img/sld/layout/layoutParameters/verticalSnakeLinePadding-changed.svg){class="forced-white-background" width="440px"} |
+| ![Vertical snake-line padding of 25 units](../../_static/img/sld/layout/layoutParameters/verticalSnakeLinePadding-default.svg){class="forced-white-background" width="400px"} | ![Vertical snake-line padding of 60 units](../../_static/img/sld/layout/layoutParameters/verticalSnakeLinePadding-changed.svg){class="forced-white-background" width="400px"} |
 
 ### spaceForFeederInfos
 
@@ -155,10 +163,13 @@ Default: `80`. Set with `setMinExternCellHeight(double)`.
 `voltageLevelPadding`: Padding around each voltage level, also used to reserve room for connections
 around and between voltage levels. Default: `(20, 60, 20, 60)` in **left, top, right, bottom** order.
 Set with `setVoltageLevelPadding(left, top, right, bottom)`.
+The example draws substation `A` of the snake-line network, with its two voltage levels: increasing the left and right
+padding widens the gap between `A400` and `A225`, and increasing the top and bottom padding moves the snake lines
+farther from the voltage levels. Note that this does not increase the padding between snakelines.
 
 | Default: `(20, 60, 20, 60)` | `(60, 100, 60, 100)` |
 |:---:|:---:|
-| ![Default voltage-level padding](../../_static/img/sld/layout/layoutParameters/voltageLevelPadding-default.svg){class="forced-white-background" width="300px"} | ![Increased voltage-level padding](../../_static/img/sld/layout/layoutParameters/voltageLevelPadding-changed.svg){class="forced-white-background" width="300px"} |
+| ![Default voltage-level padding](../../_static/img/sld/layout/layoutParameters/voltageLevelPadding-default.svg){class="forced-white-background" width="350px"} | ![Increased voltage-level padding](../../_static/img/sld/layout/layoutParameters/voltageLevelPadding-changed.svg){class="forced-white-background" width="350px"} |
 
 ### diagramPadding
 
@@ -181,12 +192,13 @@ Default: `FIRST`. Set with `setBusbarsAlignment(LayoutParameters.Alignment)`.
 - `NONE`: Do not align busbars; use the same top origin for the voltage-level diagrams instead.
   Their busbars can then be at different heights when their top feeders have different heights.
 
-| Value | Diagram |
-|:---|:---:|
-| `FIRST` (default) | ![First busbar rows aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-FIRST.svg){class="forced-white-background" width="700px"} |
-| `LAST` | ![Last busbar rows aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-LAST.svg){class="forced-white-background" width="700px"} |
-| `MIDDLE` | ![Busbar row midpoints aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-MIDDLE.svg){class="forced-white-background" width="700px"} |
-| `NONE` | ![Voltage-level top origins aligned instead of busbars](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-NONE.svg){class="forced-white-background" width="700px"} |
+In the example, `S2` has three busbar rows and a taller top feeder, while `S1` has a single busbar and a shorter top feeder.
+With `FIRST`, `LAST` and `MIDDLE`, the `S1` busbar is level with the first, third and second `S2` busbar respectively.
+With `NONE`, the tops of `S1` and `S2` are level, so the `S1` busbar ends up above the first `S2` busbar.
+
+| `FIRST` (default) | `LAST` | `MIDDLE` | `NONE` |
+|:---:|:---:|:---:|:---:|
+| ![First busbar rows aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-FIRST.svg){class="forced-white-background" width="200px"} | ![Last busbar rows aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-LAST.svg){class="forced-white-background" width="200px"} | ![Busbar row midpoints aligned](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-MIDDLE.svg){class="forced-white-background" width="200px"} | ![Voltage-level tops aligned instead of busbars](../../_static/img/sld/layout/layoutParameters/busbarsAlignment-NONE.svg){class="forced-white-background" width="200px"} |
 
 ## Graph preparation and routing
 
@@ -220,14 +232,17 @@ Default: `false`. Set with `setRemoveFictitiousSwitchNodes(boolean)`.
 
 ### zoneLayoutSnakeLinePadding
 
-`zoneLayoutSnakeLinePadding`: Integer routing margin used by zone layouts, including the space between
-substations in a matrix layout and the routing area around positioned substations.
+`zoneLayoutSnakeLinePadding`: Integer routing margin used by zone layouts (diagrams of several substations),
+including the space between substations in a matrix layout and the routing area around positioned substations.
+Unlike `horizontalSnakeLinePadding` and `verticalSnakeLinePadding`, it does not space the snake lines inside a substation. This is only useful for snakelines **between substations**.
 Default: `90`. Set with `setZoneLayoutSnakeLinePadding(int)`.
-The examples use the same two substations in a one-row `MatrixZoneLayoutFactory` layout.
+The examples draw the snake-line network (substations `A` and `B`) in a one-row `MatrixZoneLayoutFactory` layout:
+increasing the margin widens the gap crossed by line `L` between `A225` and `B225`, and the margin around the substations,
+while the transformer lanes inside substation `A` keep the same spacing.
 
 | Default: `90` | `180` |
 |:---:|:---:|
-| ![Zone routing margin of 90 units](../../_static/img/sld/layout/layoutParameters/zoneLayoutSnakeLinePadding-default.svg){class="forced-white-background" width="440px"} | ![Zone routing margin of 180 units](../../_static/img/sld/layout/layoutParameters/zoneLayoutSnakeLinePadding-changed.svg){class="forced-white-background" width="440px"} |
+| ![Zone routing margin of 90 units](../../_static/img/sld/layout/layoutParameters/zoneLayoutSnakeLinePadding-default.svg){class="forced-white-background" width="400px"} | ![Zone routing margin of 180 units](../../_static/img/sld/layout/layoutParameters/zoneLayoutSnakeLinePadding-changed.svg){class="forced-white-background" width="400px"} |
 
 ### displayTeePointsInVoltageLevels
 
