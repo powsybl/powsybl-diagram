@@ -125,12 +125,17 @@ public class DefaultSVGWriter implements SVGWriter {
     }
 
     private String getSvgIdWithPrefix(Graph graph, String svgId) {
+        // A graph built before the SVG parameters are set may have an IntIdProvider
+        // without a prefix. Add the configured prefix here for that case only:
+        // leave IDs unchanged when there is no SVG prefix, when a non default provider
+        // is used, or when the IntIdProvider already has a prefix.
         if (svgParameters.getPrefixId().isEmpty()
                 || !(graph.getIdProvider() instanceof IntIdProvider intIdProvider)
                 || intIdProvider.hasPrefixId()) {
             return svgId;
         }
         String prefixId = svgParameters.getPrefixId();
+        // Preserve the original ID or class-name escaping convention when adding the prefix.
         return svgId.startsWith("id")
                 ? IdUtil.escapeId(prefixId + IdUtil.unescapeId(svgId))
                 : IdUtil.escapeClassName(prefixId + IdUtil.unescape(svgId));
