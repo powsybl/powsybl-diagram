@@ -27,3 +27,12 @@ jobs:
         with:
           sonar_token: ${{ secrets.SONAR_TOKEN }}
           sonar_projectKey: 'com.powsybl:powsybl-diagram'
+
+  docs:
+    name: Docs validation
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Build docs in strict mode
+        uses: powsybl/github-ci/powsybl-docs-check@bb05993b6b322d94d89b1362650abb776e8d767b #main
