@@ -226,12 +226,13 @@ Default: `false`. Set with `setRemoveFictitiousSwitchNodes(boolean)`.
 ### zoneLayoutSnakeLinePadding
 
 `zoneLayoutSnakeLinePadding`: Integer routing margin used by zone layouts (diagrams of several substations),
-including the space between substations in a matrix layout and the routing area around positioned substations.
+this is the space between substations used to route the snakelines in a matrix layout.
 Unlike `horizontalSnakeLinePadding` and `verticalSnakeLinePadding`, it does not space the snake lines inside a substation. This is only useful for snakelines **between substations**.
+Increasing this allows more snakelines between substations without overlapping.
 Default: `90`. Set with `setZoneLayoutSnakeLinePadding(int)`.
 The examples draw the snake-line network (substations `A` and `B`) in a one-row `MatrixZoneLayoutFactory` layout:
 increasing the margin widens the gap crossed by lines `L1` and `L2` between `A225` and `B225`, and the margin around the substations,
-while the transformer lanes inside substation `A` keep the same spacing.
+while the transformer lanes inside substation `A` keep the same spacing. 
 
 | Default: `90` | `180` |
 |:---:|:---:|
