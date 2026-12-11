@@ -8,7 +8,7 @@
 
 PowSyBl diagram allows users to generate customizable network graph diagrams (denominated network-area diagrams in PowSyBl) and single-line diagrams in SVG format files.
 
-![Diagrams available](.github/nad-sld-diagrams.jpg)
+![Diagrams available](docs/_static/img/nad-sld-diagrams.jpg)
 
 ## PowSyBl framework
 
