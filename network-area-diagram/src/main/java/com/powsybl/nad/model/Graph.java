@@ -54,6 +54,9 @@ public class Graph {
         if (node instanceof ThreeWtNode) {
             busGraph.addVertex(node);
         }
+        if (node instanceof AcDcConverterNode) {
+            busGraph.addVertex(node);
+        }
     }
 
     public void addTextNode(VoltageLevelNode vlNode) {
@@ -73,6 +76,19 @@ public class Graph {
     public void addEdge(VoltageLevelNode vlNode, BusNode busNode, ThreeWtNode tNode, ThreeWtEdge edge) {
         addVoltageLevelsEdge(vlNode, tNode, edge);
         addBusesEdge(busNode, tNode, edge);
+    }
+
+    /**
+     * Add an edge between an AcDcConverterNode and a VoltageLevelNode or a DcStationNode.
+     *
+     * @param vlNode        The VoltageLevel or DcStationNode to connect with the AcDcConverterNode.
+     * @param busNode       The bus node inside the VoltageLevelNode or DcStationNode to connect with the AcDcConverterNode.
+     * @param converterNode The node representing an AC-DC converter
+     * @param edge          The edge to add between the AcDcConverterNode and the other node.
+     */
+    public void addEdge(VoltageLevelNode vlNode, BusNode busNode, AcDcConverterNode converterNode, AcDcConverterEdge edge) {
+        addVoltageLevelsEdge(vlNode, converterNode, edge);
+        addBusesEdge(busNode, converterNode, edge);
     }
 
     public void addEdge(VoltageLevelNode vlNode, TextNode textNode, TextEdge edge) {
@@ -123,6 +139,13 @@ public class Graph {
         return nodes.values().stream().filter(ThreeWtNode.class::isInstance).map(ThreeWtNode.class::cast);
     }
 
+    /**
+     * @return All AcDcConverterNode of the graph.
+     */
+    public Stream<AcDcConverterNode> getAcDcConverterNodesStream() {
+        return nodes.values().stream().filter(AcDcConverterNode.class::isInstance).map(AcDcConverterNode.class::cast);
+    }
+
     public Stream<TextNode> getTextNodesStream() {
         return textEdges.values().stream().map(Pair::getSecond);
     }
@@ -149,6 +172,14 @@ public class Graph {
 
     public Stream<ThreeWtEdge> getThreeWtEdgeStream(ThreeWtNode node) {
         return voltageLevelGraph.edgesOf(node).stream().filter(ThreeWtEdge.class::isInstance).map(ThreeWtEdge.class::cast);
+    }
+
+    /**
+     * @param node An AcDcConverterNode
+     * @return All edges connected to the AcDcConverterNode.
+     */
+    public Stream<AcDcConverterEdge> getAcDcConverterEdgeStream(AcDcConverterNode node) {
+        return voltageLevelGraph.edgesOf(node).stream().filter(AcDcConverterEdge.class::isInstance).map(AcDcConverterEdge.class::cast);
     }
 
     public Stream<BranchEdge> getBranchEdgeStream(Node node) {
@@ -207,6 +238,22 @@ public class Graph {
 
     public List<ThreeWtEdge> getThreeWtEdges() {
         return getThreeWtEdgesStream().collect(Collectors.toList());
+    }
+
+    /**
+     * @return All edges connecting an AcDcConverterNode to another node.
+     */
+    public Stream<AcDcConverterEdge> getAcDcConverterEdgesStream() {
+        return voltageLevelGraph.edgeSet().stream()
+            .filter(AcDcConverterEdge.class::isInstance)
+            .map(AcDcConverterEdge.class::cast);
+    }
+
+    /**
+     * @return All edges connecting an AcDcConverterNode to another node.
+     */
+    public List<AcDcConverterEdge> getAcDcConverterEdges() {
+        return getAcDcConverterEdgesStream().toList();
     }
 
     public Optional<Node> getNode(String equipmentId) {
@@ -296,6 +343,14 @@ public class Graph {
         return (VoltageLevelNode) voltageLevelGraph.getEdgeSource(edge);
     }
 
+    /**
+     * @param edge An edge connecting an AcDcConverterNode to another node.
+     * @return The node connected to the AcDcConverterNode via the provided edge.
+     */
+    public VoltageLevelNode getVoltageLevelNode(AcDcConverterEdge edge) {
+        return (VoltageLevelNode) voltageLevelGraph.getEdgeSource(edge);
+    }
+
     public ThreeWtNode getThreeWtNode(ThreeWtEdge edge) {
         return (ThreeWtNode) voltageLevelGraph.getEdgeTarget(edge);
     }
@@ -305,6 +360,14 @@ public class Graph {
     }
 
     public BusNode getBusGraphNode(ThreeWtEdge edge) {
+        return (BusNode) getBusGraphNode1(edge);
+    }
+
+    /**
+     * @param edge An edge connecting an AcDcConverterNode to another node.
+     * @return The node connected to the AcDcConverterNode via the provided edge, cast as a BusNode.
+     */
+    public BusNode getBusGraphNode(AcDcConverterEdge edge) {
         return (BusNode) getBusGraphNode1(edge);
     }
 

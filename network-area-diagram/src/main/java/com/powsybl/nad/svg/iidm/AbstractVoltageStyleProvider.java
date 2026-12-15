@@ -8,21 +8,10 @@ package com.powsybl.nad.svg.iidm;
 
 import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.config.BaseVoltagesConfig;
-import com.powsybl.iidm.network.Branch;
-import com.powsybl.iidm.network.Bus;
-import com.powsybl.iidm.network.Network;
-import com.powsybl.iidm.network.Terminal;
-import com.powsybl.iidm.network.ThreeSides;
-import com.powsybl.iidm.network.TwoSides;
-import com.powsybl.nad.model.BoundaryNode;
-import com.powsybl.nad.model.BranchEdge;
+import com.powsybl.iidm.network.*;
+import com.powsybl.nad.model.*;
 import com.powsybl.nad.model.BranchEdge.Side;
-import com.powsybl.nad.model.BusNode;
-import com.powsybl.nad.model.Edge;
 import com.powsybl.nad.model.Injection;
-import com.powsybl.nad.model.Node;
-import com.powsybl.nad.model.ThreeWtEdge;
-import com.powsybl.nad.model.VoltageLevelNode;
 import com.powsybl.nad.svg.AbstractStyleProvider;
 import com.powsybl.nad.svg.StyleProvider;
 import com.powsybl.nad.utils.iidm.IidmUtils;
@@ -54,6 +43,9 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
         Optional<Double> nominalV = Optional.empty();
         if (node instanceof BoundaryNode) {
             nominalV = Optional.of(network.getBoundaryLine(node.getEquipmentId()).getTerminal().getVoltageLevel().getNominalV());
+        } else if (node instanceof DcStationNode) {
+            DcStation station = network.getDcStation(node.getEquipmentId());
+            nominalV = Optional.of(station.getDcNodes().iterator().next().getNominalV());
         } else if (node instanceof VoltageLevelNode) {
             nominalV = Optional.of(network.getVoltageLevel(node.getEquipmentId()).getNominalV());
         }
@@ -148,6 +140,9 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
         String branchType = edge.getType();
         if (branchType.equals(BranchEdge.BOUNDARY_LINE_EDGE)) {
             return getBaseVoltageStyle(network.getBoundaryLine(edge.getEquipmentId()).getTerminal().getVoltageLevel().getNominalV());
+        }
+        if (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
+            return Optional.empty(); // TODO in a future PR
         }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, edge, side);
         return getBaseVoltageStyle(terminal);

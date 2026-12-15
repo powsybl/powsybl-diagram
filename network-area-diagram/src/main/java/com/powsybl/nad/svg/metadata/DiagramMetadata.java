@@ -41,7 +41,7 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
     private static final String METADATA_VERSION = "1.0";
 
     public enum NodeType {
-        THREEWT, BOUNDARY
+        THREEWT, BOUNDARY, DC_STATION
     }
 
     private final LayoutParameters layoutParameters;
@@ -211,6 +211,8 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
             return NodeType.BOUNDARY.name();
         } else if (node instanceof ThreeWtNode) {
             return NodeType.THREEWT.name();
+        } else if (node instanceof DcStationNode) {
+            return NodeType.DC_STATION.name();
         }
         return null;
     }

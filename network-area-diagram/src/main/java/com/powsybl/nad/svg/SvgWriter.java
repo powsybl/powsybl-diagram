@@ -50,6 +50,7 @@ public class SvgWriter {
     private static final String POLYLINE_ELEMENT_NAME = "polyline";
     private static final String PATH_ELEMENT_NAME = "path";
     private static final String CIRCLE_ELEMENT_NAME = "circle";
+    private static final String RECT_ELEMENT_NAME = "rect";
     private static final String TEXT_ELEMENT_NAME = "text";
     private static final String FOREIGN_OBJECT_ELEMENT_NAME = "foreignObject";
     private static final String DIV_ELEMENT_NAME = "div";
@@ -131,6 +132,8 @@ public class SvgWriter {
             drawBranchEdges(graph, writer);
             drawThreeWtEdges(graph, writer);
             drawThreeWtNodes(graph, writer);
+            drawAcDcConverterEdges(graph, writer);
+            drawAcDcConverterNodes(graph, writer);
             if (svgParameters.isEdgeInfosIncluded()) {
                 drawEdgeInfos(graph, writer);
             }
@@ -390,6 +393,48 @@ public class SvgWriter {
         writer.writeEndElement();
     }
 
+    /**
+     * Draw all AcDcConverterEdges.
+     *
+     * @param graph  The graph representation of the network.
+     * @param writer The XML writer.
+     */
+    private void drawAcDcConverterEdges(Graph graph, XMLStreamWriter writer) throws XMLStreamException {
+        List<AcDcConverterEdge> converterEdges = graph.getAcDcConverterEdges();
+        if (converterEdges.isEmpty()) {
+            return;
+        }
+
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writer.writeAttribute(CLASS_ATTRIBUTE, StyleProvider.AC_DC_CONVERTER_EDGES_CLASS);
+        for (AcDcConverterEdge edge : converterEdges) {
+            drawAcDcConverterEdge(writer, edge);
+        }
+        writer.writeEndElement();
+    }
+
+    /**
+     * Draw an AcDcConverterEdge.
+     *
+     * @param writer The XML writer.
+     * @param edge   the AcDcConverterEdge.
+     */
+    private void drawAcDcConverterEdge(XMLStreamWriter writer, AcDcConverterEdge edge) throws XMLStreamException {
+        if (!edge.isVisible()) {
+            return;
+        }
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writeId(writer, edge);
+        writeStyleClasses(writer, edge.getEdgeStyleInfo().styleClasses());
+        insertName(writer, edge::getName);
+        writer.writeEmptyElement(POLYLINE_ELEMENT_NAME);
+        writeStyleClasses(writer, StyleProvider.EDGE_PATH_CLASS);
+        writeStyleAttribute(writer, edge.getEdgeStyleInfo().style());
+        writer.writeAttribute(POINTS_ATTRIBUTE, getPolylinePointsString(edge));
+        writer.writeEndElement();
+    }
+
+
     private void drawHalfEdge(Graph graph, XMLStreamWriter writer, BranchEdge edge, BranchEdge.Side side) throws XMLStreamException {
         if (!edge.isVisible(side)) {
             return;
@@ -434,6 +479,14 @@ public class SvgWriter {
     }
 
     private String getPolylinePointsString(ThreeWtEdge edge) {
+        return getPolylinePointsString(edge.getPoints());
+    }
+
+    /**
+     * @param edge An AcDcConverterEdge
+     * @return The points of the edge.
+     */
+    private String getPolylinePointsString(AcDcConverterEdge edge) {
         return getPolylinePointsString(edge.getPoints());
     }
 
@@ -532,6 +585,62 @@ public class SvgWriter {
         writer.writeAttribute(TRANSFORM_ATTRIBUTE, getMatrixString(matrix));
         writeStyleClasses(writer, edge.getEdgeStyleInfo().styleClasses(), StyleProvider.WINDING_CLASS);
         writeStyleAttribute(writer, edge.getEdgeStyleInfo().style());
+    }
+
+    /**
+     * Draw all AcDcConverterNodes.
+     *
+     * @param graph  The graph representation of the network.
+     * @param writer The XML writer.
+     */
+    private void drawAcDcConverterNodes(Graph graph, XMLStreamWriter writer) throws XMLStreamException {
+        List<AcDcConverterNode> acDcConverterNodes = graph.getAcDcConverterNodesStream().toList();
+        if (acDcConverterNodes.isEmpty()) {
+            return;
+        }
+
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writer.writeAttribute(CLASS_ATTRIBUTE, StyleProvider.AC_DC_CONVERTER_NODES_CLASS);
+        for (AcDcConverterNode converterNode : acDcConverterNodes) {
+            writer.writeStartElement(GROUP_ELEMENT_NAME);
+            writeId(writer, converterNode);
+            writer.writeAttribute(TRANSFORM_ATTRIBUTE, getAcDcConverterTransformString(converterNode));
+            writeStyleClasses(writer, converterNode.getStyleClasses());
+            drawAcDcConverterBox(writer);
+            writer.writeEndElement();
+        }
+        writer.writeEndElement();
+    }
+
+    /**
+     * @param converterNode An AcDcConverterNode.
+     * @return The transform operation to apply to the converter node SVG representation.
+     */
+    private String getAcDcConverterTransformString(AcDcConverterNode converterNode) {
+        String transform = getTranslateString(converterNode.getPosition()) + " " + getRotateString(converterNode.getAngle());
+        if (converterNode.isMirrored()) {
+            // Mirroring the box when it points leftwards keeps the AC symbol above the diagonal
+            transform += " scale(1,-1)";
+        }
+        return transform;
+    }
+
+    /**
+     * Draws the converter box in its local frame: a square centered on the origin, filled with the library component
+     * corresponding to the converter type (AC side towards negative x and DC side towards positive x).
+     *
+     * @param writer The XML writer.
+     */
+    private void drawAcDcConverterBox(XMLStreamWriter writer) throws XMLStreamException {
+        double h = AcDcConverterNode.BOX_SIZE / 2;
+
+        writer.writeEmptyElement(RECT_ELEMENT_NAME);
+        writer.writeAttribute(X_ATTRIBUTE, getFormattedValue(-h));
+        writer.writeAttribute(Y_ATTRIBUTE, getFormattedValue(-h));
+        writer.writeAttribute(WIDTH_ATTRIBUTE, getFormattedValue(2 * h));
+        writer.writeAttribute(HEIGHT_ATTRIBUTE, getFormattedValue(2 * h));
+
+        drawComponentOnBranchEdgeMiddle(writer, "AC_DC_CONVERTER");
     }
 
     private void drawEdgeInfos(Graph graph, XMLStreamWriter writer) throws XMLStreamException {

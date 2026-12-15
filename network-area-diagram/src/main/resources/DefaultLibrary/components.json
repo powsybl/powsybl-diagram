@@ -157,6 +157,20 @@
     "styleClass": "nad-vsc"
   },
   {
+    "type": "AC_DC_CONVERTER",
+    "size": {
+      "width": 50.0,
+      "height": 50.0
+    },
+    "subComponents": [
+      {
+        "name": "AC_DC_CONVERTER",
+        "fileName": "ac_dc_converter.svg"
+      }
+    ],
+    "styleClass": "nad-ac-dc-converter"
+  },
+  {
     "type": "LOCK",
     "size": {
       "width": 50.0,

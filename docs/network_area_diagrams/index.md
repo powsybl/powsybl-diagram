@@ -30,6 +30,13 @@ The powsybl-network-area-diagram artifact provides features to generate concise 
 
 The powsybl-network-area-diagram artifact belongs to the [powsybl-diagram repository](https://github.com/powsybl/powsybl-diagram). Before the 3.0.0 version, it was stored in an [independent repository](https://github.com/powsybl/powsybl-network-area-diagram) (now archived).
 
+```{note}
+Representation of AC-DC networks is a **beta feature** under development.
+- For DC parts of the network, nodes are the network DC station and edges are the DC lines and AC-DC converters.
+- Restricting the diagram generation to a part of the network using DC stations as nodes and a given depth is not supported
+- Labels, nodes info and styling options are not applicable to DC parts of the network yet.
+```
+
 ## Examples
 
 These examples show how to write a network-area diagram into an SVG file.

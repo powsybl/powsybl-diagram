@@ -28,6 +28,9 @@ public final class IidmUtils {
         if (edge.getType().equals(BranchEdge.BOUNDARY_LINE_EDGE) && side.equals(BranchEdge.Side.TWO)) {
             return isDisconnected(network, edge, BranchEdge.Side.ONE);
         }
+        if (edge.getType().equals(BranchEdge.DC_LINE_EDGE)) {
+            return false; // TODO: handle this in a future PR
+        }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, edge, side);
         return terminal == null || !terminal.isConnected();
     }
@@ -94,7 +97,8 @@ public final class IidmUtils {
             String edgeType = edge.getType();
             return !edgeType.equals(BranchEdge.HVDC_LINE_LCC_EDGE) &&
                     !edgeType.equals(BranchEdge.HVDC_LINE_VSC_EDGE) &&
-                    !edgeType.equals(BranchEdge.BOUNDARY_LINE_EDGE);
+                    !edgeType.equals(BranchEdge.BOUNDARY_LINE_EDGE) &&
+                    !edgeType.equals(BranchEdge.DC_LINE_EDGE);
         }
         return false;
     }

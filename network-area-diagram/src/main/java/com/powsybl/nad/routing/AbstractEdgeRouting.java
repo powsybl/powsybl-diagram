@@ -31,6 +31,7 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
         graph.getNonMultiBranchEdgesStream().forEach(edge -> computeSingleBranchEdgeCoordinates(graph, edge, svgParameters));
         graph.getMultiBranchEdgesStream().forEach(edges -> computeMultiBranchEdgesCoordinates(graph, edges, svgParameters));
         graph.getThreeWtNodesStream().forEach(threeWtNode -> computeThreeWtEdgeCoordinates(graph, threeWtNode, svgParameters));
+        graph.getAcDcConverterNodesStream().forEach(converterNode -> computeAcDcConverterEdgeCoordinates(graph, converterNode, svgParameters));
         graph.getLoopBranchEdgesMap().forEach((node, edges) -> loopEdgesLayout(graph, node, edges, svgParameters));
         graph.getTextEdgesMap().forEach((edge, nodes) -> computeTextEdgeLayoutCoordinates(nodes.getFirst(), nodes.getSecond(), edge, svgParameters));
         graph.getVoltageLevelNodesStream().forEach(vln -> injectionEdgesLayout(graph, vln, svgParameters));
@@ -277,5 +278,95 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
         double busAnnulusOuterRadius = RadiusUtils.getBusAnnulusOuterRadius(busNode, vlNode, svgParameters);
         double shift = svgParameters.getArrowShift() + nodeOuterRadius - busAnnulusOuterRadius;
         return line.get(0).atDistance(shift, line.get(1));
+    }
+
+    /**
+     * Computes the coordinates of the edges of an AC-DC converter, represented as a square box oriented along the axis
+     * going from the voltage level node (AC side) to the DC station node (DC side).
+     * The DC edges are anchored on the DC side of the box and the AC edges on the opposite side; on each side, the
+     * anchors are evenly spaced.
+     *
+     * @param graph         The graph representation of the network
+     * @param converterNode The node of the graph representing an AC-DC converter
+     * @param svgParameters Parameters for SVG rendering.
+     */
+    protected void computeAcDcConverterEdgeCoordinates(Graph graph, AcDcConverterNode converterNode, SvgParameters svgParameters) {
+        List<AcDcConverterEdge> acEdges = graph.getAcDcConverterEdgeStream(converterNode).filter(e -> e.getSide().isAc()).toList();
+        List<AcDcConverterEdge> dcEdges = graph.getAcDcConverterEdgeStream(converterNode).filter(e -> !e.getSide().isAc()).toList();
+
+        Point center = converterNode.getPosition();
+        double converterAngle = computeAcDcConverterAngle(graph, center, acEdges, dcEdges);
+        converterNode.setAngle(converterAngle);
+
+        // Unit vector u along the AC -> DC axis, and unit vector v along the box sides where edges are anchored.
+        // v is flipped when the box is mirrored, so that the edges ordering matches the drawn box.
+        double ux = Math.cos(converterAngle);
+        double uy = Math.sin(converterAngle);
+        double mirrorSign = converterNode.isMirrored() ? -1 : 1;
+        double vx = -uy * mirrorSign;
+        double vy = ux * mirrorSign;
+
+        double halfSize = AcDcConverterNode.BOX_SIZE / 2;
+        Point acSideCenter = center.shift(-halfSize * ux, -halfSize * uy);
+        Point dcSideCenter = center.shift(halfSize * ux, halfSize * uy);
+        computeAcDcConverterSideEdgesCoordinates(graph, acEdges, acSideCenter, vx, vy, svgParameters);
+        computeAcDcConverterSideEdgesCoordinates(graph, dcEdges, dcSideCenter, vx, vy, svgParameters);
+    }
+
+    /**
+     * Returns the angle of the AC to DC axis of the converter box: the bisector of the direction towards the DC station
+     * node and of the direction opposite to the voltage level node, both seen from the converter. If the converter lies
+     * on the segment between those two nodes, this is the direction from the voltage level node to the DC station node;
+     * otherwise, both sides of the box are equally turned towards their respective node.
+     *
+     * @param graph   The graph representation of the network.
+     * @param center  Position of the AcDcConverterNode.
+     * @param acEdges Edges between the AcDcConverterNode and the VoltageLevelNode.
+     * @param dcEdges Edges between the AcDcConverterNode and the DcStationNode.
+     * @return The angle of the converter in radians. // FIXME
+     */
+    private static double computeAcDcConverterAngle(Graph graph, Point center, List<AcDcConverterEdge> acEdges, List<AcDcConverterEdge> dcEdges) {
+        double[] towardsDc = unitVector(center, graph.getVoltageLevelNode(dcEdges.getFirst()).getPosition());
+        double[] towardsAc = unitVector(center, graph.getVoltageLevelNode(acEdges.getFirst()).getPosition());
+        double axisX = towardsDc[0] - towardsAc[0];
+        double axisY = towardsDc[1] - towardsAc[1];
+        return axisX == 0 && axisY == 0 ? 0 : Math.atan2(axisY, axisX);
+    }
+
+    /**
+     * Create a unit vector which direction and sense is computed from two points.
+     *
+     * @param from Point to use as the vector beginning.
+     * @param to   Point to use as the vector end.
+     * @return The unit vector derived from the two points.
+     */
+    private static double[] unitVector(Point from, Point to) {
+        double distance = from.distance(to);
+        return distance == 0 ? new double[] {0, 0} : new double[] {(to.x() - from.x()) / distance, (to.y() - from.y()) / distance};
+    }
+
+    /**
+     * Compute the points of the AcDcConverterEdges on one side of the AcDcConverterNode.
+     *
+     * @param graph         The graph representation of the network.
+     * @param sideEdges     The edges on a given side (AC or DC) of the AcDcConverterNode
+     * @param sideCenter    Point at the center of the segment at the selected side of the AcDcConverterNode box.
+     * @param vx            X coordinate of the unit vector describing the converter angle
+     * @param vy            X coordinate of the unit vector describing the converter angle
+     * @param svgParameters Parameters for SVG rendering.
+     */
+    private void computeAcDcConverterSideEdgesCoordinates(Graph graph, List<AcDcConverterEdge> sideEdges, Point sideCenter,
+                                                          double vx, double vy, SvgParameters svgParameters) {
+        double boxSize = AcDcConverterNode.BOX_SIZE;
+        double spacing = boxSize / (sideEdges.size() + 1);
+        for (int i = 0; i < sideEdges.size(); i++) {
+            AcDcConverterEdge edge = sideEdges.get(i);
+            double offset = -boxSize / 2 + (i + 1) * spacing;
+            Point anchor = sideCenter.shift(offset * vx, offset * vy);
+            VoltageLevelNode node = graph.getVoltageLevelNode(edge);
+            BusNode busGraphNode = graph.getBusGraphNode(edge);
+            Point edgeStart = computeEdgeStart(busGraphNode, anchor, node, svgParameters);
+            edge.setPoints(edgeStart, anchor);
+        }
     }
 }

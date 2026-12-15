@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800.00" height="1102.65" viewBox="-909.78 -1117.16 1737.85 2395.29" xmlns="http://www.w3.org/2000/svg">
+    <style><![CDATA[.nad-branch-edges .nad-edge-path, .nad-3wt-edges .nad-edge-path, .nad-acdc-converter-edges .nad-edge-path {stroke: var(--nad-vl-color, lightgrey); stroke-width: 5; fill: none}
+.nad-branch-edges .nad-winding, .nad-3wt-nodes .nad-winding {stroke: var(--nad-vl-color, lightgrey); stroke-width: 5; fill: none}
+.nad-acdc-converter-nodes rect {stroke: black; stroke-width: 3; fill: white}
+.nad-acdc-converter-nodes path {stroke: black; stroke-width: 3; fill: none}
+.nad-text-edges {stroke: black; stroke-width: 3; stroke-dasharray: 6,7; fill: none}
+.nad-disconnected.nad-edge-path {stroke-dasharray: 10,10}
+.nad-injections .nad-disconnected .nad-edge-path, .nad-injections .nad-disconnected circle {stroke: lightgrey}
+.nad-injections .nad-edge-path {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
+.nad-injections circle {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
+.nad-vl-nodes .nad-busnode {fill: var(--nad-vl-color, lightblue)}
+.nad-vl-nodes circle.nad-unknown-busnode {stroke: lightgrey; stroke-width: 5; stroke-dasharray: 5,5; fill: none}
+.nad-hvdc-edge polyline.nad-hvdc {stroke: grey; stroke-width: 40}
+.nad-branch-edges .nad-tie-line-edge .nad-edge-path {stroke-width: 7}
+.nad-pst-arrow {stroke: #6a6a6a; stroke-width: 4; stroke-linecap: round; fill: none}
+.nad-active {fill: #546e7a}
+.nad-reactive {fill: #0277bd}
+.nad-current {fill: #bd4802}
+.nad-text-background {flood-color: #90a4aeaa}
+.nad-text-nodes {font: 25px serif; fill: black; dominant-baseline: central}
+.nad-text-nodes foreignObject {overflow: visible; color: black}
+.nad-label-box {background-color: #6c6c6c20; width: max-content; padding: 10px; border-radius: 10px;}
+.nad-edge-infos text, .nad-edge-label text {font: 20px serif; dominant-baseline:middle; stroke: #FFFFFFAA; stroke-width: 10; stroke-linejoin:round; paint-order: stroke}
+.nad-vl0to30 {--nad-vl-color: #AFB42B}
+.nad-vl30to50 {--nad-vl-color: #EF9A9A}
+.nad-vl50to70 {--nad-vl-color: #9C27B0}
+.nad-vl70to120 {--nad-vl-color: #E65100}
+.nad-vl120to180 {--nad-vl-color: #00ACC1}
+.nad-vl180to300 {--nad-vl-color: #2E7D32}
+.nad-vl300to500 {--nad-vl-color: #D32F2F}
+.nad-branch-edges .nad-overload .nad-edge-path {animation: line-blink 3s infinite}
+.nad-vl-nodes .nad-overvoltage {animation: node-over-blink 3s infinite}
+.nad-vl-nodes .nad-undervoltage {animation: node-under-blink 3s infinite}
+.nad-highlight {stroke-width: 25; opacity: 0.2; fill: none;}
+.nad-highlight-0 {stroke: #e6e600;}
+.nad-highlight-1 {stroke: #b300b3;}
+.nad-highlight-2 {stroke: #2eb82e;}
+.nad-highlight-3 {stroke: #e67300;}
+.nad-highlight-4 {stroke: #0000ff;}
+@keyframes line-blink {
+  0%, 80%, 100% {stroke: var(--nad-vl-color, black); stroke-width: 5}
+  40% {stroke: #FFEB3B; stroke-width: 15}
+}
+@keyframes node-over-blink {
+  0%, 80%, 100% {stroke: white; stroke-width: 0}
+  40% {stroke: #ff5722; stroke-width: 15}
+}
+@keyframes node-under-blink {
+  0%, 80%, 100% {stroke: white; stroke-width: 0}
+  40% {stroke: #00BCD4; stroke-width: 15}
+}
+.nad-load {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
+.nad-battery {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
+.nad-generator {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linecap: round; fill: none}
+.nad-generator-type {stroke: var(--nad-vl-color, lightgrey); stroke-width: 1; stroke-linecap: round; fill: white}
+.nad-capacitor {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; fill: none}
+.nad-inductor {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; fill: none}
+.nad-svc {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linejoin:round; fill: none}
+.nad-lcc {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linecap:round; fill: none}
+.nad-vsc {stroke: var(--nad-vl-color, lightgrey); stroke-width: 3; stroke-linecap:round; fill: none}
+.nad-disconnected .nad-load {stroke: lightgrey}
+.nad-disconnected .nad-battery {stroke: lightgrey}
+.nad-disconnected .nad-generator {stroke: lightgrey}
+.nad-disconnected .nad-capacitor {stroke: lightgrey}
+.nad-disconnected .nad-inductor {stroke: lightgrey}
+.nad-disconnected .nad-svc {stroke: lightgrey}
+.nad-unknown {stroke: none; fill: black}
+]]></style>
+    <g class="nad-vl-nodes">
+        <g transform="translate(-64.36,-794.21)" id="0" class="nad-vl300to500">
+            <circle class="nad-unknown-busnode" r="40.00"/>
+        </g>
+        <g transform="translate(-514.39,-558.02)" id="3" class="nad-vl300to500">
+            <circle class="nad-unknown-busnode" r="40.00"/>
+        </g>
+        <g transform="translate(175.57,934.43)" id="6" class="nad-vl300to500">
+            <circle class="nad-unknown-busnode" r="40.00"/>
+        </g>
+        <g transform="translate(382.97,-408.90)" id="10" class="nad-vl300to500">
+            <circle r="17.50" id="13" class="nad-busnode"/>
+            <path d="M36.752,7.450 A37.500,37.500 55.631 0 1 14.598,34.542 L11.436,19.377 A22.500,22.500 -40.353 0 0 21.262,7.362 Z M-0.006,37.500 A37.500,37.500 258.532 1 1 36.752,-7.450 L21.262,-7.362 A22.500,22.500 -243.253 1 0 -2.995,22.300 Z " id="14" class="nad-busnode"/>
+            <path d="M57.012,7.479 A57.500,57.500 63.603 0 1 18.648,54.392 L15.619,39.526 A42.500,42.500 -58.328 0 0 41.840,7.461 Z M3.988,57.362 A57.500,57.500 45.053 0 1 -37.781,43.345 L-26.421,33.289 A42.500,42.500 -39.778 0 0 0.993,42.488 Z M-47.683,32.134 A57.500,57.500 206.504 1 1 57.012,-7.479 L41.840,-7.461 A42.500,42.500 -201.228 1 0 -36.299,22.104 Z " id="15" class="nad-busnode"/>
+        </g>
+        <g transform="translate(-293.13,82.11)" id="16" class="nad-vl300to500">
+            <circle r="17.50" id="19" class="nad-busnode"/>
+            <path d="M36.752,7.450 A37.500,37.500 307.472 1 1 28.272,-24.636 L14.848,-16.906 A22.500,22.500 -292.193 1 0 21.262,7.362 Z " id="20" class="nad-busnode"/>
+            <path d="M53.262,-21.667 A57.500,57.500 14.663 0 1 57.012,-7.479 L41.840,-7.461 A42.500,42.500 -9.388 0 0 40.063,-14.186 Z M57.012,7.479 A57.500,57.500 15.444 0 1 52.961,22.390 L39.866,14.730 A42.500,42.500 -10.168 0 0 41.840,7.461 Z M45.395,35.293 A57.500,57.500 285.053 1 1 45.871,-34.671 L32.690,-27.159 A42.500,42.500 -279.778 1 0 32.317,27.602 Z " id="21" class="nad-busnode"/>
+        </g>
+        <g transform="translate(217.04,85.58)" id="22" class="nad-vl300to500">
+            <circle r="17.50" id="25" class="nad-busnode"/>
+            <path d="M-27.934,-25.019 A37.500,37.500 85.241 0 1 22.615,-29.913 L11.063,-19.592 A22.500,22.500 -69.962 0 0 -14.616,-17.106 Z M32.479,-18.745 A37.500,37.500 116.002 0 1 2.609,37.409 L4.535,22.038 A22.500,22.500 -100.723 0 0 20.810,-8.557 Z M-12.165,35.472 A37.500,37.500 90.002 0 1 -35.472,-12.166 L-22.064,-4.406 A22.500,22.500 -74.723 0 0 -10.064,20.124 Z " id="26" class="nad-busnode"/>
+            <path d="M-45.395,-35.293 A57.500,57.500 33.213 0 1 -18.648,-54.392 L-15.619,-39.526 A42.500,42.500 -27.937 0 0 -32.317,-27.602 Z M-3.988,-57.362 A57.500,57.500 45.053 0 1 37.781,-43.345 L26.421,-33.289 A42.500,42.500 -39.778 0 0 -0.993,-42.488 Z M47.683,-32.134 A57.500,57.500 63.974 0 1 49.798,28.747 L37.746,19.532 A42.500,42.500 -58.698 0 0 36.299,-22.104 Z M40.699,40.619 A57.500,57.500 45.053 0 1 0.003,57.500 L1.958,42.455 A42.500,42.500 -39.778 0 0 28.668,31.375 Z M-14.827,55.555 A57.500,57.500 37.974 0 1 -45.871,34.671 L-32.690,27.159 A42.500,42.500 -32.698 0 0 -12.837,40.515 Z M-53.262,21.667 A57.500,57.500 45.053 0 1 -52.961,-22.390 L-39.866,-14.730 A42.500,42.500 -39.778 0 0 -40.063,14.186 Z " id="27" class="nad-busnode"/>
+        </g>
+        <g transform="translate(406.41,542.10)" id="28" class="nad-vl300to500">
+            <circle r="17.50" id="31" class="nad-busnode"/>
+            <path d="M-24.637,-28.271 A37.500,37.500 119.612 0 1 36.752,-7.450 L21.262,-7.362 A22.500,22.500 -104.333 0 0 -12.396,-18.777 Z M36.752,7.450 A37.500,37.500 194.552 1 1 -33.702,-16.445 L-21.353,-7.091 A22.500,22.500 -179.273 0 0 21.262,7.362 Z " id="32" class="nad-busnode"/>
+            <path d="M-40.699,-40.619 A57.500,57.500 45.053 0 1 -0.003,-57.500 L-1.958,-42.455 A42.500,42.500 -39.778 0 0 -28.668,-31.375 Z M14.827,-55.555 A57.500,57.500 67.583 0 1 57.012,-7.479 L41.840,-7.461 A42.500,42.500 -62.308 0 0 12.837,-40.515 Z M57.012,7.479 A57.500,57.500 202.523 1 1 -49.798,-28.747 L-37.746,-19.532 A42.500,42.500 -197.248 1 0 41.840,7.461 Z " id="33" class="nad-busnode"/>
+        </g>
+    </g>
+    <g class="nad-branch-edges">
+        <g id="9" class="nad-disconnected">
+            <polyline class="nad-disconnected nad-vl300to500 nad-edge-path" points="-99.78,-775.62 -289.37,-676.12"/>
+            <polyline class="nad-disconnected nad-vl300to500 nad-edge-path" points="-478.97,-576.61 -289.37,-676.12"/>
+        </g>
+        <g id="34">
+            <polyline class="nad-edge-path" points="354.86,-384.08 323.00,-355.94 262.08,-174.38"/>
+            <polyline class="nad-edge-path" points="209.59,48.83 201.16,7.18 262.08,-174.38"/>
+            <g></g>
+        </g>
+        <g id="35">
+            <polyline class="nad-edge-path" points="364.67,-354.39 357.52,-333.06 300.00,-161.66"/>
+            <polyline class="nad-edge-path" points="235.33,31.07 242.49,9.74 300.00,-161.66"/>
+            <g></g>
+        </g>
+        <g id="36">
+            <polyline class="nad-edge-path" points="386.44,-391.75 398.85,-330.49 337.92,-148.93"/>
+            <polyline class="nad-edge-path" points="230.15,74.00 277.00,32.63 337.92,-148.93"/>
+            <g></g>
+        </g>
+        <g id="45">
+            <polyline class="nad-edge-path" points="-260.78,101.08 -224.12,122.58 -38.32,123.85"/>
+            <polyline class="nad-edge-path" points="184.44,104.11 147.49,125.11 -38.32,123.85"/>
+            <g></g>
+        </g>
+        <g id="46">
+            <polyline class="nad-edge-path" points="-235.63,82.50 -213.13,82.65 -38.04,83.85"/>
+            <polyline class="nad-edge-path" points="159.54,85.19 137.04,85.04 -38.04,83.85"/>
+            <g></g>
+        </g>
+        <g id="47">
+            <polyline class="nad-edge-path" points="-277.91,73.46 -223.57,42.58 -37.77,43.85"/>
+            <polyline class="nad-edge-path" points="201.94,76.73 148.03,45.11 -37.77,43.85"/>
+            <g></g>
+        </g>
+        <g id="56">
+            <polyline class="nad-edge-path" points="411.29,504.92 416.81,462.78 348.67,298.52"/>
+            <polyline class="nad-edge-path" points="246.80,108.40 280.53,134.25 348.67,298.52"/>
+            <g></g>
+        </g>
+        <g id="57">
+            <polyline class="nad-edge-path" points="384.38,488.99 375.76,468.21 311.73,313.84"/>
+            <polyline class="nad-edge-path" points="239.07,138.70 247.69,159.48 311.73,313.84"/>
+            <g></g>
+        </g>
+        <g id="58">
+            <polyline class="nad-edge-path" points="392.52,531.45 342.92,493.43 274.78,329.17"/>
+            <polyline class="nad-edge-path" points="214.76,102.94 206.64,164.91 274.78,329.17"/>
+            <g></g>
+        </g>
+    </g>
+    <g class="nad-acdc-converter-edges">
+        <g id="38">
+            <polyline class="nad-edge-path" points="396.97,-443.69 503.43,-708.24"/>
+        </g>
+        <g id="39">
+            <polyline class="nad-edge-path" points="402.76,-462.89 489.39,-699.26"/>
+        </g>
+        <g id="40">
+            <polyline class="nad-edge-path" points="-24.53,-790.61 469.47,-745.87"/>
+        </g>
+        <g id="42">
+            <polyline class="nad-edge-path" points="378.72,-425.88 256.67,-914.00"/>
+        </g>
+        <g id="43">
+            <polyline class="nad-edge-path" points="367.86,-464.38 249.54,-898.93"/>
+        </g>
+        <g id="44">
+            <polyline class="nad-edge-path" points="-28.45,-811.84 207.92,-927.86"/>
+        </g>
+        <g id="49">
+            <polyline class="nad-edge-path" points="-327.09,66.22 -693.56,-105.23"/>
+        </g>
+        <g id="50">
+            <polyline class="nad-edge-path" points="-345.82,59.09 -709.27,-99.65"/>
+        </g>
+        <g id="51">
+            <polyline class="nad-edge-path" points="-532.24,-522.23 -718.15,-149.55"/>
+        </g>
+        <g id="53">
+            <polyline class="nad-edge-path" points="-295.52,64.77 -337.26,-238.12"/>
+        </g>
+        <g id="54">
+            <polyline class="nad-edge-path" points="-303.87,25.62 -353.00,-232.65"/>
+        </g>
+        <g id="55">
+            <polyline class="nad-edge-path" points="-494.98,-523.05 -361.54,-282.61"/>
+        </g>
+        <g id="60">
+            <polyline class="nad-edge-path" points="408.87,579.52 440.29,1058.16"/>
+        </g>
+        <g id="61">
+            <polyline class="nad-edge-path" points="411.00,599.42 448.83,1072.47"/>
+        </g>
+        <g id="62">
+            <polyline class="nad-edge-path" points="208.45,957.20 401.63,1090.93"/>
+        </g>
+        <g id="64">
+            <polyline class="nad-edge-path" points="419.00,554.26 626.10,754.40"/>
+        </g>
+        <g id="65">
+            <polyline class="nad-edge-path" points="448.78,580.97 642.26,758.48"/>
+        </g>
+        <g id="66">
+            <polyline class="nad-edge-path" points="213.98,923.28 621.94,804.92"/>
+        </g>
+    </g>
+    <g class="nad-acdc-converter-nodes">
+        <g id="37" transform="translate(482.94,-724.81) rotate(57.39)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+        <g id="41" transform="translate(230.51,-917.16) rotate(25.33)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+        <g id="48" transform="translate(-709.78,-126.00) rotate(70.44)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+        <g id="52" transform="translate(-353.33,-259.00) rotate(70.84)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+        <g id="59" transform="translate(423.09,1078.12) rotate(-30.82)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+        <g id="63" transform="translate(628.06,780.68) rotate(-75.83)">
+            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
+            <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
+                <path d="M10.86,39.14 L40,15"></path>
+                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
+                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+            </g>
+        </g>
+    </g>
+    <g class="nad-edge-infos"></g>
+    <g class="nad-text-edges">
+        <polyline id="2" points="-34.69,-798.66 35.64,-809.21"/>
+        <polyline id="5" points="-484.72,-562.47 -414.39,-573.02"/>
+        <polyline id="8" points="205.24,929.98 275.57,919.43"/>
+        <polyline id="12" points="442.30,-417.80 482.97,-423.90"/>
+        <polyline id="18" points="-233.79,73.21 -193.13,67.11"/>
+        <polyline id="24" points="276.37,76.68 317.04,70.58"/>
+        <polyline id="30" points="465.75,533.20 506.41,527.10"/>
+    </g>
+    <g class="nad-text-nodes">
+        <foreignObject id="1" y="-834.21" x="35.64" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>VL1</div>
+            </div>
+        </foreignObject>
+        <foreignObject id="4" y="-598.02" x="-414.39" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>VL2</div>
+            </div>
+        </foreignObject>
+        <foreignObject id="7" y="894.43" x="275.57" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>VL4</div>
+            </div>
+        </foreignObject>
+        <foreignObject id="11" y="-448.90" x="482.97" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+        </foreignObject>
+        <foreignObject id="17" y="42.11" x="-193.13" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+        </foreignObject>
+        <foreignObject id="23" y="45.58" x="317.04" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+        </foreignObject>
+        <foreignObject id="29" y="502.10" x="506.41" height="1" width="1">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+        </foreignObject>
+    </g>
+</svg>
