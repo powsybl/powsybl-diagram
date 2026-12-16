@@ -146,6 +146,18 @@ public class Graph {
         return nodes.values().stream().filter(AcDcConverterNode.class::isInstance).map(AcDcConverterNode.class::cast);
     }
 
+    /**
+     * Get the nodes connected to an AcDcConverterNode
+     * @param acDcConverterNode The AcDcConverterNode which neighbors are requested.
+     * @return The DcStationNode and the VoltageLevelNode connected to an AcDcConverterNode.
+     */
+    public Pair<DcStationNode,VoltageLevelNode> getAcDcConverterNodeNeighbors(AcDcConverterNode acDcConverterNode) {
+        List<Node> neighbors = org.jgrapht.Graphs.neighborListOf(voltageLevelGraph, acDcConverterNode);
+        DcStationNode dcStationNode = neighbors.stream().filter(DcStationNode.class::isInstance).map(DcStationNode.class::cast).toList().getFirst();
+        VoltageLevelNode voltageLevelNode = neighbors.stream().filter(node -> node instanceof VoltageLevelNode && !(node instanceof DcStationNode)).map(VoltageLevelNode.class::cast).toList().getFirst();
+        return Pair.of(dcStationNode, voltageLevelNode);
+    }
+
     public Stream<TextNode> getTextNodesStream() {
         return textEdges.values().stream().map(Pair::getSecond);
     }
@@ -282,10 +294,37 @@ public class Graph {
                 graphWithTextNodes.addEdge(nodePair.getFirst(), nodePair.getSecond(), edge);
                 graphWithTextNodes.setEdgeWeight(edge, 1);
             });
-            return graphWithTextNodes;
+            return replaceAcDcConverterNodeByEdges(graphWithTextNodes);
         } else {
-            return voltageLevelGraph;
+            return replaceAcDcConverterNodeByEdges(voltageLevelGraph);
         }
+    }
+
+    /**
+     * For the layout computation, AcDcConverterNode can be eliminated. Indeed, although they might have up to 4 edges in the busGraph, they have exactly two edges in the voltageLevelGraph: a
+     * VoltageLevel and a DcStation. We can replace them by a simple edge between the VoltageLevel and the DcStation directly.
+     * Then in AbstractLayout, they will be placed at the center of this new edge.
+     * @param graph A VoltageLevelGraph, possibly with additional TextNodes
+     * @return The same graph, but the AcDcConverterNodes have been replaced by an edge between the DcStationNode and the VoltageLevelNode.
+     */
+    private org.jgrapht.Graph<Node, Edge> replaceAcDcConverterNodeByEdges(org.jgrapht.Graph<Node, Edge> graph) {
+        List<AcDcConverterNode> acDcConverterNodes = getAcDcConverterNodesStream().toList();
+        if (acDcConverterNodes.isEmpty()) {
+            return graph;
+        }
+        org.jgrapht.Graph<Node, Edge> graphForLayoutAlgorithm = new WeightedPseudograph<>(Edge.class);
+        graph.vertexSet().forEach(graphForLayoutAlgorithm::addVertex);
+        graph.edgeSet().forEach(e -> graphForLayoutAlgorithm.addEdge(graph.getEdgeSource(e), graph.getEdgeTarget(e), e));
+
+        for (AcDcConverterNode acDcConverterNode : acDcConverterNodes) {
+            // Find the DcStationNode and the VoltageLevelNode
+            Pair<DcStationNode, VoltageLevelNode> neighbors = getAcDcConverterNodeNeighbors(acDcConverterNode);
+            // Remove the AcDcConverterNode and its edges
+            graphForLayoutAlgorithm.removeVertex(acDcConverterNode);
+            // Add an edge between the DcStationNode and the VoltageLevelNode
+            graphForLayoutAlgorithm.addEdge(neighbors.getFirst(), neighbors.getSecond(), new AcDcConverterEdge(acDcConverterNode.getSvgId(), acDcConverterNode.getEquipmentId()));
+        }
+        return graphForLayoutAlgorithm;
     }
 
     public double getWidth() {

@@ -45,6 +45,14 @@ public class AcDcConverterEdge extends AbstractEdge {
         this.svgEdgeInfo = edgeInfo != null ? new SvgEdgeInfo(idProvider.createSvgId(equipmentId), edgeInfo) : null;
     }
 
+    // Package-private constructor used to create fake edge between a DcStationNode and a VoltageLevelNode during the layout algorithm.
+    AcDcConverterEdge(String svgId, String equipmentId) {
+        super(svgId, equipmentId, equipmentId, BranchEdge.AC_DC_CONVERTER_EDGE);
+        this.side = Side.DC_ONE;
+        this.visible = true;
+        this.svgEdgeInfo = null;
+    }
+
     public void setPoints(Point point1, Point point2) {
         this.points = Arrays.asList(point1, point2);
     }

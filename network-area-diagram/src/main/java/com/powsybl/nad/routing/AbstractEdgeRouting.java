@@ -21,6 +21,8 @@ import java.util.stream.Collectors;
 import java.util.stream.DoubleStream;
 import java.util.stream.IntStream;
 
+import static com.powsybl.nad.utils.VectorUtils.unitVector;
+
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
  */
@@ -331,18 +333,6 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
         double axisX = towardsDc[0] - towardsAc[0];
         double axisY = towardsDc[1] - towardsAc[1];
         return axisX == 0 && axisY == 0 ? 0 : Math.atan2(axisY, axisX);
-    }
-
-    /**
-     * Create a unit vector which direction and sense is computed from two points.
-     *
-     * @param from Point to use as the vector beginning.
-     * @param to   Point to use as the vector end.
-     * @return The unit vector derived from the two points.
-     */
-    private static double[] unitVector(Point from, Point to) {
-        double distance = from.distance(to);
-        return distance == 0 ? new double[] {0, 0} : new double[] {(to.x() - from.x()) / distance, (to.y() - from.y()) / distance};
     }
 
     /**

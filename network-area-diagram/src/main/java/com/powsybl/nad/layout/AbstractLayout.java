@@ -13,6 +13,8 @@ import org.jgrapht.alg.util.Pair;
 import java.util.*;
 import java.util.stream.Stream;
 
+import static com.powsybl.nad.utils.VectorUtils.unitVector;
+
 /**
  *
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
@@ -31,6 +33,7 @@ public abstract class AbstractLayout implements Layout {
         checkMovableAndFixedNodesOverlap();
 
         nodesLayout(graph, layoutParameters);
+        setAcDcConverterNodesPosition(graph);
         busNodesLayout(graph);
         edgesLayout(graph, layoutParameters);
 
@@ -134,5 +137,58 @@ public abstract class AbstractLayout implements Layout {
             dims[3] = Math.max(dims[3], node.getY());
         });
         graph.setDimensions(dims[0], dims[1], dims[2], dims[3]);
+    }
+
+    /**
+     * Set the position of all AcDcConverterNodes, equidistant to the DcStationNode and VoltageLevelNode they are connected to.
+     * If several converters are connected to the same nodes, they are spaced evenly on the perpendicular bisector of the segment joining the DcStationNode and the VoltageLevelNode.
+     *
+     * @param graph The graph representation of the network.
+     */
+    private void setAcDcConverterNodesPosition(Graph graph) {
+        // Group AcDcConverterNodes by DcStationNode and VoltageLevelNode pair
+        Map<Pair<DcStationNode, VoltageLevelNode>, List<AcDcConverterNode>> acDcConverterNodesByConnections = new LinkedHashMap<>();
+        for (AcDcConverterNode converterNode : graph.getAcDcConverterNodesStream().toList()) {
+            acDcConverterNodesByConnections.computeIfAbsent(graph.getAcDcConverterNodeNeighbors(converterNode), k -> new ArrayList<>()).add(converterNode);
+        }
+
+        // Place each group to an equidistant position of its two neighbors
+        acDcConverterNodesByConnections.forEach((key, value) -> setAcDcConverterNodeGroupPosition(key.getFirst(), key.getSecond(), value));
+    }
+
+    /**
+     * Place a group of AcDcConverterNodes connected to the same DcStationNode and VoltageLevelNode.
+     * AcDcConverterNodes are spaced evenly on the perpendicular bisector of the segment joining the DcStationNode and the VoltageLevelNode.
+     *
+     * @param dcStationNode    The DcStationNode connected to the AcDcConverterNodes
+     * @param voltageLevelNode The VoltageLevelNode connected to the AcDcConverterNodes
+     * @param converterNodes   The list of AcDcConverterNodes connected to the same DcStationNode and VoltageLevelNode.
+     */
+    private void setAcDcConverterNodeGroupPosition(DcStationNode dcStationNode, VoltageLevelNode voltageLevelNode, List<AcDcConverterNode> converterNodes) {
+        Point dcStationPosition = dcStationNode.getPosition();
+        Point voltageLevelPosition = voltageLevelNode.getPosition();
+
+        double centerX = (dcStationPosition.x() + voltageLevelPosition.x()) / 2;
+        double centerY = (dcStationPosition.y() + voltageLevelPosition.y()) / 2;
+
+        int nConverters = converterNodes.size();
+        if (nConverters == 1) {
+            converterNodes.getFirst().setPosition(centerX, centerY);
+        } else {
+            // TODO set this as a layout parameter in a future PR
+            double parallelConverterOffset = 100;
+
+            // Space evenly the converters on the axis perpendicular to the line between the DcStation and the VoltageLevel
+            double[] dcStationToVoltageLevelUnitVector = unitVector(dcStationPosition, voltageLevelPosition);
+            double ux = -dcStationToVoltageLevelUnitVector[1];  // Taking opposite to get perpendicular direction
+            double uy = dcStationToVoltageLevelUnitVector[0];
+
+            for (int i = 0; i < nConverters; i++) {
+                double offset = (i - (nConverters - 1) / 2.0) * parallelConverterOffset;
+                double converterX = centerX + offset * ux;
+                double converterY = centerY + offset * uy;
+                converterNodes.get(i).setPosition(converterX, converterY);
+            }
+        }
     }
 }
