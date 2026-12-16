@@ -2,7 +2,8 @@
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
      width="50" height="50"
      style="fill:none; stroke:black; stroke-width: 3; stroke-linecap:round">
-  <path d="M10.86,39.14 L40,15" />
-  <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"/>
-  <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40" />
+    <rect x="0" y="0" width="50.00" height="50.00"/>
+    <path d="M0,50 L50,0"/>
+  <path d="M7.64,14.64 A 3.5 3.5 0 0 1 14.64,14.64 A 3.5 3.5 0 0 0 21.64,14.64"/>
+  <path d="M27.36,32.86 H43.36 M27.36,37.86 H30.36 M33.86,37.86 H36.86 M40.36,37.86 H43.36" />
 </svg>

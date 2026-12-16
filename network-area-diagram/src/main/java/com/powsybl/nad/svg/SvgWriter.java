@@ -606,7 +606,7 @@ public class SvgWriter {
             writeId(writer, converterNode);
             writer.writeAttribute(TRANSFORM_ATTRIBUTE, getAcDcConverterTransformString(converterNode));
             writeStyleClasses(writer, converterNode.getStyleClasses());
-            drawAcDcConverterBox(writer);
+            drawComponentOnBranchEdgeMiddle(writer, "AC_DC_CONVERTER");
             writer.writeEndElement();
         }
         writer.writeEndElement();
@@ -623,24 +623,6 @@ public class SvgWriter {
             transform += " scale(1,-1)";
         }
         return transform;
-    }
-
-    /**
-     * Draws the converter box in its local frame: a square centered on the origin, filled with the library component
-     * corresponding to the converter type (AC side towards negative x and DC side towards positive x).
-     *
-     * @param writer The XML writer.
-     */
-    private void drawAcDcConverterBox(XMLStreamWriter writer) throws XMLStreamException {
-        double h = AcDcConverterNode.BOX_SIZE / 2;
-
-        writer.writeEmptyElement(RECT_ELEMENT_NAME);
-        writer.writeAttribute(X_ATTRIBUTE, getFormattedValue(-h));
-        writer.writeAttribute(Y_ATTRIBUTE, getFormattedValue(-h));
-        writer.writeAttribute(WIDTH_ATTRIBUTE, getFormattedValue(2 * h));
-        writer.writeAttribute(HEIGHT_ATTRIBUTE, getFormattedValue(2 * h));
-
-        drawComponentOnBranchEdgeMiddle(writer, "AC_DC_CONVERTER");
     }
 
     private void drawEdgeInfos(Graph graph, XMLStreamWriter writer) throws XMLStreamException {

@@ -94,11 +94,11 @@
     </g>
     <g class="nad-acdc-converter-nodes">
         <g id="10" transform="translate(-67.41,-53.73) rotate(133.60) scale(1,-1)">
-            <rect x="-25.00" y="-25.00" width="50.00" height="50.00"/>
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
-                <path d="M10.86,39.14 L40,15"></path>
-                <path d="M9,22 A 3.5 3.5 0 0 1 16,22 A 3.5 3.5 0 0 0 23,22"></path>
-                <path d="M24,34 H40 M24,39 H27 M30.5,39 H33.5 M37,39 H40"></path>
+                <rect height="50.00" width="50.00" x="0" y="0"></rect>
+                <path d="M0,50 L50,0"></path>
+                <path d="M7.64,14.64 A 3.5 3.5 0 0 1 14.64,14.64 A 3.5 3.5 0 0 0 21.64,14.64"></path>
+                <path d="M27.36,32.86 H43.36 M27.36,37.86 H30.36 M33.86,37.86 H36.86 M40.36,37.86 H43.36"></path>
             </g>
         </g>
     </g>
