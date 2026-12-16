@@ -42,7 +42,7 @@ public class AcDcNetworkTest extends AbstractTest {
     /**
      * @return A network with a VoltageLevel containing one bus and a DC station containing two DC nodes.
      */
-    private Network createNetworkBase() {
+    private Network createConverterNetworkBase() {
         Network network = Network.create("AC-DC-converter", "test");
         DcStation dcStation = network.newDcStation()
             .setId("dcStation")
@@ -66,12 +66,40 @@ public class AcDcNetworkTest extends AbstractTest {
         return network;
     }
 
+    /**
+     * @return A network with two DC stations containing DC node each, connected via a DC line.
+     */
+    private Network createDcLineNetworkBase() {
+        Network network = Network.create("DC-line", "test");
+        DcStation dcStation1 = network.newDcStation()
+            .setId("dcStation1")
+            .add();
+        dcStation1.newDcNode()
+            .setId("dcNode1")
+            .setNominalV(500)
+            .add();
+        DcStation dcStation2 = network.newDcStation()
+            .setId("dcStation2")
+            .add();
+        dcStation2.newDcNode()
+            .setId("dcNode2")
+            .setNominalV(500)
+            .add();
+        network.newDcLine()
+            .setId("dcLine1")
+            .setDcNode1("dcNode1")
+            .setDcNode2("dcNode2")
+            .setR(0.1)
+            .add();
+        return network;
+    }
+
 
     @Test
     void testAcDcConverterSimpleConnection() {
         // The voltage level and the DC station are connected via a single converter with one AC terminal
         overrideTestReferences = true;
-        Network network = createNetworkBase();
+        Network network = createConverterNetworkBase();
         network.getVoltageLevel("vl1").newVoltageSourceConverter()
             .setId("vsc")
             .setBus1("b1")
@@ -89,7 +117,7 @@ public class AcDcNetworkTest extends AbstractTest {
     void testAcDcConverterWithTwoAcTerminalsConnection() {
         // The voltage level and the DC station are connected via a single converter with two AC terminals
         overrideTestReferences = true;
-        Network network = createNetworkBase();
+        Network network = createConverterNetworkBase();
         VoltageLevel vl = network.getVoltageLevel("vl1");
         vl.getBusBreakerView().newBus()
             .setId("b2")
@@ -112,7 +140,7 @@ public class AcDcNetworkTest extends AbstractTest {
     void testAcDcConverterBipoleConnection() {
         // The voltage level and the DC station are connected via two converters (bipole) with one AC terminal each
         overrideTestReferences = true;
-        Network network = createNetworkBase();
+        Network network = createConverterNetworkBase();
         network.getDcStation("dcStation").newDcNode()
             .setId("dcNode3")
             .setNominalV(500)
@@ -145,7 +173,7 @@ public class AcDcNetworkTest extends AbstractTest {
     void testAcDcConverterDoubleBipoleConnection() {
         // The voltage level and the DC station are connected via four converters (a bipole with doubled converters) with one AC terminal each
         overrideTestReferences = true;
-        Network network = createNetworkBase();
+        Network network = createConverterNetworkBase();
         network.getDcStation("dcStation").newDcNode()
             .setId("dcNode3")
             .setNominalV(500)
@@ -190,6 +218,33 @@ public class AcDcNetworkTest extends AbstractTest {
             .add();
 
         assertSvgEquals("/ac_dc_converter_double_bipole.svg", network);
+    }
+
+    @Test
+    void testDcLineSimple() {
+        // Two DC stations connected via a DC line
+        overrideTestReferences = true;
+        Network network = createDcLineNetworkBase();
+        assertSvgEquals("/dc_line.svg", network);
+    }
+
+    @Test
+    void testDcLineWithLoop() {
+        // Two DC stations connected via a DC line. On of them has two DC buses connected via a DC line too.
+        overrideTestReferences = true;
+        Network network = createDcLineNetworkBase();
+        network.getDcStation("dcStation1").newDcNode()
+            .setId("dcNode3")
+            .setNominalV(500)
+            .add();
+        network.newDcLine()
+            .setId("dcLine2")
+            .setDcNode1("dcNode1")
+            .setDcNode2("dcNode3")
+            .setR(0.1)
+            .add();
+
+        assertSvgEquals("/dc_line_loop.svg", network);
     }
 
 
