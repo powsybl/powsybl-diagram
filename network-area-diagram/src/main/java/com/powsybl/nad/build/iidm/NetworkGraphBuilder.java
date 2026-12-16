@@ -61,9 +61,11 @@ public class NetworkGraphBuilder implements GraphBuilder {
         voltageLevelsVisible.forEach(vl -> addGraphEdges(vl, graph));
 
         // DC part
-        List<DcStation> dcStationsVisible = getDcStations();
-        dcStationsVisible.forEach(dcStation -> addDcStationGraphNode(dcStation, graph, true));
-        dcStationsVisible.forEach(dcStation -> addGraphEdges(dcStation, graph));
+        if (voltageLevelFilter == VoltageLevelFilter.NO_FILTER) {  // TODO : extend VoltageLevelFilter to consider DC stations
+            List<DcStation> dcStationsVisible = getDcStations();
+            dcStationsVisible.forEach(dcStation -> addDcStationGraphNode(dcStation, graph, true));
+            dcStationsVisible.forEach(dcStation -> addGraphEdges(dcStation, graph));
+        }
 
         return graph;
     }
@@ -118,7 +120,9 @@ public class NetworkGraphBuilder implements GraphBuilder {
      * @return The newly created DcStationNode.
      */
     private DcStationNode addDcStationGraphNode(DcStation dcStation, Graph graph, boolean visible) {
-        DcStationNode dcStationNode = new DcStationNode(idProvider, dcStation.getId(), dcStation.getNameOrId(), dcStation.isFictitious(), visible);
+        // TODO in a future PR : handle legends via the label provider
+        List<String> dcStationLegendHeader = List.of(dcStation.getId());
+        DcStationNode dcStationNode = new DcStationNode(idProvider, dcStation.getId(), dcStation.getNameOrId(), dcStation.isFictitious(), visible, dcStationLegendHeader);
 
         dcStation.getDcNodeStream().map(DcNode::getDcBus).distinct()
             .map(bus -> new BusNode(idProvider, bus.getId(), Collections.emptyList(), ""))

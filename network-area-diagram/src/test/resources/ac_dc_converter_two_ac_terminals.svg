@@ -118,7 +118,9 @@
             </div>
         </foreignObject>
         <foreignObject id="6" y="220.20" x="-304.97" height="1" width="1">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-label-box"></div>
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-label-box">
+                <div>dcStation</div>
+            </div>
         </foreignObject>
     </g>
 </svg>

@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class DcStationNode extends VoltageLevelNode {
 
-    public DcStationNode(IdProvider idProvider, String equipmentId, String nameOrId, boolean fictitious, boolean visible) {
-        super(idProvider.createSvgId(equipmentId), equipmentId, nameOrId, fictitious, visible, idProvider.createSvgId(equipmentId), idProvider.createSvgId(equipmentId), List.of(), List.of());
+    public DcStationNode(IdProvider idProvider, String equipmentId, String nameOrId, boolean fictitious, boolean visible, List<String> legendHeader) {
+        super(idProvider.createSvgId(equipmentId), equipmentId, nameOrId, fictitious, visible, idProvider.createSvgId(equipmentId), idProvider.createSvgId(equipmentId), legendHeader, List.of());
     }
 }

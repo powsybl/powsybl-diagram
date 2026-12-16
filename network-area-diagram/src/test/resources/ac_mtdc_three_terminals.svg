@@ -282,16 +282,24 @@
             </div>
         </foreignObject>
         <foreignObject id="11" y="-448.90" x="482.97" height="1" width="1">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>dcStation1</div>
+            </div>
         </foreignObject>
         <foreignObject id="17" y="42.11" x="-193.13" height="1" width="1">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>dcStation2</div>
+            </div>
         </foreignObject>
         <foreignObject id="23" y="45.58" x="317.04" height="1" width="1">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>dcStation3</div>
+            </div>
         </foreignObject>
         <foreignObject id="29" y="502.10" x="506.41" height="1" width="1">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box"></div>
+            <div xmlns="http://www.w3.org/1999/xhtml" class="nad-vl300to500 nad-label-box">
+                <div>dcStation4</div>
+            </div>
         </foreignObject>
     </g>
 </svg>
