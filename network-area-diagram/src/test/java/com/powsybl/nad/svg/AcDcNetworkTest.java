@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 /**
  * @author Baptiste Perreyon {@literal <baptiste.perreyon at supergrid-institute.com>}
  */
-public class AcDcNetworkTest extends AbstractTest {
+class AcDcNetworkTest extends AbstractTest {
 
     @BeforeEach
     void setup() {
@@ -98,7 +98,6 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testAcDcConverterSimpleConnection() {
         // The voltage level and the DC station are connected via a single converter with one AC terminal
-        overrideTestReferences = true;
         Network network = createConverterNetworkBase();
         network.getVoltageLevel("vl1").newVoltageSourceConverter()
             .setId("vsc")
@@ -116,7 +115,6 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testAcDcConverterWithTwoAcTerminalsConnection() {
         // The voltage level and the DC station are connected via a single converter with two AC terminals
-        overrideTestReferences = true;
         Network network = createConverterNetworkBase();
         VoltageLevel vl = network.getVoltageLevel("vl1");
         vl.getBusBreakerView().newBus()
@@ -139,7 +137,6 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testAcDcConverterBipoleConnection() {
         // The voltage level and the DC station are connected via two converters (bipole) with one AC terminal each
-        overrideTestReferences = true;
         Network network = createConverterNetworkBase();
         network.getDcStation("dcStation").newDcNode()
             .setId("dcNode3")
@@ -172,7 +169,6 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testAcDcConverterDoubleBipoleConnection() {
         // The voltage level and the DC station are connected via four converters (a bipole with doubled converters) with one AC terminal each
-        overrideTestReferences = true;
         Network network = createConverterNetworkBase();
         network.getDcStation("dcStation").newDcNode()
             .setId("dcNode3")
@@ -223,15 +219,13 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testDcLineSimple() {
         // Two DC stations connected via a DC line
-        overrideTestReferences = true;
         Network network = createDcLineNetworkBase();
         assertSvgEquals("/dc_line.svg", network);
     }
 
     @Test
     void testDcLineWithLoop() {
-        // Two DC stations connected via a DC line. On of them has two DC buses connected via a DC line too.
-        overrideTestReferences = true;
+        // Two DC stations connected via a DC line. One of them has two DC buses connected via a DC line too.
         Network network = createDcLineNetworkBase();
         network.getDcStation("dcStation1").newDcNode()
             .setId("dcNode3")
@@ -251,7 +245,6 @@ public class AcDcNetworkTest extends AbstractTest {
     @Test
     void testHybridAcMtdcNetwork() {
         // A MTDC network with several AC components
-        overrideTestReferences = true;
         Network network = DcDetailedNetworkFactory.createThreeTerminalsMixedConverterNetwork();
         assertSvgEquals("/ac_mtdc_three_terminals.svg", network);
     }

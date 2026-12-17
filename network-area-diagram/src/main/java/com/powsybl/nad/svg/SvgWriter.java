@@ -50,7 +50,6 @@ public class SvgWriter {
     private static final String POLYLINE_ELEMENT_NAME = "polyline";
     private static final String PATH_ELEMENT_NAME = "path";
     private static final String CIRCLE_ELEMENT_NAME = "circle";
-    private static final String RECT_ELEMENT_NAME = "rect";
     private static final String TEXT_ELEMENT_NAME = "text";
     private static final String FOREIGN_OBJECT_ELEMENT_NAME = "foreignObject";
     private static final String DIV_ELEMENT_NAME = "div";

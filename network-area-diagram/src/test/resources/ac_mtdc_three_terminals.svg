@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="800.00" height="451.07" viewBox="-754.78 -463.27 1885.69 1063.23" xmlns="http://www.w3.org/2000/svg">
-    <style><![CDATA[.nad-branch-edges .nad-edge-path, .nad-3wt-edges .nad-edge-path, .nad-acdc-converter-edges .nad-edge-path {stroke: var(--nad-vl-color, lightgrey); stroke-width: 5; fill: none}
+    <style><![CDATA[.nad-branch-edges .nad-edge-path, .nad-3wt-edges .nad-edge-path, .nad-ac-dc-converter-edges .nad-edge-path {stroke: var(--nad-vl-color, lightgrey); stroke-width: 5; fill: none}
 .nad-branch-edges .nad-winding, .nad-3wt-nodes .nad-winding {stroke: var(--nad-vl-color, lightgrey); stroke-width: 5; fill: none}
-.nad-acdc-converter-nodes rect {stroke: black; stroke-width: 3; fill: white}
-.nad-acdc-converter-nodes path {stroke: black; stroke-width: 3; fill: none}
+.nad-ac-dc-converter-nodes rect {stroke: black; stroke-width: 3; fill: white}
+.nad-ac-dc-converter-nodes path {stroke: black; stroke-width: 3; fill: none}
 .nad-text-edges {stroke: black; stroke-width: 3; stroke-dasharray: 6,7; fill: none}
 .nad-disconnected.nad-edge-path {stroke-dasharray: 10,10}
 .nad-injections .nad-disconnected .nad-edge-path, .nad-injections .nad-disconnected circle {stroke: lightgrey}
@@ -149,7 +149,7 @@
             <g></g>
         </g>
     </g>
-    <g class="nad-acdc-converter-edges">
+    <g class="nad-ac-dc-converter-edges">
         <g id="38">
             <polyline class="nad-edge-path" points="-99.76,-199.76 -236.36,-170.91"/>
         </g>
@@ -205,7 +205,7 @@
             <polyline class="nad-edge-path" points="812.10,-84.71 750.11,31.60"/>
         </g>
     </g>
-    <g class="nad-acdc-converter-nodes">
+    <g class="nad-ac-dc-converter-nodes">
         <g id="37" transform="translate(-261.59,-163.31) rotate(1.68)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
