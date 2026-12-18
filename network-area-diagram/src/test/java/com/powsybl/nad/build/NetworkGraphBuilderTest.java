@@ -126,7 +126,7 @@ class NetworkGraphBuilderTest extends AbstractTest {
             .setTopologyKind(TopologyKind.BUS_BREAKER)
             .add();
 
-        NetworkGraphBuilder graphBuilder = new NetworkGraphBuilder(network,VoltageLevelFilter.createVoltageLevelDepthFilter(network,"VL1",5),  getLayoutParameters());
+        NetworkGraphBuilder graphBuilder = new NetworkGraphBuilder(network, VoltageLevelFilter.createVoltageLevelDepthFilter(network, "VL1", 5), getLayoutParameters());
         Graph g = graphBuilder.buildGraph();
 
         assertTrue(g.getVoltageLevelNode("VL1").isPresent());

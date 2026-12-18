@@ -382,7 +382,8 @@ public class NetworkGraphBuilder implements GraphBuilder {
      * @param edgeType                 The edge type. See {@code BranchEdge}.
      * @param terminalsInReversedOrder If true, the edge goes from B to A, else from A to B.
      */
-    private void addBranchEdge(Graph graph, VoltageLevelNode vlNodeA, VoltageLevelNode vlNodeB, BusNode busNodeA, BusNode busNodeB, Identifiable<?> identifiable, String edgeType, boolean terminalsInReversedOrder) {
+    private void addBranchEdge(Graph graph, VoltageLevelNode vlNodeA, VoltageLevelNode vlNodeB, BusNode busNodeA, BusNode busNodeB, Identifiable<?> identifiable, String edgeType,
+                               boolean terminalsInReversedOrder) {
         String branchId = identifiable.getId();
         EdgeInfo edgeInfo1 = labelProvider.getBranchEdgeInfo(branchId, BranchEdge.Side.ONE, edgeType).orElse(null);
         EdgeInfo edgeInfo2 = labelProvider.getBranchEdgeInfo(branchId, BranchEdge.Side.TWO, edgeType).orElse(null);

@@ -8,13 +8,10 @@
 package com.powsybl.nad.model;
 
 import com.powsybl.nad.build.iidm.IdProvider;
-import com.powsybl.nad.svg.EdgeInfo;
-import com.powsybl.nad.svg.SvgEdgeInfo;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * An edge between an AC-DC converter and a VoltageLevel or a DcStation
