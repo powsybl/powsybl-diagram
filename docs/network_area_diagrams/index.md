@@ -16,7 +16,7 @@ symbols/symbols.md
 
 
 The powsybl-network-area-diagram artifact provides features to generate concise and customized diagrams of the network:
-- Display of the graph whose nodes are the network voltage levels, and whose edges are the lines and transformers between those voltage levels;
+- Display of the graph whose nodes are the network voltage levels (for AC parts of the network) and DC stations (for DC parts of the network), and whose edges are the lines and transformers between those voltage levels, the DC lines between those DC stations and the AC-DC converters between voltage levels and DC stations;
 - Generation of diagrams of the whole network or of part of the network, given a voltage level and a depth, or a list of voltage levels and a (unique) depth;
 - Graph layout default implementation using a basic force layout algorithm, inspired by [springy](https://github.com/dhotson/springy)
 - Diagram customization:
@@ -29,6 +29,17 @@ The powsybl-network-area-diagram artifact provides features to generate concise 
 ![nad-example](/_static/img/nad/nad-example.png)
 
 The powsybl-network-area-diagram artifact belongs to the [powsybl-diagram repository](https://github.com/powsybl/powsybl-diagram). Before the 3.0.0 version, it was stored in an [independent repository](https://github.com/powsybl/powsybl-network-area-diagram) (now archived).
+
+```{note}
+Representation of AC-DC networks is a **beta feature** under development. At the moment, the following limitations remain:
+- It is not possible to represent only a part of the network: VoltageLevelFilter has to be set to `VoltageLevelFilter.NO_FILTER`.
+- All DC nodes of a network must be inside a DC station. An error is thrown otherwise.
+- Both DC terminals of an AC-DC converter must be in the same DC station. An error is thrown otherwise.
+- Labels only include the DC station id. Load flow results are not represented.
+- Labels and styling options are not applicable to DC parts of the network.
+
+These limitations could be addressed as the feature is developed.
+```
 
 ## Examples
 
