@@ -117,7 +117,7 @@
         </g>
     </g>
     <g class="nad-ac-dc-converter-nodes">
-        <g id="10" transform="translate(-176.04,-157.17) rotate(133.60) scale(1,-1)">
+        <g id="10" transform="translate(-176.04,-157.17) rotate(133.60) scale(1.00,-1.00)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
                 <path d="M0,50 L50,0"></path>
@@ -125,7 +125,7 @@
                 <path d="M27.36,32.86 H43.36 M27.36,37.86 H30.36 M33.86,37.86 H36.86 M40.36,37.86 H43.36"></path>
             </g>
         </g>
-        <g id="14" transform="translate(-103.62,-88.21) rotate(133.60) scale(1,-1)">
+        <g id="14" transform="translate(-103.62,-88.21) rotate(133.60) scale(1.00,-1.00)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
                 <path d="M0,50 L50,0"></path>
@@ -133,7 +133,7 @@
                 <path d="M27.36,32.86 H43.36 M27.36,37.86 H30.36 M33.86,37.86 H36.86 M40.36,37.86 H43.36"></path>
             </g>
         </g>
-        <g id="18" transform="translate(-31.21,-19.25) rotate(133.60) scale(1,-1)">
+        <g id="18" transform="translate(-31.21,-19.25) rotate(133.60) scale(1.00,-1.00)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
                 <path d="M0,50 L50,0"></path>
@@ -141,7 +141,7 @@
                 <path d="M27.36,32.86 H43.36 M27.36,37.86 H30.36 M33.86,37.86 H36.86 M40.36,37.86 H43.36"></path>
             </g>
         </g>
-        <g id="22" transform="translate(41.21,49.72) rotate(133.60) scale(1,-1)">
+        <g id="22" transform="translate(41.21,49.72) rotate(133.60) scale(1.00,-1.00)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
                 <path d="M0,50 L50,0"></path>

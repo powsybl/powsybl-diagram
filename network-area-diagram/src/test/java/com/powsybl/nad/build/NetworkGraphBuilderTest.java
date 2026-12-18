@@ -8,11 +8,7 @@
 package com.powsybl.nad.build;
 
 import com.powsybl.commons.PowsyblException;
-import com.powsybl.iidm.network.AcDcConverter;
-import com.powsybl.iidm.network.DcStation;
-import com.powsybl.iidm.network.Network;
-import com.powsybl.iidm.network.TopologyKind;
-import com.powsybl.iidm.network.VoltageLevel;
+import com.powsybl.iidm.network.*;
 import com.powsybl.nad.AbstractTest;
 import com.powsybl.nad.build.iidm.NetworkGraphBuilder;
 import com.powsybl.nad.build.iidm.VoltageLevelFilter;
@@ -20,9 +16,6 @@ import com.powsybl.nad.layout.LayoutParameters;
 import com.powsybl.nad.model.Graph;
 import com.powsybl.nad.svg.LabelProvider;
 import com.powsybl.nad.svg.StyleProvider;
-import com.powsybl.nad.svg.SvgParameters;
-import com.powsybl.nad.svg.iidm.DefaultLabelProvider;
-import com.powsybl.nad.svg.iidm.NominalVoltageStyleProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -36,19 +29,16 @@ class NetworkGraphBuilderTest extends AbstractTest {
     @BeforeEach
     void setup() {
         setLayoutParameters(new LayoutParameters());
-        setSvgParameters(new SvgParameters()
-            .setSvgWidthAndHeightAdded(true)
-            .setFixedWidth(800));
     }
 
     @Override
     protected StyleProvider getStyleProvider(Network network) {
-        return new NominalVoltageStyleProvider(network);
+        return null;
     }
 
     @Override
     protected LabelProvider getLabelProvider(Network network) {
-        return new DefaultLabelProvider(network, getSvgParameters());
+        return null;
     }
 
     @Test

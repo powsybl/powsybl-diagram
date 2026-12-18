@@ -42,6 +42,7 @@ import java.util.stream.Stream;
 public class SvgWriter {
 
     private static final String INDENT = "    ";
+    private static final String AC_DC_CONVERTER_COMPONENT = "AC_DC_CONVERTER";
     private static final String SVG_NAMESPACE_URI = "http://www.w3.org/2000/svg";
     private static final String XHTML_NAMESPACE_URI = "http://www.w3.org/1999/xhtml";
     private static final String SVG_ROOT_ELEMENT_NAME = "svg";
@@ -230,15 +231,24 @@ public class SvgWriter {
 
     private void drawComponentOnBranchEdgeMiddle(XMLStreamWriter writer, String componentType) throws XMLStreamException {
         writer.writeStartElement(GROUP_ELEMENT_NAME);
-        ComponentSize componentSize = componentLibrary.getComponentsSize().getOrDefault(componentType, null);
-
-        if (componentSize == null) {
-            throw new PowsyblException("Cannot find size for component of type " + componentType);
-        }
+        ComponentSize componentSize = getComponentSize(componentType);
         Point trans = new Point(-componentSize.width() / 2, -componentSize.height() / 2);
         writer.writeAttribute(TRANSFORM_ATTRIBUTE, getTranslateString(trans));
 
         writeSvgComponent(writer, componentType, "Cannot insert SVG component of type " + componentType + " on branch edge middle");
+    }
+
+    /**
+     * Helper method to get the size of a component resource.
+     * @param componentType The name of the component.
+     * @return The size (width and height) of a component.
+     */
+    private ComponentSize getComponentSize(String componentType) {
+        ComponentSize componentSize = componentLibrary.getComponentsSize().get(componentType);
+        if (componentSize == null) {
+            throw new PowsyblException("Cannot find size for component of type " + componentType);
+        }
+        return componentSize;
     }
 
     private void writeSvgComponent(XMLStreamWriter writer, String componentType, String errorMessage) throws XMLStreamException {
@@ -604,7 +614,7 @@ public class SvgWriter {
             writeId(writer, converterNode);
             writer.writeAttribute(TRANSFORM_ATTRIBUTE, getAcDcConverterTransformString(converterNode));
             writeStyleClasses(writer, converterNode.getStyleClasses());
-            drawComponentOnBranchEdgeMiddle(writer, "AC_DC_CONVERTER");
+            drawComponentOnBranchEdgeMiddle(writer, AC_DC_CONVERTER_COMPONENT);
             writer.writeEndElement();
         }
         writer.writeEndElement();
@@ -616,9 +626,12 @@ public class SvgWriter {
      */
     private String getAcDcConverterTransformString(AcDcConverterNode converterNode) {
         String transform = getTranslateString(converterNode.getPosition()) + " " + getRotateString(converterNode.getAngle());
-        if (converterNode.isMirrored()) {
-            // Mirroring the box when it points leftwards keeps the AC symbol above the diagonal
-            transform += " scale(1,-1)";
+        // The library component is scaled to the box used to anchor the converter edges.
+        double scale = AcDcConverterNode.BOX_SIZE / getComponentSize(AC_DC_CONVERTER_COMPONENT).width();
+        // Mirroring the box when it points leftwards keeps the AC symbol above the diagonal
+        double scaleY = converterNode.isMirrored() ? -scale : scale;
+        if (Double.compare(scale, 1) != 0 || Double.compare(scaleY, 1) != 0) {
+            transform += " scale(" + getFormattedValue(scale) + "," + getFormattedValue(scaleY) + ")";
         }
         return transform;
     }

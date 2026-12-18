@@ -89,7 +89,7 @@
         </g>
     </g>
     <g class="nad-ac-dc-converter-nodes">
-        <g id="9" transform="translate(-67.41,-53.73) rotate(133.60) scale(1,-1)">
+        <g id="9" transform="translate(-67.41,-53.73) rotate(133.60) scale(1.00,-1.00)">
             <g transform="translate(-25.00,-25.00)" class="nad-ac-dc-converter">
                 <rect height="50.00" width="50.00" x="0" y="0"></rect>
                 <path d="M0,50 L50,0"></path>
