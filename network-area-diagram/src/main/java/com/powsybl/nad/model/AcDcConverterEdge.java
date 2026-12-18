@@ -36,6 +36,7 @@ public class AcDcConverterEdge extends AbstractEdge {
     private List<Point> points = Collections.emptyList();
     private final boolean visible;
 
+    // TODO in a future PR : apply the style provider to AcDcConverterEdges
     private final EdgeStyleInfo edgeStyleInfo = new EdgeStyleInfo(Collections.emptyList(), null);
 
     public AcDcConverterEdge(IdProvider idProvider, String equipmentId, String converterName, Side side, boolean visible) {

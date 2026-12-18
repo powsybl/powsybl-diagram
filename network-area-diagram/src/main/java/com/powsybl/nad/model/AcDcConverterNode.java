@@ -9,9 +9,6 @@ package com.powsybl.nad.model;
 
 import com.powsybl.nad.build.iidm.IdProvider;
 
-import java.util.Collections;
-import java.util.List;
-
 /**
  * A node to represent an AC-DC converter
  * @author Baptiste Perreyon {@literal <baptiste.perreyon at supergrid-institute.com>}
@@ -21,22 +18,11 @@ public class AcDcConverterNode extends AbstractNode {
     /** Side length of the square box representing the converter */
     public static final double BOX_SIZE = 50;
 
-    private List<String> styleClasses = Collections.emptyList();
-
     /** Angle (radians) of the axis going from the AC side to the DC side of the converter */
     private double angle;
 
     public AcDcConverterNode(IdProvider idProvider, String equipmentId, String nameOrId) {
         super(idProvider.createSvgId(equipmentId), equipmentId, nameOrId, false);
-    }
-
-    @Override
-    public List<String> getStyleClasses() {
-        return styleClasses;
-    }
-
-    public void setStyleClasses(List<String> styleClasses) {
-        this.styleClasses = styleClasses;
     }
 
     public double getAngle() {
