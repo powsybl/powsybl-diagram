@@ -22,6 +22,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
@@ -84,7 +85,8 @@ public class NetworkGraphBuilder implements GraphBuilder {
     }
 
     /**
-     * Check that all DC nodes in the network have a DC station and return them.
+     * Check that all DC nodes in the network have a DC station, that both DC terminals of each AC-DC converter
+     * are in the same DC station, and return the DC stations.
      *
      * @return A list of DcStation in the network.
      */
@@ -96,6 +98,15 @@ public class NetworkGraphBuilder implements GraphBuilder {
             .toList();
         if (!dcNodesWithoutStations.isEmpty()) {
             throw new PowsyblException("The following DC nodes do not have a DC station: " + dcNodesWithoutStations);
+        }
+        // Allowed by IIDM, but physically meaningless: a converter located in two  DC stations is rejected
+        List<String> convertersInTwoDcStations = Stream.<AcDcConverter<?>>concat(network.getVoltageSourceConverterStream(), network.getLineCommutatedConverterStream())
+            .filter(converter -> converter.getDcTerminal1().getDcNode().getNullableDcStation() != converter.getDcTerminal2().getDcNode().getNullableDcStation())
+            .map(AcDcConverter::getId)
+            .sorted()
+            .toList();
+        if (!convertersInTwoDcStations.isEmpty()) {
+            throw new PowsyblException("The following AC-DC converters are connected to two different DC stations: " + convertersInTwoDcStations);
         }
         return network.getDcStationStream()
             .filter(dcStation -> !dcStation.getDcNodeStream().toList().isEmpty())
@@ -233,7 +244,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
      */
     private void addGraphEdges(DcStation dcStation, Graph graph) {
         dcStation.getDcNodeStream().flatMap(DcNode::getDcLineStream).sorted(Comparator.comparing(DcLine::getId)).forEach(l -> visitDcLine(dcStation, l, graph));
-        // Only converters which both DC nodes are in the DC station are considered
+        // Converters which both DC nodes are in the DC station. Converters spanning two DC stations are rejected in getDcStations()
         dcStation.getVoltageSourceConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
         dcStation.getLineCommutatedConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
     }

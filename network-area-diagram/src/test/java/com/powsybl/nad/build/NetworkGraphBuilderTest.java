@@ -8,9 +8,11 @@
 package com.powsybl.nad.build;
 
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.iidm.network.AcDcConverter;
 import com.powsybl.iidm.network.DcStation;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.TopologyKind;
+import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.nad.AbstractTest;
 import com.powsybl.nad.build.iidm.NetworkGraphBuilder;
 import com.powsybl.nad.build.iidm.VoltageLevelFilter;
@@ -61,6 +63,47 @@ class NetworkGraphBuilderTest extends AbstractTest {
 
         PowsyblException e = assertThrows(PowsyblException.class, graphBuilder::buildGraph);
         assertEquals("The following DC nodes do not have a DC station: [dcNode1]", e.getMessage());
+    }
+
+    @Test
+    void testExceptionIsRaisedIfAConverterIsConnectedToTwoDcStations() {
+        // An AC-DC converter whose DC terminals are in two different DC stations raises an exception
+        Network network = Network.create("converter-two-dc-stations", "test");
+        network.newDcStation()
+            .setId("dcStation1")
+            .add()
+            .newDcNode()
+            .setId("dcNode1")
+            .setNominalV(500)
+            .add();
+        network.newDcStation()
+            .setId("dcStation2")
+            .add()
+            .newDcNode()
+            .setId("dcNode2")
+            .setNominalV(500)
+            .add();
+        VoltageLevel vl = network.newVoltageLevel()
+            .setId("vl1")
+            .setNominalV(300)
+            .setTopologyKind(TopologyKind.BUS_BREAKER)
+            .add();
+        vl.getBusBreakerView().newBus()
+            .setId("b1")
+            .add();
+        vl.newVoltageSourceConverter()
+            .setId("vsc")
+            .setBus1("b1")
+            .setDcNode1("dcNode1")
+            .setDcNode2("dcNode2")
+            .setControlMode(AcDcConverter.ControlMode.P_PCC)
+            .setTargetP(0)
+            .setLocalTargetQ(0)
+            .add();
+        NetworkGraphBuilder graphBuilder = new NetworkGraphBuilder(network, getLayoutParameters());
+
+        PowsyblException e = assertThrows(PowsyblException.class, graphBuilder::buildGraph);
+        assertEquals("The following AC-DC converters are connected to two different DC stations: [vsc]", e.getMessage());
     }
 
     @Test

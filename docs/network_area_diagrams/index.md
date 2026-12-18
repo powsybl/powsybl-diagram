@@ -34,6 +34,7 @@ The powsybl-network-area-diagram artifact belongs to the [powsybl-diagram reposi
 Representation of AC-DC networks is a **beta feature** under development. At the moment, the following limitations remain:
 - It is not possible to represent only a part of the network: VoltageLevelFilter has to be set to `VoltageLevelFilter.NO_FILTER`.
 - All DC nodes of a network must be inside a DC station. An error is thrown otherwise.
+- Both DC terminals of an AC-DC converter must be in the same DC station. An error is thrown otherwise.
 - Labels only include the DC station id. Load flow results are not represented.
 - Labels and styling options are not applicable to DC parts of the network.
 
