@@ -73,7 +73,7 @@
             **/generated/**/*
         </sonar.exclusions>
 
-        <powsybl-core.version>7.6.0-dcStation-SNAPSHOT</powsybl-core.version>
+        <powsybl-core.version>7.5.0</powsybl-core.version>
 
     </properties>
 

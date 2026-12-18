@@ -41,7 +41,7 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
     private static final String METADATA_VERSION = "1.0";
 
     public enum NodeType {
-        THREEWT, BOUNDARY, DC_STATION
+        THREEWT, BOUNDARY, DC_STATION, AC_DC_CONVERTER
     }
 
     private final LayoutParameters layoutParameters;
@@ -171,6 +171,7 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
                 edge.getStyleClasses()
         )));
         graph.getThreeWtEdgesStream().forEach(edge -> addThreeWtEdgeMetadata(edge, graph));
+        graph.getAcDcConverterEdgesStream().forEach(edge -> addAcDcConverterEdgeMetadata(edge, graph));
         graph.getVoltageLevelTextPairs().forEach(textPair -> textNodesMetadata.add(new TextNodeMetadata(
                 getPrefixedId(textPair.getSecond().getSvgId()),
                 textPair.getFirst().getEquipmentId(),
@@ -206,6 +207,36 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
         ));
     }
 
+    /**
+     * Add metadata about an AcDcConverterEdge.
+     *
+     * @param edge  An AcDcConverterEdge.
+     * @param graph The graph representation of the network.
+     */
+    private void addAcDcConverterEdgeMetadata(AcDcConverterEdge edge, Graph graph) {
+        String converterNodeSvgId = graph.getAcDcConverterNode(edge).getSvgId();
+        edgesMetadata.add(new EdgeMetadata(
+            getPrefixedId(edge.getSvgId()),
+            edge.getEquipmentId(),
+            getPrefixedId(graph.getVoltageLevelNode(edge).getSvgId()),
+            getPrefixedId(converterNodeSvgId),
+            getPrefixedId(graph.getBusGraphNode(edge).getSvgId()),
+            getPrefixedId(converterNodeSvgId),
+            edge.getType(),
+            edge.getSide().name(),
+            !edge.isVisible(),
+            false,
+            null,
+            null,
+            null,
+            edge.getEdgeStyleInfo().styleClasses(),
+            null,
+            edge.getEdgeStyleInfo().style(),
+            null,
+            null
+        ));
+    }
+
     private String findNodeType(Node node) {
         if (node instanceof BoundaryNode) {
             return NodeType.BOUNDARY.name();
@@ -213,6 +244,8 @@ public class DiagramMetadata extends AbstractMetadata<DiagramMetadata> {
             return NodeType.THREEWT.name();
         } else if (node instanceof DcStationNode) {
             return NodeType.DC_STATION.name();
+        } else if (node instanceof AcDcConverterNode) {
+            return NodeType.AC_DC_CONVERTER.name();
         }
         return null;
     }

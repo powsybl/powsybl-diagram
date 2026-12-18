@@ -395,6 +395,14 @@ public class Graph {
         return (ThreeWtNode) voltageLevelGraph.getEdgeTarget(edge);
     }
 
+    /**
+     * @param edge An AcDcConverterEdge.
+     * @return The AcDcConverterNode connected to this edge.
+     */
+    public AcDcConverterNode getAcDcConverterNode(AcDcConverterEdge edge) {
+        return (AcDcConverterNode) voltageLevelGraph.getEdgeTarget(edge);
+    }
+
     public BusNode getBusGraphNode(BranchEdge edge, BranchEdge.Side side) {
         return (BusNode) (side == BranchEdge.Side.ONE ? getBusGraphNode1(edge) : getBusGraphNode2(edge));
     }

@@ -1,0 +1,564 @@
+{
+  "metadataVersion" : "1.0",
+  "layoutParameters" : {
+    "textNodesForceLayout" : false,
+    "textNodeFixedShift" : {
+      "x" : 100.0,
+      "y" : -40.0
+    },
+    "maxSteps" : 1000,
+    "timeoutSeconds" : 15.0,
+    "textNodeEdgeConnectionYShift" : 25.0,
+    "injectionsAdded" : false,
+    "scaleFactor" : 1.0,
+    "edgesToInvisibleNodesDisplayed" : true
+  },
+  "svgParameters" : {
+    "diagramPadding" : {
+      "left" : 200.0,
+      "top" : 200.0,
+      "right" : 200.0,
+      "bottom" : 200.0
+    },
+    "insertNameDesc" : true,
+    "svgWidthAndHeightAdded" : true,
+    "cssLocation" : "INSERTED_IN_SVG",
+    "sizeConstraint" : "FIXED_WIDTH",
+    "fixedWidth" : 800,
+    "fixedHeight" : -1,
+    "fixedScale" : 0.2,
+    "arrowShift" : 30.0,
+    "arrowLabelShift" : 19.0,
+    "converterStationWidth" : 70.0,
+    "voltageLevelCircleRadius" : 30.0,
+    "fictitiousVoltageLevelCircleRadius" : 15.0,
+    "transformerCircleRadius" : 20.0,
+    "nodeHollowWidth" : 15.0,
+    "edgesForkLength" : 80.0,
+    "edgesForkAperture" : 60.0,
+    "edgeStartShift" : 0.0,
+    "unknownBusNodeExtraRadius" : 10.0,
+    "loopDistance" : 120.0,
+    "loopEdgesAperture" : 60.0,
+    "loopControlDistance" : 40.0,
+    "edgeInfoAlongEdge" : true,
+    "interAnnulusSpace" : 5.0,
+    "svgPrefix" : "",
+    "arrowPathIn" : "M-10 -10 H10 L0 10z",
+    "arrowPathOut" : "M-10 10 H10 L0 -10z",
+    "languageTag" : "en",
+    "voltageValuePrecision" : 1,
+    "powerValuePrecision" : 0,
+    "angleValuePrecision" : 1,
+    "currentValuePrecision" : 0,
+    "percentageValuePrecision" : 0,
+    "pstArrowHeadSize" : 8.0,
+    "undefinedValueSymbol" : "",
+    "highlightGraph" : false,
+    "injectionAperture" : 10.0,
+    "injectionEdgeLength" : 145.0,
+    "injectionCircleRadius" : 25.0,
+    "voltageLevelLegendsIncluded" : true,
+    "edgeInfosIncluded" : true,
+    "doubleArrowShiftFactorArrows" : 1.5,
+    "doubleArrowShiftFactorText" : 1.8
+  },
+  "busNodes" : [ {
+    "svgId" : "13",
+    "equipmentId" : "dn1_pos_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 0,
+    "vlNode" : "10",
+    "classes" : [ "nad-bus-0" ]
+  }, {
+    "svgId" : "14",
+    "equipmentId" : "dn1_neg_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 1,
+    "vlNode" : "10",
+    "classes" : [ "nad-bus-1" ]
+  }, {
+    "svgId" : "15",
+    "equipmentId" : "dn1_neutral_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 2,
+    "vlNode" : "10",
+    "classes" : [ "nad-bus-2" ]
+  }, {
+    "svgId" : "19",
+    "equipmentId" : "dn2_pos_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 0,
+    "vlNode" : "16",
+    "classes" : [ "nad-bus-0" ]
+  }, {
+    "svgId" : "20",
+    "equipmentId" : "dn2_neg_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 1,
+    "vlNode" : "16",
+    "classes" : [ "nad-bus-1" ]
+  }, {
+    "svgId" : "21",
+    "equipmentId" : "dn2_neutral_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 2,
+    "vlNode" : "16",
+    "classes" : [ "nad-bus-2" ]
+  }, {
+    "svgId" : "25",
+    "equipmentId" : "dn3_pos_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 0,
+    "vlNode" : "22",
+    "classes" : [ "nad-bus-0" ]
+  }, {
+    "svgId" : "26",
+    "equipmentId" : "dn3_neg_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 1,
+    "vlNode" : "22",
+    "classes" : [ "nad-bus-1" ]
+  }, {
+    "svgId" : "27",
+    "equipmentId" : "dn3_neutral_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 2,
+    "vlNode" : "22",
+    "classes" : [ "nad-bus-2" ]
+  }, {
+    "svgId" : "31",
+    "equipmentId" : "dn4_pos_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 0,
+    "vlNode" : "28",
+    "classes" : [ "nad-bus-0" ]
+  }, {
+    "svgId" : "32",
+    "equipmentId" : "dn4_neg_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 1,
+    "vlNode" : "28",
+    "classes" : [ "nad-bus-1" ]
+  }, {
+    "svgId" : "33",
+    "equipmentId" : "dn4_neutral_dcBus",
+    "nbNeighbours" : 2,
+    "index" : 2,
+    "vlNode" : "28",
+    "classes" : [ "nad-bus-2" ]
+  } ],
+  "nodes" : [ {
+    "svgId" : "0",
+    "equipmentId" : "VL1",
+    "x" : -457.17,
+    "y" : -219.08,
+    "legendSvgId" : "1",
+    "legendEdgeSvgId" : "2",
+    "legendHeader" : [ "VL1" ],
+    "unknownBus" : true,
+    "unknownBusClasses" : [ "nad-unknown-busnode", "nad-bus-0" ],
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "3",
+    "equipmentId" : "VL2",
+    "x" : -554.78,
+    "y" : 168.1,
+    "legendSvgId" : "4",
+    "legendEdgeSvgId" : "5",
+    "legendHeader" : [ "VL2" ],
+    "unknownBus" : true,
+    "unknownBusClasses" : [ "nad-unknown-busnode", "nad-bus-0" ],
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "6",
+    "equipmentId" : "VL4",
+    "x" : 830.91,
+    "y" : -120.01,
+    "legendSvgId" : "7",
+    "legendEdgeSvgId" : "8",
+    "legendHeader" : [ "VL4" ],
+    "unknownBus" : true,
+    "unknownBusClasses" : [ "nad-unknown-busnode", "nad-bus-0" ],
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "10",
+    "equipmentId" : "dcStation1",
+    "x" : -63.07,
+    "y" : -207.51,
+    "legendSvgId" : "11",
+    "legendEdgeSvgId" : "12",
+    "legendHeader" : [ "dcStation1" ],
+    "type" : "DC_STATION",
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "16",
+    "equipmentId" : "dcStation2",
+    "x" : -222.88,
+    "y" : 399.96,
+    "legendSvgId" : "17",
+    "legendEdgeSvgId" : "18",
+    "legendHeader" : [ "dcStation2" ],
+    "type" : "DC_STATION",
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "22",
+    "equipmentId" : "dcStation3",
+    "x" : 139.85,
+    "y" : 170.45,
+    "legendSvgId" : "23",
+    "legendEdgeSvgId" : "24",
+    "legendHeader" : [ "dcStation3" ],
+    "type" : "DC_STATION",
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "28",
+    "equipmentId" : "dcStation4",
+    "x" : 563.22,
+    "y" : 147.9,
+    "legendSvgId" : "29",
+    "legendEdgeSvgId" : "30",
+    "legendHeader" : [ "dcStation4" ],
+    "type" : "DC_STATION",
+    "classes" : [ "nad-vl300to500" ]
+  }, {
+    "svgId" : "37",
+    "equipmentId" : "vsc1_neg",
+    "x" : -261.59,
+    "y" : -163.31,
+    "type" : "AC_DC_CONVERTER"
+  }, {
+    "svgId" : "41",
+    "equipmentId" : "vsc1_pos",
+    "x" : -258.65,
+    "y" : -263.27,
+    "type" : "AC_DC_CONVERTER"
+  }, {
+    "svgId" : "48",
+    "equipmentId" : "vsc2_neg",
+    "x" : -417.46,
+    "y" : 325.02,
+    "type" : "AC_DC_CONVERTER"
+  }, {
+    "svgId" : "52",
+    "equipmentId" : "vsc2_pos",
+    "x" : -360.19,
+    "y" : 243.04,
+    "type" : "AC_DC_CONVERTER"
+  }, {
+    "svgId" : "59",
+    "equipmentId" : "lcc4_neg",
+    "x" : 661.7,
+    "y" : -21.4,
+    "type" : "AC_DC_CONVERTER"
+  }, {
+    "svgId" : "63",
+    "equipmentId" : "lcc4_pos",
+    "x" : 732.44,
+    "y" : 49.29,
+    "type" : "AC_DC_CONVERTER"
+  } ],
+  "edges" : [ {
+    "svgId" : "9",
+    "equipmentId" : "AC_LINE",
+    "node1" : "0",
+    "node2" : "3",
+    "busNode1" : "",
+    "busNode2" : "",
+    "type" : "LineEdge",
+    "classes1" : [ "nad-disconnected", "nad-vl300to500" ],
+    "classes2" : [ "nad-disconnected", "nad-vl300to500" ],
+    "classes" : [ "nad-disconnected" ]
+  }, {
+    "svgId" : "34",
+    "equipmentId" : "dl_neg_13",
+    "node1" : "10",
+    "node2" : "22",
+    "busNode1" : "14",
+    "busNode2" : "26",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "35",
+    "equipmentId" : "dl_neutral_13",
+    "node1" : "10",
+    "node2" : "22",
+    "busNode1" : "15",
+    "busNode2" : "27",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "36",
+    "equipmentId" : "dl_pos_13",
+    "node1" : "10",
+    "node2" : "22",
+    "busNode1" : "13",
+    "busNode2" : "25",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "45",
+    "equipmentId" : "dl_neg_23",
+    "node1" : "16",
+    "node2" : "22",
+    "busNode1" : "20",
+    "busNode2" : "26",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "46",
+    "equipmentId" : "dl_neutral_23",
+    "node1" : "16",
+    "node2" : "22",
+    "busNode1" : "21",
+    "busNode2" : "27",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "47",
+    "equipmentId" : "dl_pos_23",
+    "node1" : "16",
+    "node2" : "22",
+    "busNode1" : "19",
+    "busNode2" : "25",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "56",
+    "equipmentId" : "dl_neg_43",
+    "node1" : "28",
+    "node2" : "22",
+    "busNode1" : "32",
+    "busNode2" : "26",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "57",
+    "equipmentId" : "dl_neutral_43",
+    "node1" : "28",
+    "node2" : "22",
+    "busNode1" : "33",
+    "busNode2" : "27",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "58",
+    "equipmentId" : "dl_pos_43",
+    "node1" : "28",
+    "node2" : "22",
+    "busNode1" : "31",
+    "busNode2" : "25",
+    "type" : "DcLineEdge"
+  }, {
+    "svgId" : "38",
+    "equipmentId" : "vsc1_neg",
+    "node1" : "10",
+    "node2" : "37",
+    "busNode1" : "14",
+    "busNode2" : "37",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "39",
+    "equipmentId" : "vsc1_neg",
+    "node1" : "10",
+    "node2" : "37",
+    "busNode1" : "15",
+    "busNode2" : "37",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "40",
+    "equipmentId" : "vsc1_neg",
+    "node1" : "0",
+    "node2" : "37",
+    "busNode1" : "",
+    "busNode2" : "37",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  }, {
+    "svgId" : "42",
+    "equipmentId" : "vsc1_pos",
+    "node1" : "10",
+    "node2" : "41",
+    "busNode1" : "13",
+    "busNode2" : "41",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "43",
+    "equipmentId" : "vsc1_pos",
+    "node1" : "10",
+    "node2" : "41",
+    "busNode1" : "15",
+    "busNode2" : "41",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "44",
+    "equipmentId" : "vsc1_pos",
+    "node1" : "0",
+    "node2" : "41",
+    "busNode1" : "",
+    "busNode2" : "41",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  }, {
+    "svgId" : "49",
+    "equipmentId" : "vsc2_neg",
+    "node1" : "16",
+    "node2" : "48",
+    "busNode1" : "20",
+    "busNode2" : "48",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "50",
+    "equipmentId" : "vsc2_neg",
+    "node1" : "16",
+    "node2" : "48",
+    "busNode1" : "21",
+    "busNode2" : "48",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "51",
+    "equipmentId" : "vsc2_neg",
+    "node1" : "3",
+    "node2" : "48",
+    "busNode1" : "",
+    "busNode2" : "48",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  }, {
+    "svgId" : "53",
+    "equipmentId" : "vsc2_pos",
+    "node1" : "16",
+    "node2" : "52",
+    "busNode1" : "19",
+    "busNode2" : "52",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "54",
+    "equipmentId" : "vsc2_pos",
+    "node1" : "16",
+    "node2" : "52",
+    "busNode1" : "21",
+    "busNode2" : "52",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "55",
+    "equipmentId" : "vsc2_pos",
+    "node1" : "3",
+    "node2" : "52",
+    "busNode1" : "",
+    "busNode2" : "52",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  }, {
+    "svgId" : "60",
+    "equipmentId" : "lcc4_neg",
+    "node1" : "28",
+    "node2" : "59",
+    "busNode1" : "32",
+    "busNode2" : "59",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "61",
+    "equipmentId" : "lcc4_neg",
+    "node1" : "28",
+    "node2" : "59",
+    "busNode1" : "33",
+    "busNode2" : "59",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "62",
+    "equipmentId" : "lcc4_neg",
+    "node1" : "6",
+    "node2" : "59",
+    "busNode1" : "",
+    "busNode2" : "59",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  }, {
+    "svgId" : "64",
+    "equipmentId" : "lcc4_pos",
+    "node1" : "28",
+    "node2" : "63",
+    "busNode1" : "31",
+    "busNode2" : "63",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_ONE"
+  }, {
+    "svgId" : "65",
+    "equipmentId" : "lcc4_pos",
+    "node1" : "28",
+    "node2" : "63",
+    "busNode1" : "33",
+    "busNode2" : "63",
+    "type" : "AcDcConverterEdge",
+    "side" : "DC_TWO"
+  }, {
+    "svgId" : "66",
+    "equipmentId" : "lcc4_pos",
+    "node1" : "6",
+    "node2" : "63",
+    "busNode1" : "",
+    "busNode2" : "63",
+    "type" : "AcDcConverterEdge",
+    "side" : "AC_ONE"
+  } ],
+  "textNodes" : [ {
+    "svgId" : "1",
+    "equipmentId" : "VL1",
+    "vlNode" : "0",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "4",
+    "equipmentId" : "VL2",
+    "vlNode" : "3",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "7",
+    "equipmentId" : "VL4",
+    "vlNode" : "6",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "11",
+    "equipmentId" : "dcStation1",
+    "vlNode" : "10",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "17",
+    "equipmentId" : "dcStation2",
+    "vlNode" : "16",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "23",
+    "equipmentId" : "dcStation3",
+    "vlNode" : "22",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  }, {
+    "svgId" : "29",
+    "equipmentId" : "dcStation4",
+    "vlNode" : "28",
+    "shiftX" : 100.0,
+    "shiftY" : -40.0,
+    "connectionShiftX" : 100.0,
+    "connectionShiftY" : -15.0
+  } ]
+}
