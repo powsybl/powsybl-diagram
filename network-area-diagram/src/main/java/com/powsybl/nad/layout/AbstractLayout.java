@@ -80,6 +80,18 @@ public abstract class AbstractLayout implements Layout {
 
     protected abstract void nodesLayout(Graph graph, LayoutParameters layoutParameters);
 
+    /**
+     * Get the node corresponding to an equipment id, only if it is part of the graph used by the layout algorithm (i.e. excluding AcDcConverterNode).
+     *
+     * @param graph       The graph representation of the network.
+     * @param layoutNodes The nodes of the graph used by the layout algorithm.
+     * @param equipmentId The equipment id of the node.
+     * @return The node, if it is part of the layout graph.
+     */
+    protected static Optional<Node> getLayoutNode(Graph graph, Set<Node> layoutNodes, String equipmentId) {
+        return graph.getNode(equipmentId).filter(layoutNodes::contains);
+    }
+
     protected void busNodesLayout(Graph graph) {
         Comparator<BusNode> c = Comparator.comparing(bn -> graph.getBusEdges(bn).size());
         graph.getVoltageLevelNodesStream().forEach(n -> {

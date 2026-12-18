@@ -87,7 +87,7 @@ public class BasicForceLayout extends AbstractLayout {
         double scaleFactor = SCALE * layoutParameters.getScaleFactor();
         setInitialPositions(layoutContext, graph, scaleFactor);
         Set<Node> fixedNodes = getFixedNodesPositions().keySet().stream()
-                .map(graph::getNode)
+                .map(id -> getLayoutNode(graph, jgraphtGraph.vertexSet(), id))
                 .flatMap(Optional::stream)
                 .collect(Collectors.toSet());
         layoutContext.setFixedNodes(fixedNodes);
@@ -113,8 +113,8 @@ public class BasicForceLayout extends AbstractLayout {
         Map<Node, com.powsybl.diagram.util.layout.geometry.Point> initialPoints = Stream.concat(
                 getMovableNodesInitialPositions().entrySet().stream(),
                 getFixedNodesPositions().entrySet().stream())
-                // Only accept positions for nodes in the graph
-                .filter(nodePosition -> graph.getNode(nodePosition.getKey()).isPresent())
+                // Only accept positions for nodes in the layout graph
+                .filter(nodePosition -> getLayoutNode(graph, layoutContext.getSimpleGraph().vertexSet(), nodePosition.getKey()).isPresent())
                 .collect(Collectors.toMap(
                     nodePosition -> graph.getNode(nodePosition.getKey()).orElseThrow(),
                     nodePosition -> new com.powsybl.diagram.util.layout.geometry.Point(
