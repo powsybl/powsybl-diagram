@@ -72,7 +72,7 @@ class NetworkGraphBuilderTest extends AbstractTest {
             .add();
         NetworkGraphBuilder graphBuilder = new NetworkGraphBuilder(network, getLayoutParameters());
 
-        Graph g =  graphBuilder.buildGraph();
+        Graph g = graphBuilder.buildGraph();
         assertTrue(g.getVoltageLevelNode("dcStation").isEmpty());
     }
 
@@ -94,7 +94,7 @@ class NetworkGraphBuilderTest extends AbstractTest {
             .add();
 
         NetworkGraphBuilder graphBuilder = new NetworkGraphBuilder(network,VoltageLevelFilter.createVoltageLevelDepthFilter(network,"VL1",5),  getLayoutParameters());
-        Graph g =  graphBuilder.buildGraph();
+        Graph g = graphBuilder.buildGraph();
 
         assertTrue(g.getVoltageLevelNode("VL1").isPresent());
         assertTrue(g.getVoltageLevelNode("dcStation").isEmpty());

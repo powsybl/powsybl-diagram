@@ -253,7 +253,6 @@ class DiagramMetadataTest extends AbstractTest {
         roundTrip(network, "/ac_mtdc_three_terminals_metadata.json", getLayoutParameters());
     }
 
-
     private DiagramMetadata roundTrip(Network network, String referenceMetadata, LayoutParameters layoutParameters) {
         return roundTrip(network, referenceMetadata, layoutParameters, getStyleProvider(network));
     }

@@ -15,6 +15,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static org.jgrapht.Graphs.neighborListOf;
+
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
  */
@@ -153,7 +155,7 @@ public class Graph {
      */
     public Pair<DcStationNode,VoltageLevelNode> getAcDcConverterNodeNeighbors(AcDcConverterNode acDcConverterNode) {
         // Neighbors should be a DcStationNode and a VoltageLevelNode
-        List<Node> neighbors = org.jgrapht.Graphs.neighborListOf(voltageLevelGraph, acDcConverterNode);
+        List<Node> neighbors = neighborListOf(voltageLevelGraph, acDcConverterNode);
         DcStationNode dcStationNode = neighbors.stream().filter(DcStationNode.class::isInstance).map(DcStationNode.class::cast).toList().getFirst();
         VoltageLevelNode voltageLevelNode = neighbors.stream().filter(node -> node instanceof VoltageLevelNode && !(node instanceof DcStationNode)).map(VoltageLevelNode.class::cast).toList().getFirst();
         return Pair.of(dcStationNode, voltageLevelNode);
@@ -260,13 +262,6 @@ public class Graph {
         return voltageLevelGraph.edgeSet().stream()
             .filter(AcDcConverterEdge.class::isInstance)
             .map(AcDcConverterEdge.class::cast);
-    }
-
-    /**
-     * @return All edges connecting an AcDcConverterNode to another node.
-     */
-    public List<AcDcConverterEdge> getAcDcConverterEdges() {
-        return getAcDcConverterEdgesStream().toList();
     }
 
     public Optional<Node> getNode(String equipmentId) {

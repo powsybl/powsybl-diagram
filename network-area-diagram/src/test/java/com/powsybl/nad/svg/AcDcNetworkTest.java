@@ -94,7 +94,6 @@ class AcDcNetworkTest extends AbstractTest {
         return network;
     }
 
-
     @Test
     void testAcDcConverterSimpleConnection() {
         // The voltage level and the DC station are connected via a single converter with one AC terminal
@@ -164,7 +163,6 @@ class AcDcNetworkTest extends AbstractTest {
 
         assertSvgEquals("/ac_dc_converter_bipole.svg", network);
     }
-
 
     @Test
     void testAcDcConverterDoubleBipoleConnection() {
@@ -240,7 +238,6 @@ class AcDcNetworkTest extends AbstractTest {
 
         assertSvgEquals("/dc_line_loop.svg", network);
     }
-
 
     @Test
     void testHybridAcMtdcNetwork() {

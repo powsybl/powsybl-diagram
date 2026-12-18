@@ -342,7 +342,7 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
      * @param sideEdges     The edges on a given side (AC or DC) of the AcDcConverterNode
      * @param sideCenter    Point at the center of the segment at the selected side of the AcDcConverterNode box.
      * @param vx            X coordinate of the unit vector perpendicular to the axis describing the converter angle
-     * @param vy            X coordinate of the unit vector perpendicular to the axis describing the converter angle
+     * @param vy            Y coordinate of the unit vector perpendicular to the axis describing the converter angle
      * @param svgParameters Parameters for SVG rendering.
      */
     private void computeAcDcConverterSideEdgesCoordinates(Graph graph, List<AcDcConverterEdge> sideEdges, Point sideCenter,

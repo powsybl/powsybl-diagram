@@ -399,7 +399,7 @@ public class SvgWriter {
      * @param writer The XML writer.
      */
     private void drawAcDcConverterEdges(Graph graph, XMLStreamWriter writer) throws XMLStreamException {
-        List<AcDcConverterEdge> converterEdges = graph.getAcDcConverterEdges();
+        List<AcDcConverterEdge> converterEdges = graph.getAcDcConverterEdgesStream().toList();
         if (converterEdges.isEmpty()) {
             return;
         }
@@ -432,7 +432,6 @@ public class SvgWriter {
         writer.writeAttribute(POINTS_ATTRIBUTE, getPolylinePointsString(edge));
         writer.writeEndElement();
     }
-
 
     private void drawHalfEdge(Graph graph, XMLStreamWriter writer, BranchEdge edge, BranchEdge.Side side) throws XMLStreamException {
         if (!edge.isVisible(side)) {
