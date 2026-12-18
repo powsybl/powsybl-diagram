@@ -325,7 +325,7 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
      * @param center  Position of the AcDcConverterNode.
      * @param acEdges Edges between the AcDcConverterNode and the VoltageLevelNode.
      * @param dcEdges Edges between the AcDcConverterNode and the DcStationNode.
-     * @return The angle of the converter in radians. // FIXME
+     * @return The angle of the converter in radians.
      */
     private static double computeAcDcConverterAngle(Graph graph, Point center, List<AcDcConverterEdge> acEdges, List<AcDcConverterEdge> dcEdges) {
         double[] towardsDc = unitVector(center, graph.getVoltageLevelNode(dcEdges.getFirst()).getPosition());
@@ -341,8 +341,8 @@ public abstract class AbstractEdgeRouting implements EdgeRouting {
      * @param graph         The graph representation of the network.
      * @param sideEdges     The edges on a given side (AC or DC) of the AcDcConverterNode
      * @param sideCenter    Point at the center of the segment at the selected side of the AcDcConverterNode box.
-     * @param vx            X coordinate of the unit vector describing the converter angle
-     * @param vy            X coordinate of the unit vector describing the converter angle
+     * @param vx            X coordinate of the unit vector perpendicular to the axis describing the converter angle
+     * @param vy            X coordinate of the unit vector perpendicular to the axis describing the converter angle
      * @param svgParameters Parameters for SVG rendering.
      */
     private void computeAcDcConverterSideEdgesCoordinates(Graph graph, List<AcDcConverterEdge> sideEdges, Point sideCenter,

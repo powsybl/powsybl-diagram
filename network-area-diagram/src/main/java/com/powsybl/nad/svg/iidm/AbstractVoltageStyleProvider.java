@@ -8,10 +8,24 @@ package com.powsybl.nad.svg.iidm;
 
 import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.config.BaseVoltagesConfig;
-import com.powsybl.iidm.network.*;
-import com.powsybl.nad.model.*;
+import com.powsybl.iidm.network.Branch;
+import com.powsybl.iidm.network.Bus;
+import com.powsybl.iidm.network.DcNode;
+import com.powsybl.iidm.network.DcStation;
+import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.Terminal;
+import com.powsybl.iidm.network.ThreeSides;
+import com.powsybl.iidm.network.TwoSides;
+import com.powsybl.nad.model.BoundaryNode;
+import com.powsybl.nad.model.BranchEdge;
 import com.powsybl.nad.model.BranchEdge.Side;
+import com.powsybl.nad.model.BusNode;
+import com.powsybl.nad.model.DcStationNode;
+import com.powsybl.nad.model.Edge;
 import com.powsybl.nad.model.Injection;
+import com.powsybl.nad.model.Node;
+import com.powsybl.nad.model.ThreeWtEdge;
+import com.powsybl.nad.model.VoltageLevelNode;
 import com.powsybl.nad.svg.AbstractStyleProvider;
 import com.powsybl.nad.svg.StyleProvider;
 import com.powsybl.nad.utils.iidm.IidmUtils;
@@ -45,7 +59,7 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
             nominalV = Optional.of(network.getBoundaryLine(node.getEquipmentId()).getTerminal().getVoltageLevel().getNominalV());
         } else if (node instanceof DcStationNode) {
             DcStation station = network.getDcStation(node.getEquipmentId());
-            nominalV = Optional.of(station.getDcNodes().iterator().next().getNominalV());
+            nominalV = station.getDcNodeStream().map(DcNode::getNominalV).max(Double::compareTo);  // NominalV is supposed to be the same for all DC nodes
         } else if (node instanceof VoltageLevelNode) {
             nominalV = Optional.of(network.getVoltageLevel(node.getEquipmentId()).getNominalV());
         }

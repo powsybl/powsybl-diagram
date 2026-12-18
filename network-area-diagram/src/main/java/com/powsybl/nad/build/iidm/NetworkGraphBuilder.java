@@ -17,6 +17,8 @@ import com.powsybl.nad.model.Injection;
 import com.powsybl.nad.svg.*;
 import com.powsybl.nad.svg.iidm.DefaultLabelProvider;
 import com.powsybl.nad.utils.iidm.IidmUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -25,6 +27,8 @@ import java.util.function.Predicate;
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
  */
 public class NetworkGraphBuilder implements GraphBuilder {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(NetworkGraphBuilder.class);
 
     private final Network network;
     private final Predicate<VoltageLevel> voltageLevelFilter;
@@ -61,10 +65,12 @@ public class NetworkGraphBuilder implements GraphBuilder {
         voltageLevelsVisible.forEach(vl -> addGraphEdges(vl, graph));
 
         // DC part
-        if (voltageLevelFilter == VoltageLevelFilter.NO_FILTER) {  // TODO : extend VoltageLevelFilter to consider DC stations
+        if (voltageLevelFilter == VoltageLevelFilter.NO_FILTER) {  // TODO in a future PR : extend VoltageLevelFilter to consider DC stations
             List<DcStation> dcStationsVisible = getDcStations();
             dcStationsVisible.forEach(dcStation -> addDcStationGraphNode(dcStation, graph, true));
             dcStationsVisible.forEach(dcStation -> addGraphEdges(dcStation, graph));
+        } else if (network.getDcStationCount() > 0) {
+            LOGGER.warn("The DC stations of the network are not represented, because the voltage level filter is not set to 'NO_FILTER'");
         }
 
         return graph;
@@ -82,11 +88,17 @@ public class NetworkGraphBuilder implements GraphBuilder {
      *
      * @return A list of DcStation in the network.
      */
-    public List<DcStation> getDcStations() {
-        if (network.getDcNodeStream().anyMatch(dcNode -> dcNode.getDcStation().isEmpty())) {
-            throw new PowsyblException("Some DC node do not have a DC station");
+    private List<DcStation> getDcStations() {
+        List<String> dcNodesWithoutStations = network.getDcNodeStream()
+            .filter(dcNode -> dcNode.getDcStation().isEmpty())
+            .map(DcNode::getId)
+            .sorted()
+            .toList();
+        if (!dcNodesWithoutStations.isEmpty()) {
+            throw new PowsyblException("The following DC nodes do not have a DC station: " + dcNodesWithoutStations);
         }
         return network.getDcStationStream()
+            .filter(dcStation -> !dcStation.getDcNodeStream().toList().isEmpty())
             .sorted(Comparator.comparing(DcStation::getId))
             .toList();
     }
@@ -124,7 +136,9 @@ public class NetworkGraphBuilder implements GraphBuilder {
         List<String> dcStationLegendHeader = List.of(dcStation.getId());
         DcStationNode dcStationNode = new DcStationNode(idProvider, dcStation.getId(), dcStation.getNameOrId(), dcStation.isFictitious(), visible, dcStationLegendHeader);
 
-        dcStation.getDcNodeStream().map(DcNode::getDcBus).distinct()
+        dcStation.getDcNodeStream().map(DcNode::getDcBus)
+            .filter(Objects::nonNull)
+            .distinct()
             .map(bus -> new BusNode(idProvider, bus.getId(), Collections.emptyList(), ""))
             .forEach(dcStationNode::addBusNode);
 
@@ -219,7 +233,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
      */
     private void addGraphEdges(DcStation dcStation, Graph graph) {
         dcStation.getDcNodeStream().flatMap(DcNode::getDcLineStream).sorted(Comparator.comparing(DcLine::getId)).forEach(l -> visitDcLine(dcStation, l, graph));
-        // FIXME: this considers only 'internal' converters
+        // Only converters which both DC nodes are in the DC station are considered
         dcStation.getVoltageSourceConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
         dcStation.getLineCommutatedConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
     }
@@ -355,7 +369,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
      * @param busNodeB                 A second node in the Bus graph.
      * @param identifiable             The IIDM identifiable represented by the edge.
      * @param edgeType                 The edge type. See {@code BranchEdge}.
-     * @param terminalsInReversedOrder If true, the edge goes from A to b, else from B to A.
+     * @param terminalsInReversedOrder If true, the edge goes from B to A, else from A to B.
      */
     private void addBranchEdge(Graph graph, VoltageLevelNode vlNodeA, VoltageLevelNode vlNodeB, BusNode busNodeA, BusNode busNodeB, Identifiable<?> identifiable, String edgeType, boolean terminalsInReversedOrder) {
         String branchId = identifiable.getId();
@@ -435,7 +449,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
         VoltageLevelNode dcStationNode = getDcStationNode(graph, terminal);
         AcDcConverterEdge.Side convEdgeSide = terminalNumber == TerminalNumber.ONE ? AcDcConverterEdge.Side.DC_ONE : AcDcConverterEdge.Side.DC_TWO;
 
-        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, dcStationNode.isVisible(), null);
+        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, dcStationNode.isVisible());
         graph.addEdge(dcStationNode, getBusNode(graph, terminal), converterNode, edge);
     }
 
@@ -452,7 +466,7 @@ public class NetworkGraphBuilder implements GraphBuilder {
         VoltageLevelNode vlNode = getVoltageLevelNode(graph, terminal);
         AcDcConverterEdge.Side convEdgeSide = terminalNumber == TerminalNumber.ONE ? AcDcConverterEdge.Side.AC_ONE : AcDcConverterEdge.Side.AC_TWO;
 
-        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, vlNode.isVisible(), null);
+        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, vlNode.isVisible());
         graph.addEdge(vlNode, getBusNode(graph, terminal), converterNode, edge);
     }
 

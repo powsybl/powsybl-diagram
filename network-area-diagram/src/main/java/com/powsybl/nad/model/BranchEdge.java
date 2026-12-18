@@ -37,7 +37,6 @@ public class BranchEdge extends AbstractEdge {
     public static final String BOUNDARY_LINE_EDGE = "BoundaryLineEdge";
     public static final String TIE_LINE_EDGE = "TieLineEdge";
     public static final String DC_LINE_EDGE = "DcLineEdge";
-    public static final String AC_DC_CONVERTER_EDGE = "AcDcConverterEdge";
 
     private List<Point> points1 = Collections.emptyList();
     private List<Point> points2 = Collections.emptyList();

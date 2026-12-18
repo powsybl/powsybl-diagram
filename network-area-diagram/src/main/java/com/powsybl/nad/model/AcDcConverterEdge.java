@@ -30,27 +30,25 @@ public class AcDcConverterEdge extends AbstractEdge {
         }
     }
 
+    public static final String AC_DC_CONVERTER_EDGE = "AcDcConverterEdge";
+
     private final Side side;
-    private Point arrowPoint;  // TODO investigate use of this attribute
-    private List<Point> points;
+    private List<Point> points = Collections.emptyList();
     private final boolean visible;
-    private final SvgEdgeInfo svgEdgeInfo;
 
-    private EdgeStyleInfo edgeStyleInfo = new EdgeStyleInfo(Collections.emptyList(), null);
+    private final EdgeStyleInfo edgeStyleInfo = new EdgeStyleInfo(Collections.emptyList(), null);
 
-    public AcDcConverterEdge(IdProvider idProvider, String equipmentId, String converterName, Side side, boolean visible, EdgeInfo edgeInfo) {
-        super(idProvider.createSvgId(equipmentId), equipmentId, converterName, BranchEdge.AC_DC_CONVERTER_EDGE);
+    public AcDcConverterEdge(IdProvider idProvider, String equipmentId, String converterName, Side side, boolean visible) {
+        super(idProvider.createSvgId(equipmentId), equipmentId, converterName, AC_DC_CONVERTER_EDGE);
         this.side = side;
         this.visible = visible;
-        this.svgEdgeInfo = edgeInfo != null ? new SvgEdgeInfo(idProvider.createSvgId(equipmentId), edgeInfo) : null;
     }
 
     // Package-private constructor used to create fake edge between a DcStationNode and a VoltageLevelNode during the layout algorithm.
     AcDcConverterEdge(String svgId, String equipmentId) {
-        super(svgId, equipmentId, equipmentId, BranchEdge.AC_DC_CONVERTER_EDGE);
+        super(svgId, equipmentId, equipmentId, AC_DC_CONVERTER_EDGE);
         this.side = Side.DC_ONE;
         this.visible = true;
-        this.svgEdgeInfo = null;
     }
 
     public void setPoints(Point point1, Point point2) {
@@ -61,14 +59,6 @@ public class AcDcConverterEdge extends AbstractEdge {
         return Collections.unmodifiableList(points);
     }
 
-    public Point getArrowPoint() {
-        return arrowPoint;
-    }
-
-    public void setArrowPoint(Point arrowPoint) {
-        this.arrowPoint = arrowPoint;
-    }
-
     public boolean isVisible() {
         return visible;
     }
@@ -77,19 +67,7 @@ public class AcDcConverterEdge extends AbstractEdge {
         return side;
     }
 
-    public double getEdgeAngle() {
-        return points.get(0).getAngle(points.get(1));
-    }
-
-    public Optional<SvgEdgeInfo> getSvgEdgeInfo() {
-        return Optional.ofNullable(svgEdgeInfo);
-    }
-
     public EdgeStyleInfo getEdgeStyleInfo() {
         return edgeStyleInfo;
-    }
-
-    public void setEdgeStyleInfo(EdgeStyleInfo edgeStyleInfo) {
-        this.edgeStyleInfo = edgeStyleInfo;
     }
 }

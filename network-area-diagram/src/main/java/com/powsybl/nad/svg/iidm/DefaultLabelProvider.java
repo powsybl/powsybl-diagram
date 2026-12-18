@@ -85,7 +85,7 @@ public class DefaultLabelProvider implements LabelProvider {
 
     @Override
     public Optional<EdgeInfo> getBranchEdgeInfo(String branchId, String branchType) {
-        if  (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
+        if (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
             return Optional.empty(); // TODO in a future PR
         }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, branchId, BranchEdge.Side.ONE, branchType);

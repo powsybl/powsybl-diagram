@@ -152,6 +152,7 @@ public class Graph {
      * @return The DcStationNode and the VoltageLevelNode connected to an AcDcConverterNode.
      */
     public Pair<DcStationNode,VoltageLevelNode> getAcDcConverterNodeNeighbors(AcDcConverterNode acDcConverterNode) {
+        // Neighbors should be a DcStationNode and a VoltageLevelNode
         List<Node> neighbors = org.jgrapht.Graphs.neighborListOf(voltageLevelGraph, acDcConverterNode);
         DcStationNode dcStationNode = neighbors.stream().filter(DcStationNode.class::isInstance).map(DcStationNode.class::cast).toList().getFirst();
         VoltageLevelNode voltageLevelNode = neighbors.stream().filter(node -> node instanceof VoltageLevelNode && !(node instanceof DcStationNode)).map(VoltageLevelNode.class::cast).toList().getFirst();

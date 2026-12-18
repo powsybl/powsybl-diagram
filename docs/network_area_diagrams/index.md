@@ -31,7 +31,7 @@ The powsybl-network-area-diagram artifact provides features to generate concise 
 The powsybl-network-area-diagram artifact belongs to the [powsybl-diagram repository](https://github.com/powsybl/powsybl-diagram). Before the 3.0.0 version, it was stored in an [independent repository](https://github.com/powsybl/powsybl-network-area-diagram) (now archived).
 
 ```{note}
-Representation of AC-DC networks is a **beta feature** under development. At the moment, the following limitations remains:
+Representation of AC-DC networks is a **beta feature** under development. At the moment, the following limitations remain:
 - It is not possible to represent only a part of the network: VoltageLevelFilter has to be set to `VoltageLevelFilter.NO_FILTER`.
 - All DC nodes of a network must be inside a DC station. An error is thrown otherwise.
 - Labels only include the DC station id. Load flow results are not represented.

@@ -13,7 +13,10 @@ import com.powsybl.nad.model.Point;
  * Helper methods for vector calculation
  * @author Baptiste Perreyon {@literal <baptiste.perreyon at supergrid-institute.com>}
  */
-public class VectorUtils {
+public final class VectorUtils {
+
+    private VectorUtils() {
+    }
 
     /**
      * Create a unit vector which direction and sense is computed from two points.
