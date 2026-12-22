@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.Bus;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.Terminal;
 import com.powsybl.iidm.network.ThreeSides;
+import com.powsybl.iidm.network.ThreeWindingsTransformer;
 import com.powsybl.iidm.network.TwoSides;
 import com.powsybl.nad.model.BoundaryNode;
 import com.powsybl.nad.model.BranchEdge;
@@ -87,6 +88,16 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
             if (branch.isOverloaded()) {
                 styleClasses.add(StyleProvider.LINE_OVERLOADED_CLASS);
             }
+        }
+        return styleClasses;
+    }
+
+    @Override
+    public List<String> getThreeWtEdgeStyleClasses(ThreeWtEdge threeWtEdge) {
+        List<String> styleClasses = new ArrayList<>(super.getThreeWtEdgeStyleClasses(threeWtEdge));
+        ThreeWindingsTransformer twt = network.getThreeWindingsTransformer(threeWtEdge.getEquipmentId());
+        if (twt != null && twt.isOverloaded()) {
+            styleClasses.add(StyleProvider.LINE_OVERLOADED_CLASS);
         }
         return styleClasses;
     }

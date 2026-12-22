@@ -12,8 +12,11 @@ import com.powsybl.iidm.network.ThreeSides;
 import com.powsybl.iidm.network.ThreeWindingsTransformer;
 import com.powsybl.iidm.network.test.ThreeWindingsTransformerNetworkFactory;
 import com.powsybl.nad.AbstractTest;
+import com.powsybl.nad.build.iidm.IdProvider;
+import com.powsybl.nad.build.iidm.IntIdProvider;
 import com.powsybl.nad.build.iidm.VoltageLevelFilter;
 import com.powsybl.nad.layout.LayoutParameters;
+import com.powsybl.nad.model.ThreeWtEdge;
 import com.powsybl.nad.svg.iidm.DefaultLabelProvider;
 import com.powsybl.nad.svg.iidm.NominalVoltageStyleProvider;
 import com.powsybl.nad.svg.iidm.TopologicalStyleProvider;
@@ -21,6 +24,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
@@ -194,6 +201,33 @@ class ThreeWindingTransformerTest extends AbstractTest {
                 .endStep()
                 .add();
         assertSvgEquals("/3wt_pst.svg", network, filter);
+    }
+
+    @Test
+    void testOverloaded3wtStyleClasses() {
+        Network network = ThreeWindingsTransformerNetworkFactory.create();
+        ThreeWindingsTransformer twt = network.getThreeWindingsTransformer("3WT");
+        IdProvider idProvider = new IntIdProvider();
+        ThreeWtEdge edge1 = new ThreeWtEdge(idProvider, twt.getId(), twt.getNameOrId(), ThreeWtEdge.Side.ONE, ThreeWtEdge.THREE_WT_EDGE, true, null);
+        ThreeWtEdge edge2 = new ThreeWtEdge(idProvider, twt.getId(), twt.getNameOrId(), ThreeWtEdge.Side.TWO, ThreeWtEdge.THREE_WT_EDGE, true, null);
+        ThreeWtEdge edge3 = new ThreeWtEdge(idProvider, twt.getId(), twt.getNameOrId(), ThreeWtEdge.Side.THREE, ThreeWtEdge.THREE_WT_EDGE, true, null);
+
+        NominalVoltageStyleProvider nominalStyle = new NominalVoltageStyleProvider(network);
+        TopologicalStyleProvider topoStyle = new TopologicalStyleProvider(network);
+        assertFalse(twt.isOverloaded());
+        for (ThreeWtEdge edge : List.of(edge1, edge2, edge3)) {
+            assertFalse(nominalStyle.getThreeWtEdgeStyleClasses(edge).contains(StyleProvider.LINE_OVERLOADED_CLASS));
+            assertFalse(topoStyle.getThreeWtEdgeStyleClasses(edge).contains(StyleProvider.LINE_OVERLOADED_CLASS));
+        }
+
+        twt.getLeg1().newCurrentLimits().setPermanentLimit(1.0).add();
+        twt.getTerminal(ThreeSides.ONE).setP(500.0).setQ(0.0);
+        twt.getTerminal(ThreeSides.ONE).getBusView().getBus().setV(132.0);
+        assertTrue(twt.isOverloaded());
+        for (ThreeWtEdge edge : List.of(edge1, edge2, edge3)) {
+            assertTrue(nominalStyle.getThreeWtEdgeStyleClasses(edge).contains(StyleProvider.LINE_OVERLOADED_CLASS));
+            assertTrue(topoStyle.getThreeWtEdgeStyleClasses(edge).contains(StyleProvider.LINE_OVERLOADED_CLASS));
+        }
     }
 
 }
