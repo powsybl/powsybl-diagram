@@ -208,7 +208,7 @@ public class InternCell extends AbstractBusCell {
 
     private List<LegBlock> searchLegs() {
         return getLegPrimaryBlocks().stream()
-                .map(lpb -> lpb.getParentBlock() instanceof LegParallelBlock ? (LegParallelBlock) lpb.getParentBlock() : lpb)
+                .map(lpb -> lpb.getParentBlock() instanceof LegParallelBlock legParallelBlock ? legParallelBlock : lpb)
                 .distinct()
                 .collect(Collectors.toList());
     }

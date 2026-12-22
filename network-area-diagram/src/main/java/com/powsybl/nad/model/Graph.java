@@ -45,8 +45,8 @@ public class Graph {
         Objects.requireNonNull(node);
         nodes.put(node.getEquipmentId(), node);
         voltageLevelGraph.addVertex(node);
-        if (node instanceof VoltageLevelNode) {
-            ((VoltageLevelNode) node).getBusNodeStream().forEach(b -> {
+        if (node instanceof VoltageLevelNode voltageLevelNode) {
+            voltageLevelNode.getBusNodeStream().forEach(b -> {
                 busGraph.addVertex(b);
                 busNodes.put(b.getEquipmentId(), b);
             });

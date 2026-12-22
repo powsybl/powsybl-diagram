@@ -104,8 +104,8 @@ public class DefaultSVGWriter implements SVGWriter {
 
         Set<String> listUsedComponentSVG = new HashSet<>();
         addStyle(document, styleProvider, labelProvider, graph, listUsedComponentSVG);
-        if (graph instanceof BaseGraph) {
-            ((BaseGraph) graph).getMultiTermNodes().forEach(n -> listUsedComponentSVG.add(n.getComponentType()));
+        if (graph instanceof BaseGraph baseGraph) {
+            baseGraph.getMultiTermNodes().forEach(n -> listUsedComponentSVG.add(n.getComponentType()));
         }
 
         createDefsSVGComponents(document, listUsedComponentSVG);
@@ -191,12 +191,12 @@ public class DefaultSVGWriter implements SVGWriter {
 
         drawGrid(graph, document, metadata, root);
 
-        if (graph instanceof VoltageLevelGraph) {
-            drawVoltageLevel((VoltageLevelGraph) graph, root, metadata, initProvider, styleProvider, legendWriter);
-        } else if (graph instanceof SubstationGraph) {
-            drawSubstation((SubstationGraph) graph, root, metadata, initProvider, styleProvider, legendWriter);
-        } else if (graph instanceof ZoneGraph) {
-            drawZone((ZoneGraph) graph, root, metadata, initProvider, styleProvider, legendWriter);
+        if (graph instanceof VoltageLevelGraph voltageLevelGraph) {
+            drawVoltageLevel(voltageLevelGraph, root, metadata, initProvider, styleProvider, legendWriter);
+        } else if (graph instanceof SubstationGraph substationGraph) {
+            drawSubstation(substationGraph, root, metadata, initProvider, styleProvider, legendWriter);
+        } else if (graph instanceof ZoneGraph zoneGraph) {
+            drawZone(zoneGraph, root, metadata, initProvider, styleProvider, legendWriter);
         }
 
         document.adoptNode(root);
@@ -481,11 +481,11 @@ public class DefaultSVGWriter implements SVGWriter {
         String vId = graph instanceof VoltageLevelGraph voltageLevelGraph ? voltageLevelGraph.getVoltageLevelInfos().id() : "";
 
         boolean isOpen = node instanceof SwitchNode switchNode && switchNode.isOpen();
+        String equipmentNodeId = node instanceof EquipmentNode equipmentNode ? equipmentNode.getEquipmentId() : null;
 
         metadata.addNodeMetadata(
                 new GraphMetadata.NodeMetadata(getUnescapedId(node), nodeEscapedId, vId, nextVId, node.getComponentType(), isOpen, direction, false,
-                        node instanceof EquipmentNode ? ((EquipmentNode) node).getEquipmentId() : null,
-                        createNodeLabelMetadata(prefixId, node, nodeLabels)));
+                        equipmentNodeId, createNodeLabelMetadata(prefixId, node, nodeLabels)));
 
         addInfoComponentMetadata(metadata, node.getComponentType());
     }

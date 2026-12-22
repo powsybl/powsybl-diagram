@@ -212,7 +212,7 @@ public class ImplicitCellDetector implements CellDetector {
     }
 
     private static boolean isShunt(Node node) {
-        return node instanceof ConnectivityNode && ((ConnectivityNode) node).isShunt();
+        return node instanceof ConnectivityNode connectivityNode && connectivityNode.isShunt();
     }
 
     /**
@@ -351,12 +351,12 @@ public class ImplicitCellDetector implements CellDetector {
                     Node currentNode = node;
                     while (currentNode.getAdjacentNodes().size() == 2 && cellNodes.contains(currentNode)) {
                         shuntCellNodes.add(currentNode);
-                        currentNode = shuntCellNodes.contains(currentNode.getAdjacentNodes().get(0))
-                                ? currentNode.getAdjacentNodes().get(1) : currentNode.getAdjacentNodes().get(0);
+                        List<Node> adjacentNodes = currentNode.getAdjacentNodes();
+                        currentNode = shuntCellNodes.contains(adjacentNodes.getFirst()) ? adjacentNodes.get(1) : adjacentNodes.getFirst();
                     }
-                    if (currentNode instanceof ConnectivityNode) {
+                    if (currentNode instanceof ConnectivityNode connectivityNode) {
                         shuntCellNodes.add(currentNode);
-                        ((ConnectivityNode) currentNode).setShunt(true);
+                        connectivityNode.setShunt(true);
                     } else {
                         shuntCellsNodes.remove(shuntCellNodes);
                     }

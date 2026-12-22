@@ -42,9 +42,9 @@ public class NominalVoltageStyleProvider extends AbstractVoltageStyleProvider {
 
     @Override
     protected boolean isNodeSeparatingStyles(Node node) {
-        if (node instanceof FeederNode) {
+        if (node instanceof FeederNode feederNode) {
             // filtering out leg nodes as they are nodes with the same voltage level at each side
-            Feeder feeder = ((FeederNode) node).getFeeder();
+            Feeder feeder = feederNode.getFeeder();
             return feeder instanceof FeederWithSides && !(feeder instanceof FeederTwLeg);
         } else {
             return node instanceof Middle3WTNode;
