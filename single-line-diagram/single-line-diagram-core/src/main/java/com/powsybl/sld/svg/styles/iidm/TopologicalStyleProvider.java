@@ -15,7 +15,6 @@ import com.powsybl.sld.model.nodes.Edge;
 import com.powsybl.sld.model.nodes.EquipmentNode;
 import com.powsybl.sld.model.nodes.FeederNode;
 import com.powsybl.sld.model.nodes.Node;
-import com.powsybl.sld.model.nodes.Node.NodeType;
 import com.powsybl.sld.model.nodes.NodeSide;
 import com.powsybl.sld.model.nodes.SwitchNode;
 import com.powsybl.sld.model.nodes.feeders.FeederTwLeg;
@@ -83,10 +82,10 @@ public class TopologicalStyleProvider extends AbstractVoltageStyleProvider {
     protected List<String> getVoltageLevelEdgeStyles(Graph graph, Edge edge) {
         Node node1 = edge.getNode1();
         Node node2 = edge.getNode2();
-        if (node1.getType() == NodeType.SWITCH && ((SwitchNode) node1).isOpen()) {
+        if(node1 instanceof SwitchNode switchNode && switchNode.isOpen()) {
             return getSwitchEdgeStyles(graph, node2);
         }
-        if (node2.getType() == NodeType.SWITCH && ((SwitchNode) node2).isOpen()) {
+        if(node2 instanceof SwitchNode switchNode && switchNode.isOpen()) {
             return getSwitchEdgeStyles(graph, node1);
         }
         return super.getVoltageLevelEdgeStyles(graph, edge);
@@ -187,7 +186,7 @@ public class TopologicalStyleProvider extends AbstractVoltageStyleProvider {
         if (visitedNodes.contains(node)) {
             return;
         }
-        if (node.getType() == NodeType.SWITCH && ((SwitchNode) node).isOpen()) {
+        if (node instanceof SwitchNode switchNode && switchNode.isOpen()) {
             return;
         }
         if (isMultiTerminalInternalNode(node)) {
@@ -208,7 +207,7 @@ public class TopologicalStyleProvider extends AbstractVoltageStyleProvider {
     public List<String> getNodeStyles(VoltageLevelInfos voltageLevelInfos, Node node) {
         List<String> nodeStyles = new ArrayList<>();
         getVoltageLevelStyle(voltageLevelInfos).ifPresent(nodeStyles::add);
-        if (node.getType() == NodeType.SWITCH && ((SwitchNode) node).isOpen()) {
+        if (node instanceof SwitchNode switchNode && switchNode.isOpen()) {
             nodeStyles.add(StyleClassConstants.DISCONNECTED_STYLE_CLASS);
         } else {
             getBaseVoltageName(voltageLevelInfos)
