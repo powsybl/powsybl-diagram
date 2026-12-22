@@ -82,10 +82,10 @@ public class TopologicalStyleProvider extends AbstractVoltageStyleProvider {
     protected List<String> getVoltageLevelEdgeStyles(Graph graph, Edge edge) {
         Node node1 = edge.getNode1();
         Node node2 = edge.getNode2();
-        if(node1 instanceof SwitchNode switchNode && switchNode.isOpen()) {
+        if (node1 instanceof SwitchNode switchNode && switchNode.isOpen()) {
             return getSwitchEdgeStyles(graph, node2);
         }
-        if(node2 instanceof SwitchNode switchNode && switchNode.isOpen()) {
+        if (node2 instanceof SwitchNode switchNode && switchNode.isOpen()) {
             return getSwitchEdgeStyles(graph, node1);
         }
         return super.getVoltageLevelEdgeStyles(graph, edge);

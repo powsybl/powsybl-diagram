@@ -45,7 +45,7 @@ public abstract class AbstractStyleProvider implements StyleProvider {
         if (!showInternalNodes && isEquivalentToInternalNode(node)) {
             styles.add(StyleClassConstants.HIDDEN_NODE_CLASS);
         }
-        if(node instanceof SwitchNode switchNode) {
+        if (node instanceof SwitchNode switchNode) {
             styles.add(switchNode.isOpen() ? StyleClassConstants.OPEN_SWITCH_STYLE_CLASS : StyleClassConstants.CLOSED_SWITCH_STYLE_CLASS);
         }
         if (node instanceof GroundDisconnectionNode gdn) {
