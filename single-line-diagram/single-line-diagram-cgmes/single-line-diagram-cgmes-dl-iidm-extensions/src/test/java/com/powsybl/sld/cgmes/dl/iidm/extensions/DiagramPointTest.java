@@ -23,6 +23,10 @@ class DiagramPointTest {
         DiagramPoint samePoint = new DiagramPoint(15, 10, 1);
         DiagramPoint otherPoint = new DiagramPoint(0, 10, 2);
 
+        assertEquals(point, samePoint);
+        assertNotEquals(point, otherPoint);
+        assertNotEquals(null, point);
+
         assertTrue(point.compareTo(otherPoint) < 0);
         assertTrue(otherPoint.compareTo(point) > 0);
         assertEquals(0, point.compareTo(samePoint));
