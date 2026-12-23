@@ -93,6 +93,6 @@ public final class TopologyCalculation {
     }
 
     private static boolean isOpenSwitchNode(Node node) {
-        return node.getType() == Node.NodeType.SWITCH && ((SwitchNode) node).isOpen();
+        return node instanceof SwitchNode switchNode && switchNode.isOpen();
     }
 }
