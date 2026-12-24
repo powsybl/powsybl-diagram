@@ -57,6 +57,9 @@ public class DefaultLabelProvider implements LabelProvider {
 
     @Override
     public Optional<EdgeInfo> getBranchEdgeInfo(String branchId, BranchEdge.Side side, String branchType) {
+        if (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
+            return Optional.empty();  // TODO in a future PR
+        }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, branchId, side, branchType);
         return getEdgeInfo(terminal);
     }
@@ -82,6 +85,9 @@ public class DefaultLabelProvider implements LabelProvider {
 
     @Override
     public Optional<EdgeInfo> getBranchEdgeInfo(String branchId, String branchType) {
+        if (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
+            return Optional.empty(); // TODO in a future PR
+        }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, branchId, BranchEdge.Side.ONE, branchType);
         return getMiddleEdgeInfo(terminal);
     }

@@ -42,6 +42,7 @@ import java.util.stream.Stream;
 public class SvgWriter {
 
     private static final String INDENT = "    ";
+    private static final String AC_DC_CONVERTER_COMPONENT = "AC_DC_CONVERTER";
     private static final String SVG_NAMESPACE_URI = "http://www.w3.org/2000/svg";
     private static final String XHTML_NAMESPACE_URI = "http://www.w3.org/1999/xhtml";
     private static final String SVG_ROOT_ELEMENT_NAME = "svg";
@@ -131,6 +132,8 @@ public class SvgWriter {
             drawBranchEdges(graph, writer);
             drawThreeWtEdges(graph, writer);
             drawThreeWtNodes(graph, writer);
+            drawAcDcConverterEdges(graph, writer);
+            drawAcDcConverterNodes(graph, writer);
             if (svgParameters.isEdgeInfosIncluded()) {
                 drawEdgeInfos(graph, writer);
             }
@@ -228,15 +231,24 @@ public class SvgWriter {
 
     private void drawComponentOnBranchEdgeMiddle(XMLStreamWriter writer, String componentType) throws XMLStreamException {
         writer.writeStartElement(GROUP_ELEMENT_NAME);
-        ComponentSize componentSize = componentLibrary.getComponentsSize().getOrDefault(componentType, null);
-
-        if (componentSize == null) {
-            throw new PowsyblException("Cannot find size for component of type " + componentType);
-        }
+        ComponentSize componentSize = getComponentSize(componentType);
         Point trans = new Point(-componentSize.width() / 2, -componentSize.height() / 2);
         writer.writeAttribute(TRANSFORM_ATTRIBUTE, getTranslateString(trans));
 
         writeSvgComponent(writer, componentType, "Cannot insert SVG component of type " + componentType + " on branch edge middle");
+    }
+
+    /**
+     * Helper method to get the size of a component resource.
+     * @param componentType The name of the component.
+     * @return The size (width and height) of a component.
+     */
+    private ComponentSize getComponentSize(String componentType) {
+        ComponentSize componentSize = componentLibrary.getComponentsSize().get(componentType);
+        if (componentSize == null) {
+            throw new PowsyblException("Cannot find size for component of type " + componentType);
+        }
+        return componentSize;
     }
 
     private void writeSvgComponent(XMLStreamWriter writer, String componentType, String errorMessage) throws XMLStreamException {
@@ -390,6 +402,47 @@ public class SvgWriter {
         writer.writeEndElement();
     }
 
+    /**
+     * Draw all AcDcConverterEdges.
+     *
+     * @param graph  The graph representation of the network.
+     * @param writer The XML writer.
+     */
+    private void drawAcDcConverterEdges(Graph graph, XMLStreamWriter writer) throws XMLStreamException {
+        List<AcDcConverterEdge> converterEdges = graph.getAcDcConverterEdgesStream().toList();
+        if (converterEdges.isEmpty()) {
+            return;
+        }
+
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writer.writeAttribute(CLASS_ATTRIBUTE, StyleProvider.AC_DC_CONVERTER_EDGES_CLASS);
+        for (AcDcConverterEdge edge : converterEdges) {
+            drawAcDcConverterEdge(writer, edge);
+        }
+        writer.writeEndElement();
+    }
+
+    /**
+     * Draw an AcDcConverterEdge.
+     *
+     * @param writer The XML writer.
+     * @param edge   the AcDcConverterEdge.
+     */
+    private void drawAcDcConverterEdge(XMLStreamWriter writer, AcDcConverterEdge edge) throws XMLStreamException {
+        if (!edge.isVisible()) {
+            return;
+        }
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writeId(writer, edge);
+        writeStyleClasses(writer, edge.getEdgeStyleInfo().styleClasses());
+        insertName(writer, edge::getName);
+        writer.writeEmptyElement(POLYLINE_ELEMENT_NAME);
+        writeStyleClasses(writer, StyleProvider.EDGE_PATH_CLASS);
+        writeStyleAttribute(writer, edge.getEdgeStyleInfo().style());
+        writer.writeAttribute(POINTS_ATTRIBUTE, getPolylinePointsString(edge));
+        writer.writeEndElement();
+    }
+
     private void drawHalfEdge(Graph graph, XMLStreamWriter writer, BranchEdge edge, BranchEdge.Side side) throws XMLStreamException {
         if (!edge.isVisible(side)) {
             return;
@@ -434,6 +487,14 @@ public class SvgWriter {
     }
 
     private String getPolylinePointsString(ThreeWtEdge edge) {
+        return getPolylinePointsString(edge.getPoints());
+    }
+
+    /**
+     * @param edge An AcDcConverterEdge
+     * @return The points of the edge.
+     */
+    private String getPolylinePointsString(AcDcConverterEdge edge) {
         return getPolylinePointsString(edge.getPoints());
     }
 
@@ -532,6 +593,47 @@ public class SvgWriter {
         writer.writeAttribute(TRANSFORM_ATTRIBUTE, getMatrixString(matrix));
         writeStyleClasses(writer, edge.getEdgeStyleInfo().styleClasses(), StyleProvider.WINDING_CLASS);
         writeStyleAttribute(writer, edge.getEdgeStyleInfo().style());
+    }
+
+    /**
+     * Draw all AcDcConverterNodes.
+     *
+     * @param graph  The graph representation of the network.
+     * @param writer The XML writer.
+     */
+    private void drawAcDcConverterNodes(Graph graph, XMLStreamWriter writer) throws XMLStreamException {
+        List<AcDcConverterNode> acDcConverterNodes = graph.getAcDcConverterNodesStream().toList();
+        if (acDcConverterNodes.isEmpty()) {
+            return;
+        }
+
+        writer.writeStartElement(GROUP_ELEMENT_NAME);
+        writer.writeAttribute(CLASS_ATTRIBUTE, StyleProvider.AC_DC_CONVERTER_NODES_CLASS);
+        for (AcDcConverterNode converterNode : acDcConverterNodes) {
+            writer.writeStartElement(GROUP_ELEMENT_NAME);
+            writeId(writer, converterNode);
+            writer.writeAttribute(TRANSFORM_ATTRIBUTE, getAcDcConverterTransformString(converterNode));
+            writeStyleClasses(writer, converterNode.getStyleClasses());
+            drawComponentOnBranchEdgeMiddle(writer, AC_DC_CONVERTER_COMPONENT);
+            writer.writeEndElement();
+        }
+        writer.writeEndElement();
+    }
+
+    /**
+     * @param converterNode An AcDcConverterNode.
+     * @return The transform operation to apply to the converter node SVG representation.
+     */
+    private String getAcDcConverterTransformString(AcDcConverterNode converterNode) {
+        String transform = getTranslateString(converterNode.getPosition()) + " " + getRotateString(converterNode.getAngle());
+        // The library component is scaled to the box used to anchor the converter edges.
+        double scale = AcDcConverterNode.BOX_SIZE / getComponentSize(AC_DC_CONVERTER_COMPONENT).width();
+        // Mirroring the box when it points leftwards keeps the AC symbol above the diagonal
+        double scaleY = converterNode.isMirrored() ? -scale : scale;
+        if (Double.compare(scale, 1) != 0 || Double.compare(scaleY, 1) != 0) {
+            transform += " scale(" + getFormattedValue(scale) + "," + getFormattedValue(scaleY) + ")";
+        }
+        return transform;
     }
 
     private void drawEdgeInfos(Graph graph, XMLStreamWriter writer) throws XMLStreamException {

@@ -10,6 +10,8 @@ import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.config.BaseVoltagesConfig;
 import com.powsybl.iidm.network.Branch;
 import com.powsybl.iidm.network.Bus;
+import com.powsybl.iidm.network.DcNode;
+import com.powsybl.iidm.network.DcStation;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.Terminal;
 import com.powsybl.iidm.network.ThreeSides;
@@ -18,6 +20,7 @@ import com.powsybl.nad.model.BoundaryNode;
 import com.powsybl.nad.model.BranchEdge;
 import com.powsybl.nad.model.BranchEdge.Side;
 import com.powsybl.nad.model.BusNode;
+import com.powsybl.nad.model.DcStationNode;
 import com.powsybl.nad.model.Edge;
 import com.powsybl.nad.model.Injection;
 import com.powsybl.nad.model.Node;
@@ -54,6 +57,9 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
         Optional<Double> nominalV = Optional.empty();
         if (node instanceof BoundaryNode) {
             nominalV = Optional.of(network.getBoundaryLine(node.getEquipmentId()).getTerminal().getVoltageLevel().getNominalV());
+        } else if (node instanceof DcStationNode) {
+            DcStation station = network.getDcStation(node.getEquipmentId());
+            nominalV = station.getDcNodeStream().map(DcNode::getNominalV).max(Double::compareTo);  // NominalV is supposed to be the same for all DC nodes
         } else if (node instanceof VoltageLevelNode) {
             nominalV = Optional.of(network.getVoltageLevel(node.getEquipmentId()).getNominalV());
         }
@@ -148,6 +154,9 @@ public abstract class AbstractVoltageStyleProvider extends AbstractStyleProvider
         String branchType = edge.getType();
         if (branchType.equals(BranchEdge.BOUNDARY_LINE_EDGE)) {
             return getBaseVoltageStyle(network.getBoundaryLine(edge.getEquipmentId()).getTerminal().getVoltageLevel().getNominalV());
+        }
+        if (branchType.equals(BranchEdge.DC_LINE_EDGE)) {
+            return Optional.empty(); // TODO in a future PR
         }
         Terminal terminal = IidmUtils.getTerminalFromEdge(network, edge, side);
         return getBaseVoltageStyle(terminal);

@@ -17,14 +17,19 @@ import com.powsybl.nad.model.Injection;
 import com.powsybl.nad.svg.*;
 import com.powsybl.nad.svg.iidm.DefaultLabelProvider;
 import com.powsybl.nad.utils.iidm.IidmUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
  */
 public class NetworkGraphBuilder implements GraphBuilder {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(NetworkGraphBuilder.class);
 
     private final Network network;
     private final Predicate<VoltageLevel> voltageLevelFilter;
@@ -59,6 +64,16 @@ public class NetworkGraphBuilder implements GraphBuilder {
         voltageLevelsVisible.forEach(vl -> addVoltageLevelGraphNode(vl, graph, true, injectionsAdded));
         voltageLevelsInvisible.forEach(vl -> addVoltageLevelGraphNode(vl, graph, false, false));
         voltageLevelsVisible.forEach(vl -> addGraphEdges(vl, graph));
+
+        // DC part
+        if (voltageLevelFilter == VoltageLevelFilter.NO_FILTER) {  // TODO in a future PR : extend VoltageLevelFilter to consider DC stations
+            List<DcStation> dcStationsVisible = getDcStations();
+            dcStationsVisible.forEach(dcStation -> addDcStationGraphNode(dcStation, graph, true));
+            dcStationsVisible.forEach(dcStation -> addGraphEdges(dcStation, graph));
+        } else if (network.getDcStationCount() > 0) {
+            LOGGER.warn("The DC stations of the network are not represented, because the voltage level filter is not set to 'NO_FILTER'");
+        }
+
         return graph;
     }
 
@@ -67,6 +82,36 @@ public class NetworkGraphBuilder implements GraphBuilder {
                 .filter(voltageLevelFilter)
                 .sorted(Comparator.comparing(VoltageLevel::getId))
                 .toList();
+    }
+
+    /**
+     * Check that all DC nodes in the network have a DC station, that both DC terminals of each AC-DC converter
+     * are in the same DC station, and return the DC stations.
+     *
+     * @return A list of DcStation in the network.
+     */
+    private List<DcStation> getDcStations() {
+        List<String> dcNodesWithoutStations = network.getDcNodeStream()
+            .filter(dcNode -> dcNode.getDcStation().isEmpty())
+            .map(DcNode::getId)
+            .sorted()
+            .toList();
+        if (!dcNodesWithoutStations.isEmpty()) {
+            throw new PowsyblException("The following DC nodes do not have a DC station: " + dcNodesWithoutStations);
+        }
+        // Allowed by IIDM, but physically meaningless: a converter located in two  DC stations is rejected
+        List<String> convertersInTwoDcStations = Stream.<AcDcConverter<?>>concat(network.getVoltageSourceConverterStream(), network.getLineCommutatedConverterStream())
+            .filter(converter -> converter.getDcTerminal1().getDcNode().getNullableDcStation() != converter.getDcTerminal2().getDcNode().getNullableDcStation())
+            .map(AcDcConverter::getId)
+            .sorted()
+            .toList();
+        if (!convertersInTwoDcStations.isEmpty()) {
+            throw new PowsyblException("The following AC-DC converters are connected to two different DC stations: " + convertersInTwoDcStations);
+        }
+        return network.getDcStationStream()
+            .filter(dcStation -> !dcStation.getDcNodeStream().toList().isEmpty())
+            .sorted(Comparator.comparing(DcStation::getId))
+            .toList();
     }
 
     private VoltageLevelNode addVoltageLevelGraphNode(VoltageLevel vl, Graph graph, boolean visible, boolean injectionsAdded) {
@@ -87,6 +132,32 @@ public class NetworkGraphBuilder implements GraphBuilder {
             graph.addTextNode(vlNode);
         }
         return vlNode;
+    }
+
+    /**
+     * Create a DcStationNode and add it to the graph.
+     *
+     * @param dcStation The IIDM DcStation.
+     * @param graph     The graph representation of the network.
+     * @param visible   Whether the node should be visible.
+     * @return The newly created DcStationNode.
+     */
+    private DcStationNode addDcStationGraphNode(DcStation dcStation, Graph graph, boolean visible) {
+        // TODO in a future PR : handle legends via the label provider
+        List<String> dcStationLegendHeader = List.of(dcStation.getId());
+        DcStationNode dcStationNode = new DcStationNode(idProvider, dcStation.getId(), dcStation.getNameOrId(), dcStation.isFictitious(), visible, dcStationLegendHeader);
+
+        dcStation.getDcNodeStream().map(DcNode::getDcBus)
+            .filter(Objects::nonNull)
+            .distinct()
+            .map(bus -> new BusNode(idProvider, bus.getId(), Collections.emptyList(), ""))
+            .forEach(dcStationNode::addBusNode);
+
+        graph.addNode(dcStationNode);
+        if (visible) {
+            graph.addTextNode(dcStationNode);
+        }
+        return dcStationNode;
     }
 
     private void fillInjectionsMap(VoltageLevel vl, Graph graph, Map<String, List<Injection>> injectionsMap) {
@@ -165,6 +236,19 @@ public class NetworkGraphBuilder implements GraphBuilder {
         vl.getConnectableStream(HvdcConverterStation.class).sorted(Comparator.comparing(HvdcConverterStation::getId)).forEach(hvdc -> visitHvdcConverterStation(hvdc, graph));
     }
 
+    /**
+     * Create an edge in the graph for each DC Line and AC-DC converter connected to the DC station.
+     *
+     * @param dcStation The IIDM DcStation.
+     * @param graph     The graph representation of the network.
+     */
+    private void addGraphEdges(DcStation dcStation, Graph graph) {
+        dcStation.getDcNodeStream().flatMap(DcNode::getDcLineStream).sorted(Comparator.comparing(DcLine::getId)).forEach(l -> visitDcLine(dcStation, l, graph));
+        // Converters which both DC nodes are in the DC station. Converters spanning two DC stations are rejected in getDcStations()
+        dcStation.getVoltageSourceConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
+        dcStation.getLineCommutatedConverterStream().sorted(Comparator.comparing(AcDcConverter::getId)).forEach(c -> visitAcDcConverter(c, graph));
+    }
+
     private void visitLine(VoltageLevel vl, Line line, Graph graph) {
         addEdge(graph, line, vl, BranchEdge.LINE_EDGE);
     }
@@ -229,6 +313,40 @@ public class NetworkGraphBuilder implements GraphBuilder {
         addEdge(graph, terminal, otherSideTerminal, hvdcLine, edgeType, otherSide == TwoSides.ONE);
     }
 
+    /**
+     * Add an edge from a DcLine
+     *
+     * @param dcStation The IIDM DcStation.
+     * @param dcLine    The IIDM DcLine
+     * @param graph     The graph representation of the network.
+     */
+    private void visitDcLine(DcStation dcStation, DcLine dcLine, Graph graph) {
+        addDcLineEdge(graph, dcLine, dcStation);
+    }
+
+    /**
+     * Create a node for the AC-DC converter and an edge for each of its terminals.
+     *
+     * @param converter The IIDM AcDcConverter
+     * @param graph     The graph representation of the network.
+     */
+    private void visitAcDcConverter(AcDcConverter<?> converter, Graph graph) {
+        // check if the converter was not already added (at the other sides of the converter)
+        if (graph.containsNode(converter.getId())) {
+            return;
+        }
+
+        AcDcConverterNode converterNode = new AcDcConverterNode(idProvider, converter.getId(), converter.getNameOrId());
+        graph.addNode(converterNode);
+
+        addConverterDcEdge(graph, converter, converterNode, TerminalNumber.ONE);
+        addConverterDcEdge(graph, converter, converterNode, TerminalNumber.TWO);
+        addConverterAcEdge(graph, converter, converterNode, TerminalNumber.ONE);
+        if (converter.getTerminal2().isPresent()) {
+            addConverterAcEdge(graph, converter, converterNode, TerminalNumber.TWO);
+        }
+    }
+
     private void addEdge(Graph graph, Branch<?> branch, VoltageLevel vl, String edgeType) {
         TwoSides side = branch.getTerminal(TwoSides.ONE).getVoltageLevel() == vl ? TwoSides.ONE : TwoSides.TWO;
         // check if the edge was not already added (at the other side of the transformer)
@@ -249,13 +367,30 @@ public class NetworkGraphBuilder implements GraphBuilder {
         BusNode busNodeA = getBusNode(graph, terminalA);
         BusNode busNodeB = getBusNode(graph, terminalB);
 
+        addBranchEdge(graph, vlNodeA, vlNodeB, busNodeA, busNodeB, identifiable, edgeType, terminalsInReversedOrder);
+    }
+
+    /**
+     * Helper method to add a branch edge.
+     *
+     * @param graph                    The graph representation of the network.
+     * @param vlNodeA                  A first node in the VoltageLevel graph.
+     * @param vlNodeB                  A second node in the VoltageLevel graph.
+     * @param busNodeA                 A first node in the Bus graph.
+     * @param busNodeB                 A second node in the Bus graph.
+     * @param identifiable             The IIDM identifiable represented by the edge.
+     * @param edgeType                 The edge type. See {@code BranchEdge}.
+     * @param terminalsInReversedOrder If true, the edge goes from B to A, else from A to B.
+     */
+    private void addBranchEdge(Graph graph, VoltageLevelNode vlNodeA, VoltageLevelNode vlNodeB, BusNode busNodeA, BusNode busNodeB, Identifiable<?> identifiable, String edgeType,
+                               boolean terminalsInReversedOrder) {
         String branchId = identifiable.getId();
         EdgeInfo edgeInfo1 = labelProvider.getBranchEdgeInfo(branchId, BranchEdge.Side.ONE, edgeType).orElse(null);
         EdgeInfo edgeInfo2 = labelProvider.getBranchEdgeInfo(branchId, BranchEdge.Side.TWO, edgeType).orElse(null);
         EdgeInfo edgeInfoMiddle = labelProvider.getBranchEdgeInfo(branchId, edgeType).orElse(null);
 
         BranchEdge edge = new BranchEdge(idProvider, branchId, identifiable.getNameOrId(), edgeType,
-                edgeInfo1, edgeInfo2, edgeInfoMiddle);
+            edgeInfo1, edgeInfo2, edgeInfoMiddle);
         if (!terminalsInReversedOrder) {
             graph.addEdge(vlNodeA, busNodeA, vlNodeB, busNodeB, edge);
         } else {
@@ -287,6 +422,66 @@ public class NetworkGraphBuilder implements GraphBuilder {
         graph.addEdge(vlNode, getBusNode(graph, terminal), boundaryVlNode, boundaryBusNode, edge);
     }
 
+    /**
+     * Add an edge from a DcLine
+     *
+     * @param graph     The graph representation of the network.
+     * @param dcLine    The IIDM DcLine
+     * @param dcStation The IIDM DcStation.
+     */
+    private void addDcLineEdge(Graph graph, DcLine dcLine, DcStation dcStation) {
+        TwoSides side = dcLine.getDcTerminal(TwoSides.ONE).getDcNode().getNullableDcStation() == dcStation ? TwoSides.ONE : TwoSides.TWO;
+        // check if the edge was not already added
+        if (graph.containsEdge(dcLine.getId())) {
+            return;
+        }
+
+        DcTerminal terminalA = dcLine.getDcTerminal(side);
+        DcTerminal terminalB = dcLine.getDcTerminal(IidmUtils.getOpposite(side));
+
+        VoltageLevelNode dcStationA = getDcStationNode(graph, terminalA);
+        VoltageLevelNode dcStationB = getDcStationNode(graph, terminalB);
+
+        BusNode busNodeA = getBusNode(graph, terminalA);
+        BusNode busNodeB = getBusNode(graph, terminalB);
+
+        addBranchEdge(graph, dcStationA, dcStationB, busNodeA, busNodeB, dcLine, BranchEdge.DC_LINE_EDGE, side == TwoSides.TWO);
+    }
+
+    /**
+     * Add an edge between an AC-DC converter and a DC station.
+     *
+     * @param graph          The graph representation of the network.
+     * @param converter      The IIDM AcDcConverter.
+     * @param converterNode  The AcDcConverterNode in the graph.
+     * @param terminalNumber The DC terminal number which the edge should represent.
+     */
+    private void addConverterDcEdge(Graph graph, AcDcConverter<?> converter, AcDcConverterNode converterNode, TerminalNumber terminalNumber) {
+        DcTerminal terminal = converter.getDcTerminal(terminalNumber);
+        VoltageLevelNode dcStationNode = getDcStationNode(graph, terminal);
+        AcDcConverterEdge.Side convEdgeSide = terminalNumber == TerminalNumber.ONE ? AcDcConverterEdge.Side.DC_ONE : AcDcConverterEdge.Side.DC_TWO;
+
+        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, dcStationNode.isVisible());
+        graph.addEdge(dcStationNode, getBusNode(graph, terminal), converterNode, edge);
+    }
+
+    /**
+     * Add an edge between an AC-DC converter and a VoltageLevel.
+     *
+     * @param graph          The graph representation of the network.
+     * @param converter      The IIDM AcDcConverter.
+     * @param converterNode  The AcDcConverterNode in the graph.
+     * @param terminalNumber The AC terminal number which the edge should represent.
+     */
+    private void addConverterAcEdge(Graph graph, AcDcConverter<?> converter, AcDcConverterNode converterNode, TerminalNumber terminalNumber) {
+        Terminal terminal = converter.getTerminal(terminalNumber).orElseThrow();
+        VoltageLevelNode vlNode = getVoltageLevelNode(graph, terminal);
+        AcDcConverterEdge.Side convEdgeSide = terminalNumber == TerminalNumber.ONE ? AcDcConverterEdge.Side.AC_ONE : AcDcConverterEdge.Side.AC_TWO;
+
+        AcDcConverterEdge edge = new AcDcConverterEdge(idProvider, converter.getId(), converter.getNameOrId(), convEdgeSide, vlNode.isVisible());
+        graph.addEdge(vlNode, getBusNode(graph, terminal), converterNode, edge);
+    }
+
     private BusNode getBusNode(Graph graph, Terminal terminal) {
         Bus connectableBusA = terminal.getBusView().getConnectableBus();
         if (connectableBusA == null) {
@@ -296,9 +491,37 @@ public class NetworkGraphBuilder implements GraphBuilder {
         return graph.getBusNode(connectableBusA.getId());
     }
 
+    /**
+     * Get the node in the bus graph from a DC terminal
+     *
+     * @param graph    The graph representation of the network.
+     * @param terminal An IIDM DC terminal
+     * @return The node in the bus graph corresponding to the terminal.
+     */
+    private BusNode getBusNode(Graph graph, DcTerminal terminal) {
+        DcBus dcBus = terminal.getDcBus();
+        if (dcBus == null) {
+            graph.getVoltageLevelNode(terminal.getDcNode().getNullableDcStation().getId()).ifPresent(vlNode -> vlNode.setHasUnknownBusNode(true));
+            return BusNode.UNKNOWN;
+        }
+        return graph.getBusNode(dcBus.getId());
+    }
+
     private VoltageLevelNode getVoltageLevelNode(Graph graph, Terminal terminal) {
         return graph.getVoltageLevelNode(terminal.getVoltageLevel().getId())
                 .orElseThrow(() -> new PowsyblException("Cannot add edge, corresponding voltage level is unknown: '" + terminal.getVoltageLevel().getId() + "'"));
+    }
+
+    /**
+     * Get the node in the voltage level graph from a DC terminal
+     *
+     * @param graph    The graph representation of the network.
+     * @param terminal An IIDM DC terminal
+     * @return The node in the voltage level graph corresponding to the terminal.
+     */
+    private VoltageLevelNode getDcStationNode(Graph graph, DcTerminal terminal) {
+        return graph.getVoltageLevelNode(terminal.getDcNode().getNullableDcStation().getId())
+            .orElseThrow(() -> new PowsyblException("Cannot add edge, corresponding DC station is unknown: '" + terminal.getDcNode().getNullableDcStation().getId() + "'"));
     }
 
     private ThreeSides[] getSidesArray(ThreeSides sideA) {

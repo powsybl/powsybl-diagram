@@ -13,6 +13,7 @@ import com.powsybl.diagram.test.Networks;
 import com.powsybl.ieeecdf.converter.IeeeCdfNetworkFactory;
 import com.powsybl.iidm.network.Line;
 import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.test.DcDetailedNetworkFactory;
 import com.powsybl.iidm.network.test.ScadaNetworkFactory;
 import com.powsybl.iidm.network.test.ThreeWindingsTransformerNetworkFactory;
 import com.powsybl.nad.AbstractTest;
@@ -242,6 +243,14 @@ class DiagramMetadataTest extends AbstractTest {
         labelProvider = new DefaultLabelProvider(network, getSvgParameters());
         StyleProvider styleProvider = new CustomStyleProvider(busNodesStyles, edgesStyles, threeWtsStyles, new HashMap<>());
         roundTrip(network, "/custom_style_metadata.json", new LayoutParameters().setInjectionsAdded(true), styleProvider);
+    }
+
+    @Test
+    void testAcDcNetwork() {
+        // A MTDC network with several AC components
+        Network network = DcDetailedNetworkFactory.createThreeTerminalsMixedConverterNetwork();
+        labelProvider = new DefaultLabelProvider(network, getSvgParameters());
+        roundTrip(network, "/ac_mtdc_three_terminals_metadata.json", getLayoutParameters());
     }
 
     private DiagramMetadata roundTrip(Network network, String referenceMetadata, LayoutParameters layoutParameters) {
