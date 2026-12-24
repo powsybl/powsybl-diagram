@@ -43,7 +43,7 @@ public abstract class AbstractLabelProvider implements LabelProvider {
 
     @Override
     public String getTooltip(Node node) {
-        return node instanceof EquipmentNode ? ((EquipmentNode) node).getName() : null;
+        return node instanceof EquipmentNode equipmentNode ? equipmentNode.getName() : null;
     }
 
     @Override

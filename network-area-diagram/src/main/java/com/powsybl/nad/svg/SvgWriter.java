@@ -1081,10 +1081,10 @@ public class SvgWriter {
     }
 
     private double getEdgeStartAngle(Edge edge, BranchEdge.Side side) {
-        if (edge instanceof ThreeWtEdge) {
-            return ((ThreeWtEdge) edge).getEdgeAngle();
-        } else if (edge instanceof BranchEdge) {
-            return ((BranchEdge) edge).getEdgeStartAngle(side);
+        if (edge instanceof ThreeWtEdge threeWtEdge) {
+            return threeWtEdge.getEdgeAngle();
+        } else if (edge instanceof BranchEdge branchEdge) {
+            return branchEdge.getEdgeStartAngle(side);
         }
         return 0;
     }

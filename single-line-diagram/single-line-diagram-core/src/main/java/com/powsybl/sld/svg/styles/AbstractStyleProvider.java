@@ -81,8 +81,8 @@ public abstract class AbstractStyleProvider implements StyleProvider {
         if (cell instanceof ExternCell) {
             return List.of(StyleClassConstants.EXTERN_CELL, StyleClassConstants.buildStyle(cell.getDirection()));
         }
-        if (cell instanceof InternCell) {
-            return List.of(StyleClassConstants.INTERN_CELL, StyleClassConstants.buildStyle(((InternCell) cell).getShape()));
+        if (cell instanceof InternCell internCell) {
+            return List.of(StyleClassConstants.INTERN_CELL, StyleClassConstants.buildStyle(internCell.getShape()));
         }
         if (cell instanceof ShuntCell) {
             return List.of(StyleClassConstants.SHUNT_CELL);

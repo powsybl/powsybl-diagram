@@ -25,15 +25,15 @@ public record DiagramPoint(double x, double y, int seq) implements Comparable<Di
         if (obj == this) {
             return true;
         }
-        if (obj instanceof DiagramPoint) {
-            return ((DiagramPoint) obj).compareTo(this) == 0;
+        if (obj instanceof DiagramPoint diagramPoint) {
+            return diagramPoint.compareTo(this) == 0;
         }
         return false;
     }
 
     @Override
     public int compareTo(DiagramPoint point) {
-        return this.seq - point.seq;
+        return Integer.compare(this.seq, point.seq);
     }
 
     @Override

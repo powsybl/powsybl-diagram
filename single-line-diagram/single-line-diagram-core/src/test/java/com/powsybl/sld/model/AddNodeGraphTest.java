@@ -21,8 +21,6 @@ import com.powsybl.sld.model.nodes.SwitchNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -55,7 +53,6 @@ class AddNodeGraphTest extends AbstractTestCaseIidm {
 
         // Replace the origin node with that new node
         Node originNode = graph.getNode(originNodeId);
-        List<Node> originAdjacentNodes = originNode.getAdjacentNodes();
         PowsyblException e = assertThrows(PowsyblException.class, () -> graph.substituteNode(originNode, replacingNode));
         assertEquals("New node [s1vl2_replacingBreaker] is not in current voltage level graph", e.getMessage());
 
@@ -105,9 +102,9 @@ class AddNodeGraphTest extends AbstractTestCaseIidm {
 
         // substitute fictitious node
         String fictitiousNodeId = "INTERNAL_S1VL2_101";
-        assertTrue(graph.getNode(fictitiousNodeId) instanceof ConnectivityNode);
+        assertInstanceOf(ConnectivityNode.class, graph.getNode(fictitiousNodeId));
         graph.substituteSingularFictitiousByFeederNode();
-        assertTrue(graph.getNode(fictitiousNodeId) instanceof FeederNode);
+        assertInstanceOf(FeederNode.class, graph.getNode(fictitiousNodeId));
 
     }
 }

@@ -38,8 +38,8 @@ public class RandomVoltageLevelLayout extends AbstractVoltageLevelLayout {
         for (Node node : getGraph().getNodes()) {
             node.setX(random.nextDouble() * width);
             node.setY(random.nextDouble() * height);
-            if (node instanceof BusNode) {
-                ((BusNode) node).setPxWidth(50);
+            if (node instanceof BusNode busNode) {
+                busNode.setPxWidth(50);
             }
         }
         getGraph().setSize(width, height);

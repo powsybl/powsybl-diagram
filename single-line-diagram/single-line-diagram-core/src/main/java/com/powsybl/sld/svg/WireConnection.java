@@ -162,7 +162,7 @@ public final class WireConnection {
     }
 
     private boolean invertNodes(Node node1, Node node2) {
-        return node2 instanceof ConnectivityNode && ((ConnectivityNode) node2).isShunt()
+        return node2 instanceof ConnectivityNode connectivityNode && connectivityNode.isShunt()
                 || node1.getOrientation() == Orientation.UP && node2.getOrientation() == Orientation.UP && node2.getY() > node1.getY()
                 || node1.getOrientation() == Orientation.DOWN && node2.getOrientation() == Orientation.DOWN && node2.getY() < node1.getY();
     }
