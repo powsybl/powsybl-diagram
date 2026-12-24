@@ -763,7 +763,7 @@ public class VoltageLevelGraph extends AbstractBaseGraph {
         boolean groundDisconnectionSetIdentified = GraphTraversal.run(groundFeederNode,
                 node -> node.getAdjacentEdges().size() > 2, // traversal ends successfully when encountering a fork node, which will be replaced by the ground disconnection component
                 node -> node.getType() == NodeType.BUS || node.getType() == NodeType.FEEDER // traversal fails and stops when encountering a bus, a feeder, or more than one switch
-                        || node.getType() == NodeType.SWITCH && aSwitch.getAndSet((SwitchNode) node) != null,
+                        || node instanceof SwitchNode switchNode && aSwitch.getAndSet(switchNode) != null,
                 setFromGround,
                 Collections.emptySet());
         if (groundDisconnectionSetIdentified && aSwitch.get() != null && aSwitch.get().getKind() == SwitchNode.SwitchKind.DISCONNECTOR) {

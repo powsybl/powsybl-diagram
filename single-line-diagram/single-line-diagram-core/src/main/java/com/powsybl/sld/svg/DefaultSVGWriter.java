@@ -480,7 +480,7 @@ public class DefaultSVGWriter implements SVGWriter {
 
         String vId = graph instanceof VoltageLevelGraph voltageLevelGraph ? voltageLevelGraph.getVoltageLevelInfos().id() : "";
 
-        boolean isOpen = node.getType() == NodeType.SWITCH && ((SwitchNode) node).isOpen();
+        boolean isOpen = node instanceof SwitchNode switchNode && switchNode.isOpen();
 
         metadata.addNodeMetadata(
                 new GraphMetadata.NodeMetadata(getUnescapedId(node), nodeEscapedId, vId, nextVId, node.getComponentType(), isOpen, direction, false,
