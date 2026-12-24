@@ -228,16 +228,20 @@ public class DefaultLabelProvider implements LabelProvider {
         List<String> voltageLevelDetails = new ArrayList<>();
 
         if (parameters.isVoltageLevelDetails()) {
-            double activeProductionValue = voltageLevel.getGeneratorStream().mapToDouble(generator -> -generator.getTerminal().getP()).filter(p -> !Double.isNaN(p)).sum();
+            double activeProductionValue = voltageLevel.getGeneratorStream().filter(generator -> generator.getTerminal().isConnected())
+                    .mapToDouble(generator -> -generator.getTerminal().getP()).filter(p -> !Double.isNaN(p)).sum();
             String activeProduction = activeProductionValue == 0 ? "" : valueFormatter.formatPower(activeProductionValue, "MW");
 
-            double reactiveProductionValue = voltageLevel.getGeneratorStream().mapToDouble(generator -> -generator.getTerminal().getQ()).filter(q -> !Double.isNaN(q)).sum();
+            double reactiveProductionValue = voltageLevel.getGeneratorStream().filter(generator -> generator.getTerminal().isConnected())
+                    .mapToDouble(generator -> -generator.getTerminal().getQ()).filter(q -> !Double.isNaN(q)).sum();
             String reactiveProduction = reactiveProductionValue == 0 ? "" : valueFormatter.formatPower(reactiveProductionValue, "MVAR");
 
-            double activeConsumptionValue = voltageLevel.getLoadStream().mapToDouble(load -> load.getTerminal().getP()).filter(p -> !Double.isNaN(p)).sum();
+            double activeConsumptionValue = voltageLevel.getLoadStream().filter(load -> load.getTerminal().isConnected())
+                    .mapToDouble(load -> load.getTerminal().getP()).filter(p -> !Double.isNaN(p)).sum();
             String activeConsumption = activeConsumptionValue == 0 ? "" : valueFormatter.formatPower(activeConsumptionValue, "MW");
 
-            double reactiveConsumptionValue = voltageLevel.getLoadStream().mapToDouble(load -> load.getTerminal().getQ()).filter(q -> !Double.isNaN(q)).sum();
+            double reactiveConsumptionValue = voltageLevel.getLoadStream().filter(load -> load.getTerminal().isConnected())
+                    .mapToDouble(load -> load.getTerminal().getQ()).filter(q -> !Double.isNaN(q)).sum();
             String reactiveConsumption = reactiveConsumptionValue == 0 ? "" : valueFormatter.formatPower(reactiveConsumptionValue, "MVAR");
 
             if (!activeProduction.isEmpty() || !reactiveProduction.isEmpty()) {
