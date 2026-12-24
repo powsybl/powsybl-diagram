@@ -1,6 +1,6 @@
-## Subsection
+# Subsection
 
-### Context
+## Context
 
 A `Subsection` is a part of the `VoltageLevel` defined by the `BusNodes` that must be displayed in parallel. The 
 `VoltageLevel` is partitioned into `Subsections` each of them having a different set of `BusNodes`.
@@ -15,7 +15,7 @@ Therefore, the `List<Subsection>` shall consistently respect the following rule:
 - be in contiguous `Subsections` in the list
 - have the same index (ie same vertical position) in each `Subsection`
 
-### Definition
+## Definition
 
 A `Subsection` has the following attributes:
 
@@ -28,7 +28,7 @@ A `Subsection` has the following attributes:
 > - its `LEFT` leg will be on the right side of the first `Subsection`, i.e., at the end of `internCellSides`
 > - its `RIGHT` leg will be on the left side of the second `Subsection`, i.e., at the beginning of `internCellSides`
 
-### Building the `List<Subsection>`
+## Building the `List<Subsection>`
 
 `Subsection` has `createSubsections` as a utility method to build the `List<Subsection> subsections` based on a 
 consolidated `BSCluster` and is called by implementations of `PositionFinder`.

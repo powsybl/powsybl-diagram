@@ -76,7 +76,7 @@ public class SvgWriter {
     private final NadComponentLibrary componentLibrary;
 
     public SvgWriter(SvgParameters svgParameters, NadComponentLibrary componentLibrary,
-                    EdgeRouting edgeRouting) {
+                     EdgeRouting edgeRouting) {
         this.svgParameters = Objects.requireNonNull(svgParameters);
         this.componentLibrary = Objects.requireNonNull(componentLibrary);
         this.edgeRouting = Objects.requireNonNull(edgeRouting);
@@ -303,6 +303,9 @@ public class SvgWriter {
     }
 
     private void drawEdgeCenter(XMLStreamWriter writer, BranchEdge edge) throws XMLStreamException {
+        if (!edge.isVisible(BranchEdge.Side.ONE) && !edge.isVisible(BranchEdge.Side.TWO)) {
+            return;
+        }
         if (BranchEdge.BOUNDARY_LINE_EDGE.equals(edge.getType())) {
             return;
         }
@@ -388,16 +391,13 @@ public class SvgWriter {
     }
 
     private void drawHalfEdge(Graph graph, XMLStreamWriter writer, BranchEdge edge, BranchEdge.Side side) throws XMLStreamException {
-        // the half edge is only drawn if visible, but if the edge is a TwoWtEdge, the transformer is still drawn
-        if (!edge.isVisible(side) && !(edge.isTransformerEdge())) {
+        if (!edge.isVisible(side)) {
             return;
         }
-        if (edge.isVisible(side)) {
-            if (graph.isNotALoop(edge)) {
-                drawHalfEdge(writer, edge, side);
-            } else {
-                drawLoopEdge(writer, edge, side);
-            }
+        if (graph.isNotALoop(edge)) {
+            drawHalfEdge(writer, edge, side);
+        } else {
+            drawLoopEdge(writer, edge, side);
         }
     }
 
@@ -581,6 +581,9 @@ public class SvgWriter {
     }
 
     private void drawBranchMiddleInfo(XMLStreamWriter writer, BranchEdge edge) throws XMLStreamException {
+        if (!edge.isVisible(BranchEdge.Side.ONE) && !edge.isVisible(BranchEdge.Side.TWO)) {
+            return;
+        }
         Optional<SvgEdgeInfo> svgEdgeInfo = edge.getSvgEdgeInfoMiddle();
         if (svgEdgeInfo.isEmpty() || svgEdgeInfo.get().edgeInfo() == null || checkIfEdgeInfoIsEmpty(svgEdgeInfo.get().edgeInfo())) {
             return;

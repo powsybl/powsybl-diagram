@@ -10,6 +10,7 @@ package com.powsybl.sld.iidm;
 import com.powsybl.diagram.test.Networks;
 import com.powsybl.iidm.network.Line;
 import com.powsybl.iidm.network.SwitchKind;
+import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.sld.builders.NetworkGraphBuilder;
 import com.powsybl.sld.model.graphs.VoltageLevelGraph;
 import com.powsybl.sld.svg.styles.iidm.TopologicalStyleProvider;
@@ -82,8 +83,11 @@ class TestCaseTeePoint extends AbstractTestCaseIidm {
                 .setMinP(0.0)
                 .setMaxP(140)
                 .setTargetP(7.2)
-                .setTargetV(135)
-                .setVoltageRegulatorOn(true)
+                .setLocalTargetV(135)
+                .newVoltageRegulation()
+                .withRegulating(true)
+                .withMode(RegulationMode.VOLTAGE)
+                .add()
                 .add();
 
         network.getVoltageLevel("vl1").getNodeBreakerView().newSwitch()

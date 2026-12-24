@@ -8,6 +8,7 @@ hidden: true
 
 layoutParameters.md
 atlas2Parameters.md
+layoutInterface.md
 ```
 
 Several layout factory implementations are available.
